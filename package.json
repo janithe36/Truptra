@@ -1,0 +1,18 @@
+{
+  "name": "truptra-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.12.4",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @truptra/marketing dev",
+    "build": "pnpm --filter @truptra/marketing build",
+    "start": "pnpm --filter @truptra/marketing start",
+    "typecheck": "pnpm --filter @truptra/marketing typecheck",
+    "lint": "pnpm --filter @truptra/marketing lint",
+    "test": "pnpm --filter @truptra/marketing test",
+    "test:watch": "pnpm --filter @truptra/marketing test:watch"
+  }
+}
