@@ -37,7 +37,7 @@ export function BookTableClient() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[#E8DDD0] bg-[#F7F1E8] px-4 py-3 text-[13px]">
         <span className="font-medium text-[#1C1917]">
-          Demo Feature Toggle: preview how the page handles peak festival hours (Desi Dera fallback pattern)
+          Demo Feature Toggle: preview how the page handles peak festival hours (phone-only fallback pattern)
         </span>
         <button
           type="button"
