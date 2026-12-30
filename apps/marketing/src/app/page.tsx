@@ -18,7 +18,6 @@ import {
 import { siteConfig } from "@/config/site";
 import {
   FAIR_COMPARISON_ROWS,
-  SIMULATOR_MODULE_INDEX,
   TRUST_PILLARS,
 } from "@/data/modules";
 import { HOMEPAGE_FAQS } from "@/data/faqs";
@@ -28,8 +27,9 @@ import {
   Card,
   ComparisonTable,
   FaqAccordion,
-  SimulationBanner,
 } from "@/components/ui";
+import { HeroLiveTableSyncWidget } from "@/components/demo/HeroLiveTableSyncWidget";
+import { SandboxLazyLoader } from "@/components/demo/SandboxLazyLoader";
 import { ReadinessBoardSection } from "@/components/sections/ReadinessBoardSection";
 import { FormatFitSelector } from "@/components/sections/FormatFitSelector";
 import { PricingPreviewSection } from "@/components/sections/PricingPreviewSection";
@@ -160,84 +160,9 @@ export default function HomePage() {
             </ul>
           </div>
 
-          {/* Phase 3 Reserved Slot: HeroLiveTableSyncWidget (zero dead buttons, zero CLS) */}
+          {/* HeroLiveTableSyncWidget (opacity: 1 initial paint, fixed min-height for CLS = 0.00) */}
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[16px] border border-[#E5E2DC] bg-white shadow-sm min-h-[400px] flex flex-col">
-              <SimulationBanner
-                readinessLabel="Phase 3 Live Sync Slot"
-                readinessVariant="mvp-dev"
-              />
-              <div className="flex flex-1 flex-col justify-between gap-5 p-5 sm:p-6">
-                <div className="flex items-center justify-between gap-3 border-b border-[#E5E2DC] pb-4">
-                  <div>
-                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[#6B6B6B]">
-                      Table 05 · Sample Flow Preview
-                    </p>
-                    <h2 className="mt-1 font-heading text-[20px] font-bold text-[#171717]">
-                      One Order, Three Connected Screens
-                    </h2>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B91C1C]/25 bg-[#FEE2E2] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#7F1D1D] shrink-0">
-                    <span className="animate-live-pulse h-2 w-2 rounded-full bg-[#B91C1C]" aria-hidden="true" />
-                    T5 · SAMPLE
-                  </span>
-                </div>
-
-                <div className="space-y-3">
-                  <div className="flex items-start gap-3 rounded-[10px] border border-[#E5E2DC] bg-[#FAF9F7] p-3.5">
-                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#171717] font-mono text-[12px] font-bold text-white">
-                      1
-                    </span>
-                    <div>
-                      <p className="text-[14px] font-semibold text-[#171717]">
-                        Table 05 Orders (QR or Captain)
-                      </p>
-                      <p className="text-[13px] text-[#525252] tabular-nums">
-                        Paneer Makhani, Dal Makhani, 4× Garlic Naan, 2× Mango Lassi, Gulab Jamun · ₹1,200.00
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3 rounded-[10px] border border-[#2A2D35] bg-[#16181D] p-3.5 text-[#F5F5F7]">
-                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E8632B] font-mono text-[12px] font-bold text-[#0C0D10]">
-                      2
-                    </span>
-                    <div>
-                      <p className="text-[14px] font-semibold">
-                        Kitchen Stations Fire Automatically
-                      </p>
-                      <p className="font-mono text-[12px] text-[#A1A6B3]">
-                        TANDOOR · CURRY (NO ONION) · DRINKS — 52px SLA controls
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3 rounded-[10px] border border-[#15803D]/30 bg-[#DCFCE7]/55 p-3.5">
-                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#15803D] font-mono text-[12px] font-bold text-white">
-                      3
-                    </span>
-                    <div>
-                      <p className="text-[14px] font-semibold text-[#14532D]">
-                        Split UPI + 5% GST Bill Ready
-                      </p>
-                      <p className="text-[13px] text-[#14532D] tabular-nums">
-                        CGST ₹30.00 + SGST ₹30.00 = ₹1,260.00 (₹630.00 × 2 equal split)
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <p className="text-[12px] text-[#6B6B6B]">
-                    Interactive click-through mounts here in Phase 3.
-                  </p>
-                  <Button asChild variant="secondary" size="sm">
-                    <Link href="/demo">
-                      <span>View Sandbox Preview</span>
-                      <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-            </div>
+            <HeroLiveTableSyncWidget />
           </div>
         </div>
       </section>
@@ -322,74 +247,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-[16px] border border-[#E5E2DC] bg-white min-h-[440px] flex flex-col">
-            <SimulationBanner
-              readinessLabel="Core Dine-In MVP · Pilot Development"
-              readinessVariant="mvp-dev"
-            />
-
-            <div className="grid flex-1 grid-cols-1 gap-6 p-5 sm:p-8 lg:grid-cols-12">
-              <div className="lg:col-span-8 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-heading text-[18px] font-bold text-[#171717]">
-                    Interactive 8-Module Sandbox — Wiring in Phase 3
-                  </p>
-                  <Badge variant="simulation">Reserved Mount Slot</Badge>
-                </div>
-                <p className="text-[14px] leading-[21px] text-[#525252]">
-                  The full client-side Zustand sandbox mounts directly into this reserved slot in Phase 3 with zero layout shift. Every module carries its honest Phase 1–4 readiness badge:
-                </p>
-
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {SIMULATOR_MODULE_INDEX.map((mod) => (
-                    <div
-                      key={mod.num}
-                      className="rounded-[10px] border border-[#E5E2DC] bg-[#FAF9F7] p-3.5 space-y-1.5"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <p className="font-heading text-[14px] font-bold text-[#171717]">
-                          <span className="mr-1.5 font-mono text-[12px] text-[#C94A16]">
-                            0{mod.num}
-                          </span>
-                          {mod.title}
-                        </p>
-                      </div>
-                      <Badge variant={mod.variant} className="text-[11px] py-0.5">
-                        {mod.status}
-                      </Badge>
-                      <p className="text-[12px] leading-[18px] text-[#525252]">
-                        {mod.note}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <aside className="flex flex-col justify-between gap-5 rounded-[12px] border border-[#E5E2DC] bg-[#FAF9F7] p-5 lg:col-span-4">
-                <div className="space-y-3">
-                  <Badge variant="available">Zero Signup Gate</Badge>
-                  <h3 className="font-heading text-[18px] font-bold text-[#171717]">
-                    What You&apos;ll Test Live in Phase 3
-                  </h3>
-                  <ul className="space-y-2 text-[13px] leading-[19px] text-[#525252]">
-                    <li>• QR order fires straight into Dark-Mode KDS &amp; Floor Map</li>
-                    <li>• KDS 86 Sold Out disables dishes live inside QR Menu</li>
-                    <li>• POS 5%/18% GST split settlement updates Analytics live</li>
-                    <li>• One-click Reset Demo restores the deterministic seed</li>
-                  </ul>
-                </div>
-
-                <div className="space-y-2.5">
-                  <Button asChild variant="primary" size="md" className="w-full">
-                    <Link href="/demo">Open Fullscreen Sandbox Preview</Link>
-                  </Button>
-                  <Button asChild variant="outline" size="md" className="w-full">
-                    <Link href="/product">Explore All 7 Surfaces</Link>
-                  </Button>
-                </div>
-              </aside>
-            </div>
-          </div>
+          <SandboxLazyLoader initialTab="pos" />
         </div>
       </section>
 

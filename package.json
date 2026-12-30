@@ -14,6 +14,7 @@
     "lint": "pnpm --filter @truptra/marketing lint",
     "test": "pnpm --filter @truptra/marketing test",
     "test:watch": "pnpm --filter @truptra/marketing test:watch",
+    "test:e2e": "pnpm --filter @truptra/marketing test:e2e",
     "dev:demo": "pnpm --filter @truptra/restaurant-demo dev",
     "build:demo": "pnpm --filter @truptra/restaurant-demo build",
     "typecheck:demo": "pnpm --filter @truptra/restaurant-demo typecheck",

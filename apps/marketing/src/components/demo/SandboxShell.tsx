@@ -1,0 +1,177 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { CheckCircle2, RotateCcw } from "lucide-react";
+import { DEMO_MODULES_META, type DemoTabId } from "@/data/demo-seed";
+import { DemoStoreProvider, useDemoStore } from "@/components/demo/DemoStoreProvider";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { SimulationBanner } from "@/components/ui/DeviceFrame";
+import { PosBillingSim } from "./modules/PosBillingSim";
+import { FloorMapSim } from "./modules/FloorMapSim";
+import { QrOrderingSim } from "./modules/QrOrderingSim";
+import { KdsBoardSim } from "./modules/KdsBoardSim";
+import { WaiterAppSim } from "./modules/WaiterAppSim";
+import { AnalyticsSim } from "./modules/AnalyticsSim";
+import { CrmLoyaltySim } from "./modules/CrmLoyaltySim";
+import { InventorySim } from "./modules/InventorySim";
+import { cn } from "@/lib/utils";
+
+function SandboxInner({ fullscreen = false }: { fullscreen?: boolean }) {
+  const activeTab = useDemoStore((s) => s.activeTab);
+  const setActiveTab = useDemoStore((s) => s.setActiveTab);
+  const resetDemo = useDemoStore((s) => s.resetDemo);
+  const statusMessage = useDemoStore((s) => s.statusMessage);
+  const clearStatusMessage = useDemoStore((s) => s.clearStatusMessage);
+
+  const meta =
+    DEMO_MODULES_META.find((m) => m.id === activeTab) ?? DEMO_MODULES_META[0];
+
+  const renderModule = () => {
+    switch (activeTab) {
+      case "pos":
+        return <PosBillingSim />;
+      case "floor":
+        return <FloorMapSim />;
+      case "qr":
+        return <QrOrderingSim />;
+      case "kds":
+        return <KdsBoardSim />;
+      case "waiter":
+        return <WaiterAppSim />;
+      case "analytics":
+        return <AnalyticsSim />;
+      case "crm":
+        return <CrmLoyaltySim />;
+      case "inventory":
+        return <InventorySim />;
+      default:
+        return <PosBillingSim />;
+    }
+  };
+
+  return (
+    <div className="overflow-hidden rounded-[16px] border border-[#E5E2DC] bg-white shadow-sm">
+      <SimulationBanner
+        outletLabel="Zaika Spice Kitchen"
+        readinessLabel={meta?.readinessLabel}
+        readinessVariant={meta?.readinessVariant}
+        onReset={resetDemo}
+      />
+
+      {/* Horizontally scrollable snap 8-module tab strip */}
+      <div className="border-b border-[#E5E2DC] bg-[#F3F1ED] p-2">
+        <div
+          role="tablist"
+          aria-label="8 Restaurant OS Simulator Modules"
+          className="no-scrollbar flex snap-x snap-mandatory gap-1.5 overflow-x-auto"
+        >
+          {DEMO_MODULES_META.map((mod) => {
+            const active = mod.id === activeTab;
+            return (
+              <button
+                key={mod.id}
+                type="button"
+                role="tab"
+                data-testid={`sandbox-tab-${mod.id}`}
+                aria-selected={active}
+                onClick={() => setActiveTab(mod.id)}
+                className={cn(
+                  "min-h-[44px] shrink-0 snap-start whitespace-nowrap rounded-[8px] px-3.5 text-[13px] font-semibold transition-colors cursor-pointer",
+                  active
+                    ? mod.id === "kds"
+                      ? "bg-[#0C0D10] text-[#F5F5F7]"
+                      : "bg-[#171717] text-white"
+                    : "text-[#525252] hover:bg-white/80 hover:text-[#171717]",
+                )}
+              >
+                {mod.tabLabel}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Live cross-sync status bar */}
+      {statusMessage ? (
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex items-center justify-between gap-3 border-b border-[#15803D]/25 bg-[#DCFCE7]/60 px-4 py-2 text-[12px] font-medium text-[#14532D]"
+        >
+          <span className="inline-flex items-center gap-2">
+            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{statusMessage}</span>
+          </span>
+          <button
+            type="button"
+            onClick={clearStatusMessage}
+            className="text-[11px] font-bold underline cursor-pointer shrink-0"
+          >
+            Dismiss
+          </button>
+        </div>
+      ) : null}
+
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        <div className={cn("min-w-0", fullscreen ? "lg:col-span-9" : "lg:col-span-8")}>
+          {renderModule()}
+        </div>
+
+        <aside
+          className={cn(
+            "flex flex-col justify-between gap-5 border-t border-[#E5E2DC] bg-[#FAF9F7] p-5 lg:border-l lg:border-t-0",
+            fullscreen ? "lg:col-span-3" : "lg:col-span-4",
+          )}
+        >
+          {meta ? (
+            <div className="space-y-3">
+              <Badge variant={meta.readinessVariant}>{meta.readinessLabel}</Badge>
+              <h3 className="font-heading text-[18px] font-bold leading-[24px] text-[#171717]">
+                {meta.title}
+              </h3>
+              <ul className="space-y-2 text-[13px] leading-[19px] text-[#525252]">
+                {meta.bullets.map((b) => (
+                  <li key={b} className="flex items-start gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C94A16]" aria-hidden="true" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
+          <div className="space-y-2.5 border-t border-[#E5E2DC] pt-4">
+            <Button variant="outline" size="md" className="w-full" onClick={resetDemo}>
+              <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Reset Demo</span>
+            </Button>
+            {!fullscreen ? (
+              <Button asChild variant="secondary" size="md" className="w-full">
+                <Link href="/demo">Open Fullscreen Sandbox</Link>
+              </Button>
+            ) : null}
+            <Button asChild variant="primary" size="md" className="w-full">
+              <Link href="/contact?intent=demo">Walk Through on Your Menu</Link>
+            </Button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+export function SandboxShell({
+  initialTab = "pos",
+  fullscreen = false,
+}: {
+  initialTab?: DemoTabId;
+  fullscreen?: boolean;
+}) {
+  return (
+    <DemoStoreProvider initialTab={initialTab}>
+      <SandboxInner fullscreen={fullscreen} />
+    </DemoStoreProvider>
+  );
+}
