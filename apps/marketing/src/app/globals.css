@@ -53,10 +53,10 @@
   --color-dark-info: #60a5fa;
   --color-dark-info-bg: #142038;
 
-  /* Typography (loaded via next/font/google in src/app/layout.tsx) */
-  --font-heading: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  /* Typography (self-hosted via next/font/local in src/app/layout.tsx; latin-ext adds ₹ glyph) */
+  --font-heading: var(--font-plus-jakarta-sans), var(--font-plus-jakarta-sans-ext), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-inter-ext), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), var(--font-jetbrains-mono-ext), ui-monospace, SFMono-Regular, monospace;
 
   /* Radii */
   --radius-control: 8px;

@@ -1,29 +1,59 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { siteConfig } from "@/config/site";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
+const plusJakartaSans = localFont({
+  src: "./fonts/plus-jakarta-sans-latin.woff2",
+  weight: "600 800",
+  style: "normal",
   display: "swap",
   variable: "--font-plus-jakarta-sans",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const plusJakartaSansExt = localFont({
+  src: "./fonts/plus-jakarta-sans-latin-ext.woff2",
+  weight: "600 800",
+  style: "normal",
+  display: "swap",
+  preload: false,
+  variable: "--font-plus-jakarta-sans-ext",
+});
+
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "400 600",
+  style: "normal",
   display: "swap",
   variable: "--font-inter",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["500", "600"],
+const interExt = localFont({
+  src: "./fonts/inter-latin-ext.woff2",
+  weight: "400 600",
+  style: "normal",
+  display: "swap",
+  preload: false,
+  variable: "--font-inter-ext",
+});
+
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  weight: "500 600",
+  style: "normal",
   display: "swap",
   variable: "--font-jetbrains-mono",
+});
+
+const jetbrainsMonoExt = localFont({
+  src: "./fonts/jetbrains-mono-latin-ext.woff2",
+  weight: "500 600",
+  style: "normal",
+  display: "swap",
+  preload: false,
+  variable: "--font-jetbrains-mono-ext",
 });
 
 export const metadata: Metadata = {
@@ -40,11 +70,17 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const fontVariables = [
+    plusJakartaSans.variable,
+    plusJakartaSansExt.variable,
+    inter.variable,
+    interExt.variable,
+    jetbrainsMono.variable,
+    jetbrainsMonoExt.variable,
+  ].join(" ");
+
   return (
-    <html
-      lang="en-IN"
-      className={`${plusJakartaSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="en-IN" className={fontVariables}>
       <body className="min-h-screen flex flex-col bg-[#FAF9F7] text-[#171717] antialiased">
         <a
           href="#main-content"
