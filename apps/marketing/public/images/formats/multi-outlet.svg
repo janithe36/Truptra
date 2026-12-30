@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Multi-outlet restaurant operations illustration">
+  <rect width="800" height="500" fill="#F3F1ED"/>
+  <rect x="32" y="32" width="736" height="436" rx="20" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="2"/>
+  <rect x="56" y="56" width="276" height="36" rx="18" fill="#FEF3C7" stroke="#B45309" stroke-width="1.5"/>
+  <text x="78" y="79" font-family="ui-monospace, monospace" font-size="13" font-weight="600" fill="#78350F">2–10 OUTLETS · CENTRAL PHASE 2</text>
+  <!-- Branch cards -->
+  <rect x="56" y="132" width="212" height="168" rx="16" fill="#FAF9F7" stroke="#E5E2DC" stroke-width="2"/>
+  <text x="80" y="170" font-family="ui-monospace, monospace" font-size="12" fill="#6B6B6B">BRANCH 01 · SAMPLE</text>
+  <text x="80" y="202" font-family="sans-serif" font-size="18" font-weight="700" fill="#171717">Main Road</text>
+  <text x="80" y="232" font-family="sans-serif" font-size="14" fill="#525252">24 tables · Dine-in</text>
+  <rect x="80" y="252" width="126" height="26" rx="13" fill="#DBEAFE"/>
+  <text x="96" y="270" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#1E3A8A">PHASE 1 CORE</text>
+  <rect x="294" y="132" width="212" height="168" rx="16" fill="#FAF9F7" stroke="#E5E2DC" stroke-width="2"/>
+  <text x="318" y="170" font-family="ui-monospace, monospace" font-size="12" fill="#6B6B6B">BRANCH 02 · SAMPLE</text>
+  <text x="318" y="202" font-family="sans-serif" font-size="18" font-weight="700" fill="#171717">Westside Cafe</text>
+  <text x="318" y="232" font-family="sans-serif" font-size="14" fill="#525252">18 seats · Cafe</text>
+  <rect x="318" y="252" width="126" height="26" rx="13" fill="#DBEAFE"/>
+  <text x="334" y="270" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#1E3A8A">PHASE 1 CORE</text>
+  <rect x="532" y="132" width="212" height="168" rx="16" fill="#FAF9F7" stroke="#E5E2DC" stroke-width="2"/>
+  <text x="556" y="170" font-family="ui-monospace, monospace" font-size="12" fill="#6B6B6B">BRANCH 03 · SAMPLE</text>
+  <text x="556" y="202" font-family="sans-serif" font-size="18" font-weight="700" fill="#171717">Garden Bistro</text>
+  <text x="556" y="232" font-family="sans-serif" font-size="14" fill="#525252">32 tables · Deck</text>
+  <rect x="556" y="252" width="126" height="26" rx="13" fill="#DBEAFE"/>
+  <text x="572" y="270" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#1E3A8A">PHASE 1 CORE</text>
+  <!-- Bottom bar -->
+  <rect x="56" y="330" width="688" height="100" rx="16" fill="#16181D"/>
+  <text x="88" y="370" font-family="sans-serif" font-size="16" font-weight="700" fill="#F5F5F7">Central Menu Publishing &amp; Roll-Up Dashboard (Planned · Phase 2)</text>
+  <text x="88" y="400" font-family="ui-monospace, monospace" font-size="12" fill="#FCD34D">ILLUSTRATIVE ARCHITECTURE · MULTI-BRANCH CONTROLS NOT LIVE TODAY</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Cafe espresso bar and table layout illustration">
+  <rect width="800" height="500" fill="#F3F1ED"/>
+  <rect x="32" y="32" width="736" height="436" rx="20" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="2"/>
+  <rect x="56" y="56" width="214" height="36" rx="18" fill="#FFF3ED" stroke="#C94A16" stroke-width="1.5"/>
+  <text x="78" y="79" font-family="ui-monospace, monospace" font-size="13" font-weight="600" fill="#A93B0E">CAFES &amp; BAKERIES · 8–35</text>
+  <rect x="56" y="128" width="320" height="292" rx="16" fill="#16181D"/>
+  <text x="84" y="168" font-family="ui-monospace, monospace" font-size="12" fill="#93C5FD">BARISTA STATION KDS</text>
+  <rect x="84" y="188" width="264" height="64" rx="10" fill="#1F222A" stroke="#2A2D35"/>
+  <text x="104" y="216" font-family="sans-serif" font-size="15" font-weight="700" fill="#F5F5F7">2× Iced Latte (Oat Milk)</text>
+  <text x="104" y="238" font-family="ui-monospace, monospace" font-size="12" fill="#86EFAC">T04 · 01:40 GREEN</text>
+  <rect x="84" y="268" width="264" height="64" rx="10" fill="#1F222A" stroke="#2A2D35"/>
+  <text x="104" y="296" font-family="sans-serif" font-size="15" font-weight="700" fill="#F5F5F7">1× Masala Chai (Less Sugar)</text>
+  <text x="104" y="318" font-family="ui-monospace, monospace" font-size="12" fill="#FCD34D">T02 · 05:10 AMBER</text>
+  <text x="84" y="388" font-family="ui-monospace, monospace" font-size="11" fill="#A1A6B3">ILLUSTRATIVE DIAGRAM · SAMPLE DATA</text>
+  <!-- Lounge seats -->
+  <rect x="412" y="128" width="332" height="132" rx="16" fill="#FAF9F7" stroke="#E5E2DC" stroke-width="2"/>
+  <text x="440" y="168" font-family="sans-serif" font-size="16" font-weight="700" fill="#171717">Bakery &amp; Kitchen Split</text>
+  <text x="440" y="196" font-family="sans-serif" font-size="14" fill="#525252">Hot snacks route separately from</text>
+  <text x="440" y="218" font-family="sans-serif" font-size="14" fill="#525252">espresso and beverage tickets.</text>
+  <rect x="412" y="284" width="332" height="136" rx="16" fill="#FFF3ED" stroke="#C94A16" stroke-width="2"/>
+  <text x="440" y="324" font-family="sans-serif" font-size="16" font-weight="700" fill="#171717">Zero-Friction Table Add-Ons</text>
+  <text x="440" y="352" font-family="sans-serif" font-size="14" fill="#525252">One-tap Wi-Fi copy modal, repeat</text>
+  <text x="440" y="374" font-family="sans-serif" font-size="14" fill="#525252">coffee round, and Call Bill.</text>
+</svg>

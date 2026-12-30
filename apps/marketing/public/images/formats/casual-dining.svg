@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Casual dining hall floor layout illustration">
+  <rect width="800" height="500" fill="#F3F1ED"/>
+  <rect x="32" y="32" width="736" height="436" rx="20" fill="#FFFFFF" stroke="#E5E2DC" stroke-width="2"/>
+  <rect x="56" y="56" width="220" height="36" rx="18" fill="#FFF3ED" stroke="#C94A16" stroke-width="1.5"/>
+  <circle cx="80" cy="74" r="6" fill="#C94A16"/>
+  <text x="96" y="79" font-family="ui-monospace, monospace" font-size="13" font-weight="600" fill="#A93B0E">MAIN HALL · 15–60 TABLES</text>
+  <rect x="580" y="56" width="164" height="36" rx="10" fill="#16181D"/>
+  <text x="602" y="79" font-family="ui-monospace, monospace" font-size="12" font-weight="600" fill="#86EFAC">KDS · 3 STATIONS</text>
+  <!-- Tables grid -->
+  <g>
+    <rect x="76" y="132" width="180" height="120" rx="16" fill="#FAF9F7" stroke="#E5E2DC" stroke-width="2"/>
+    <rect x="96" y="152" width="60" height="24" rx="12" fill="#DCFCE7"/>
+    <text x="110" y="169" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#14532D">T1</text>
+    <text x="96" y="210" font-family="sans-serif" font-size="15" font-weight="600" fill="#171717">Eating · 4 Guests</text>
+    <text x="96" y="232" font-family="ui-monospace, monospace" font-size="12" fill="#525252">₹840 running</text>
+  </g>
+  <g>
+    <rect x="310" y="132" width="180" height="120" rx="16" fill="#FFF3ED" stroke="#C94A16" stroke-width="2.5"/>
+    <rect x="330" y="152" width="94" height="24" rx="12" fill="#FEE2E2"/>
+    <text x="342" y="169" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#7F1D1D">T5 · HELP</text>
+    <text x="330" y="210" font-family="sans-serif" font-size="15" font-weight="700" fill="#171717">Water Requested</text>
+    <text x="330" y="232" font-family="ui-monospace, monospace" font-size="12" fill="#A93B0E">₹1,260 GST bill</text>
+  </g>
+  <g>
+    <rect x="544" y="132" width="180" height="120" rx="16" fill="#FAF9F7" stroke="#E5E2DC" stroke-width="2"/>
+    <rect x="564" y="152" width="84" height="24" rx="12" fill="#FEF3C7"/>
+    <text x="576" y="169" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#78350F">T3 · COOK</text>
+    <text x="564" y="210" font-family="sans-serif" font-size="15" font-weight="600" fill="#171717">Tandoor + Curry</text>
+    <text x="564" y="232" font-family="ui-monospace, monospace" font-size="12" fill="#525252">06:15 elapsed</text>
+  </g>
+  <!-- Bottom bar -->
+  <rect x="76" y="294" width="648" height="136" rx="16" fill="#16181D"/>
+  <text x="108" y="336" font-family="ui-monospace, monospace" font-size="12" fill="#A1A6B3">ILLUSTRATIVE FLOOR DIAGRAM · SAMPLE LAYOUT</text>
+  <rect x="108" y="356" width="180" height="48" rx="10" fill="#1F222A" stroke="#2A2D35"/>
+  <text x="128" y="385" font-family="sans-serif" font-size="14" font-weight="600" fill="#F5F5F7">Printed Menu + Captain</text>
+  <rect x="310" y="356" width="180" height="48" rx="10" fill="#1F222A" stroke="#2A2D35"/>
+  <text x="336" y="385" font-family="sans-serif" font-size="14" font-weight="600" fill="#F5F5F7">Optional Zero-Login QR</text>
+  <rect x="512" y="356" width="180" height="48" rx="10" fill="#C94A16"/>
+  <text x="546" y="385" font-family="sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Merged GST Split</text>
+</svg>

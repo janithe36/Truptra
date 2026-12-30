@@ -1,0 +1,74 @@
+import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
+import {
+  LegalPolicyLayout,
+  type LegalSection,
+} from "@/components/sections/LegalPolicyLayout";
+
+export const metadata: Metadata = {
+  title: `Privacy Policy (Draft) | ${siteConfig.brandName}`,
+  description:
+    "Plain-language draft Privacy Policy aligned in design to India's DPDP Act 2023 & Rules 2025, separating restaurant Data Fiduciary duties from Truptra's SaaS role.",
+};
+
+const SECTIONS: readonly LegalSection[] = [
+  {
+    id: "role-separation",
+    heading: "1. Clear Role Separation (Data Fiduciary vs. Software Provider)",
+    paragraphs: [
+      `This draft policy describes how ${siteConfig.placeholders.legalEntityName} ("${siteConfig.brandName}") handles personal data collected through this marketing website (${siteConfig.placeholders.domain}) and explains our planned architecture for future restaurant software accounts.`,
+      "For future Restaurant OS deployments, each participating restaurant remains the independent Data Fiduciary responsible for its dining guests, menu disclosures, FSSAI food-safety obligations, allergen accuracy, and lawful notices inside its venue. Truptra acts strictly as a technology processor acting on the restaurant's documented instructions.",
+    ],
+  },
+  {
+    id: "website-data",
+    heading: "2. Information Collected on This Marketing Website",
+    paragraphs: [
+      "Browsing this website and exploring sample-data interactive demos require zero login and collect zero diner phone numbers.",
+    ],
+    bullets: [
+      "Future inquiry forms (wiring in Phase 4) will collect only voluntarily submitted business details: name, restaurant name, +91 phone, email, city, format, and inquiry notes.",
+      "Anti-spam metadata (Cloudflare Turnstile verification token and rate-limit IP hash) is processed solely to prevent automated abuse.",
+      "We do not operate third-party advertising pixels or cross-site behavioral trackers on this site.",
+    ],
+  },
+  {
+    id: "dpdp-rights",
+    heading: "3. Your Rights Under India's DPDP Act 2023 & Rules 2025",
+    paragraphs: [
+      "In preparation for India's Digital Personal Data Protection (DPDP) Rules 2025 compliance timeline, individuals interacting with Truptra can request:",
+    ],
+    bullets: [
+      "Summary access to personal data processed about them",
+      "Correction, completion, or updating of inaccurate contact details",
+      "Erasure of inquiry data no longer required for the stated purpose",
+      "Withdrawal of marketing consent at any time without penalty",
+    ],
+  },
+  {
+    id: "storage-security",
+    heading: "4. Hosting Region & Security Architecture",
+    paragraphs: [
+      "Truptra's production Restaurant OS platform is architected for hosting in AWS Mumbai (ap-south-1) with PostgreSQL Row-Level Security isolating every restaurant tenant's records. Raw payment card numbers are never stored on Truptra servers; hosted payment checkout runs through Razorpay in Phase 2+.",
+      "This draft does not claim external ISO, SOC, or PCI-DSS certifications prior to formal audit completion.",
+    ],
+  },
+  {
+    id: "grievance",
+    heading: "5. Grievance & Privacy Contact",
+    paragraphs: [
+      `For privacy questions, consent withdrawal, or erasure requests, contact our designated Grievance Officer placeholder at ${siteConfig.placeholders.grievanceOfficerEmail} (general inquiries: ${siteConfig.placeholders.contactEmail}). Final postal address and statutory officer details will be populated upon legal entity confirmation prior to paid commercial launch.`,
+    ],
+  },
+];
+
+export default function PrivacyPage() {
+  return (
+    <LegalPolicyLayout
+      title="Privacy Policy (DPDP Draft)"
+      summary="Plain-language disclosure covering this B2B SaaS marketing site and our planned DPDP Act 2023 / Rules 2025 data-ownership model."
+      lastUpdatedLabel="Draft · Pre-Counsel"
+      sections={SECTIONS}
+    />
+  );
+}
