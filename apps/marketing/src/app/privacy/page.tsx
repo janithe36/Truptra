@@ -4,11 +4,13 @@ import {
   LegalPolicyLayout,
   type LegalSection,
 } from "@/components/sections/LegalPolicyLayout";
+import { JsonLd, buildBreadcrumbJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: `Privacy Policy (Draft) | ${siteConfig.brandName}`,
+  title: "Draft Privacy Policy (DPDP Act 2023) | Truptra SaaS",
   description:
-    "Plain-language draft Privacy Policy aligned in design to India's DPDP Act 2023 & Rules 2025, separating restaurant Data Fiduciary duties from Truptra's SaaS role.",
+    "Plain-language draft Privacy Policy aligned to India's DPDP Act 2023 & Rules 2025, separating restaurant Data Fiduciary duties from Truptra's role.",
+  alternates: { canonical: "/privacy" },
 };
 
 const SECTIONS: readonly LegalSection[] = [
@@ -27,7 +29,7 @@ const SECTIONS: readonly LegalSection[] = [
       "Browsing this website and exploring sample-data interactive demos require zero login and collect zero diner phone numbers.",
     ],
     bullets: [
-      "Future inquiry forms (wiring in Phase 4) will collect only voluntarily submitted business details: name, restaurant name, +91 phone, email, city, format, and inquiry notes.",
+      "Inquiry and pilot forms collect only voluntarily submitted business details: name, restaurant name, +91 phone, email, city, format, and inquiry notes.",
       "Anti-spam metadata (Cloudflare Turnstile verification token and rate-limit IP hash) is processed solely to prevent automated abuse.",
       "We do not operate third-party advertising pixels or cross-site behavioral trackers on this site.",
     ],
@@ -64,11 +66,19 @@ const SECTIONS: readonly LegalSection[] = [
 
 export default function PrivacyPage() {
   return (
-    <LegalPolicyLayout
-      title="Privacy Policy (DPDP Draft)"
-      summary="Plain-language disclosure covering this B2B SaaS marketing site and our planned DPDP Act 2023 / Rules 2025 data-ownership model."
-      lastUpdatedLabel="Draft · Pre-Counsel"
-      sections={SECTIONS}
-    />
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Privacy Policy", path: "/privacy" },
+        ])}
+      />
+      <LegalPolicyLayout
+        title="Privacy Policy (DPDP Draft)"
+        summary="Plain-language disclosure covering this B2B SaaS marketing site and our planned DPDP Act 2023 / Rules 2025 data-ownership model."
+        lastUpdatedLabel="Draft · Pre-Counsel"
+        sections={SECTIONS}
+      />
+    </>
   );
 }

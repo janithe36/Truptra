@@ -1,67 +1,75 @@
 "use client";
 
 import * as React from "react";
-import { Mail, MessageCircle, Clock, ShieldCheck } from "lucide-react";
+import { Calendar, Clock, Mail, MessageCircle } from "lucide-react";
 import { buildWhatsAppUrl, isConfiguredValue, siteConfig } from "@/config/site";
-import {
-  AlertBanner,
-  Button,
-  ConsentCheckbox,
-  FormField,
-  IndiaPhoneInput,
-  Input,
-  Select,
-  Textarea,
-} from "@/components/ui";
+import type { LeadIntent } from "@/lib/schemas";
+import { AlertBanner, Button } from "@/components/ui";
+import { LeadCaptureForm } from "@/components/forms/LeadCaptureForm";
 import { cn } from "@/lib/utils";
 
-type ContactIntent = "demo" | "pilot" | "general";
+type ContactTabId = "demo" | "pilot" | "general";
 
-const INTENT_TABS: readonly { id: ContactIntent; label: string; subtitle: string }[] = [
+const INTENT_TABS: readonly {
+  id: ContactTabId;
+  intent: LeadIntent;
+  label: string;
+  subtitle: string;
+}[] = [
   {
     id: "demo",
+    intent: "DEMO",
     label: "15-Min Walkthrough",
     subtitle: "Walk through Truptra's dine-in workflow using your own sample menu.",
   },
   {
     id: "pilot",
+    intent: "PILOT_APPLICATION",
     label: "Founding Pilot",
-    subtitle: `Apply for one of ${siteConfig.placeholders.pilotCohortLimit} pilot spots in ${siteConfig.placeholders.pilotCity}.`,
+    subtitle:
+      "Apply to join our early-access Founding Pilot Cohort and help shape Phase 1.",
   },
   {
     id: "general",
+    intent: "INQUIRY",
     label: "General Inquiry",
     subtitle: "Questions on pricing, hardware compatibility, or DPDP ownership.",
   },
 ];
 
-/**
- * Phase 2 Contact Page shell.
- * HONESTY RULE: Zero fake setTimeout success states and zero dead handlers.
- * Real POST /api/leads (Zod + Turnstile + Upstash + Resend + Webhook) connects in Phase 4.
- */
+function getSafeCalEmbedUrl(): string | null {
+  const raw = siteConfig.env.calEmbedUrl;
+  if (!isConfiguredValue(raw)) return null;
+  if (raw.startsWith("https://app.cal.com/") || raw.startsWith("https://cal.com/")) {
+    return raw;
+  }
+  return null;
+}
+
 export function ContactPageClient() {
-  const [intent, setIntent] = React.useState<ContactIntent>("demo");
-  const [whatsappChannelNotice, setWhatsappChannelNotice] = React.useState(false);
+  const [tabId, setTabId] = React.useState<ContactTabId>("demo");
+  const [whatsappNotice, setWhatsappNotice] = React.useState(false);
 
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const paramIntent = params.get("intent");
     if (paramIntent === "pilot" || paramIntent === "general" || paramIntent === "demo") {
-      setIntent(paramIntent);
+      setTabId(paramIntent);
     }
     if (params.get("channel") === "whatsapp") {
-      setWhatsappChannelNotice(true);
+      setWhatsappNotice(true);
     }
   }, []);
 
   const whatsappUrl = buildWhatsAppUrl();
-  const hasRealEmail = isConfiguredValue(siteConfig.placeholders.contactEmail);
-  const currentTab = INTENT_TABS.find((t) => t.id === intent) ?? INTENT_TABS[0];
+  const hasRealContactEmail = isConfiguredValue(siteConfig.placeholders.contactEmail);
+  const hasRealSupportEmail = isConfiguredValue(siteConfig.placeholders.supportEmail);
+  const calUrl = getSafeCalEmbedUrl();
+  const currentTab = INTENT_TABS.find((t) => t.id === tabId) ?? INTENT_TABS[0]!;
 
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-      {/* Left: Intent-switched Form Shell */}
+      {/* Left: Real Connected Intent-Switched Form */}
       <div className="rounded-[16px] border border-[#E5E2DC] bg-white p-6 sm:p-8 lg:col-span-7 space-y-6">
         <div
           role="tablist"
@@ -69,14 +77,14 @@ export function ContactPageClient() {
           className="grid grid-cols-1 gap-2 sm:grid-cols-3"
         >
           {INTENT_TABS.map((tab) => {
-            const active = tab.id === intent;
+            const active = tab.id === tabId;
             return (
               <button
                 key={tab.id}
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setIntent(tab.id)}
+                onClick={() => setTabId(tab.id)}
                 className={cn(
                   "min-h-[44px] rounded-[8px] border px-3 text-[13px] font-semibold transition-colors cursor-pointer",
                   active
@@ -90,105 +98,27 @@ export function ContactPageClient() {
           })}
         </div>
 
-        <AlertBanner
-          tone="info"
-          title="Form submission endpoint connects in Phase 4"
-          description="Per our zero-fake-success engineering rule, this form does not simulate submission with a fake timer. Real POST /api/leads delivery (Zod + Cloudflare Turnstile + Upstash rate limit + Resend email) wires in Phase 4. Use the direct contact panel meanwhile."
-        />
-
         <div className="space-y-1">
           <h2 className="font-heading text-[20px] font-bold text-[#171717]">
-            {currentTab?.label}
+            {currentTab.label}
           </h2>
-          <p className="text-[14px] text-[#525252]">{currentTab?.subtitle}</p>
+          <p className="text-[14px] text-[#525252]">{currentTab.subtitle}</p>
         </div>
 
-        <form className="space-y-4" aria-label={`${currentTab?.label ?? "Contact"} form (Phase 4 pending)`}>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <FormField id="contact-fullname" label="Full Name" required>
-              <Input name="fullName" placeholder="e.g. Rohan Deshmukh" disabled />
-            </FormField>
-            <FormField id="contact-restaurant" label="Restaurant / Cafe Name" required>
-              <Input name="restaurantName" placeholder="e.g. Spice Route Kitchen" disabled />
-            </FormField>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <FormField id="contact-phone" label="Mobile Number" required helperText="10-digit Indian mobile (+91)">
-              <IndiaPhoneInput name="phone" disabled />
-            </FormField>
-            <FormField id="contact-email" label="Work Email" required>
-              <Input type="email" name="email" placeholder="owner@yourrestaurant.in" disabled />
-            </FormField>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <FormField id="contact-city" label="City" required>
-              <Input name="city" placeholder="e.g. Pune" disabled />
-            </FormField>
-            <FormField id="contact-outlets" label="Outlet Count">
-              <Select name="outletCount" defaultValue="1" disabled>
-                <option value="1">1 outlet</option>
-                <option value="2-5">2–5 outlets</option>
-                <option value="6+">6+ outlets</option>
-              </Select>
-            </FormField>
-            <FormField id="contact-format" label="Format">
-              <Select name="format" defaultValue="casual-dining" disabled>
-                <option value="casual-dining">Casual Dining</option>
-                <option value="cafe">Cafe &amp; Bakery</option>
-                <option value="qsr">QSR / Food Court</option>
-                <option value="other">Other</option>
-              </Select>
-            </FormField>
-          </div>
-
-          {intent === "pilot" ? (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <FormField id="contact-tables" label="Table Count">
-                <Select name="tableCount" defaultValue="15-35" disabled>
-                  <option value="<15">Under 15 tables</option>
-                  <option value="15-35">15–35 tables</option>
-                  <option value="35+">35+ tables</option>
-                </Select>
-              </FormField>
-              <FormField id="contact-readiness" label="Pilot Timeline">
-                <Select name="pilotReadiness" defaultValue="30-days" disabled>
-                  <option value="30-days">Within 30 days</option>
-                  <option value="exploring">Exploring options</option>
-                </Select>
-              </FormField>
-            </div>
-          ) : null}
-
-          <FormField id="contact-notes" label={intent === "general" ? "Your Question" : "Current POS / Key Pain Points (Optional)"}>
-            <Textarea name="notes" rows={3} placeholder="Tell us about your peak dinner rush or current billing setup..." disabled />
-          </FormField>
-
-          <ConsentCheckbox
-            id="contact-consent"
-            disabled
-            label="I consent to Truptra contacting me regarding this inquiry in line with the draft DPDP Privacy Policy (unchecked by default)."
-          />
-
-          <Button type="button" variant="primary" size="lg" disabled className="w-full">
-            Submit Request (Wires in Phase 4 · /api/leads)
-          </Button>
-        </form>
+        <LeadCaptureForm
+          key={currentTab.intent}
+          intent={currentTab.intent}
+          idPrefix={`contact-${currentTab.id}`}
+        />
       </div>
 
-      {/* Right: Direct Contact Panel */}
+      {/* Right: Direct Contact Panel (zero raw placeholder tokens, zero broken links) */}
       <aside className="space-y-5 lg:col-span-5">
-        {whatsappChannelNotice && !whatsappUrl ? (
+        {whatsappNotice && !whatsappUrl ? (
           <AlertBanner
             tone="warning"
-            title="WhatsApp Number Not Configured Yet"
-            description={
-              <>
-                <code className="font-mono text-[12px]">NEXT_PUBLIC_WHATSAPP_E164</code> is currently unset (placeholder:{" "}
-                <code className="font-mono text-[12px]">{siteConfig.placeholders.whatsappE164}</code>). Once configured in Phase 4 / hosting env vars, click-to-chat activates automatically without rendering a broken <code className="font-mono text-[12px]">wa.me/undefined</code> URL.
-              </>
-            }
+            title="WhatsApp Business Line Setup Pending"
+            description="Our dedicated WhatsApp business number is being finalized. Please submit the walkthrough form on the left and we will reply within one business day."
           />
         ) : null}
 
@@ -209,9 +139,8 @@ export function ContactPageClient() {
                     </a>
                   </Button>
                 ) : (
-                  <p className="text-[13px] text-[#6B6B6B]">
-                    Pending business number configuration ({siteConfig.placeholders.whatsappE164}).
-                    Env key: <code className="font-mono text-[12px]">NEXT_PUBLIC_WHATSAPP_E164</code>.
+                  <p className="text-[13px] leading-[19px] text-[#525252]">
+                    Our business WhatsApp link activates here once the official number is finalized. Meanwhile, please use the form to reach the builders directly.
                   </p>
                 )}
               </div>
@@ -221,16 +150,28 @@ export function ContactPageClient() {
               <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#C94A16]" aria-hidden="true" />
               <div className="space-y-1">
                 <p className="font-semibold text-[#171717]">Founder &amp; Support Email</p>
-                {hasRealEmail ? (
-                  <a
-                    href={`mailto:${siteConfig.placeholders.contactEmail}`}
-                    className="font-mono text-[13px] text-[#C94A16] underline-offset-4 hover:underline"
-                  >
-                    {siteConfig.placeholders.contactEmail}
-                  </a>
+                {hasRealContactEmail || hasRealSupportEmail ? (
+                  <div className="flex flex-col gap-1">
+                    {hasRealContactEmail ? (
+                      <a
+                        href={`mailto:${siteConfig.placeholders.contactEmail}`}
+                        className="font-mono text-[13px] text-[#C94A16] underline-offset-4 hover:underline"
+                      >
+                        {siteConfig.placeholders.contactEmail}
+                      </a>
+                    ) : null}
+                    {hasRealSupportEmail ? (
+                      <a
+                        href={`mailto:${siteConfig.placeholders.supportEmail}`}
+                        className="font-mono text-[13px] text-[#525252] underline-offset-4 hover:underline"
+                      >
+                        {siteConfig.placeholders.supportEmail}
+                      </a>
+                    ) : null}
+                  </div>
                 ) : (
-                  <p className="font-mono text-[13px] text-[#6B6B6B]">
-                    {siteConfig.placeholders.contactEmail} · {siteConfig.placeholders.supportEmail}
+                  <p className="text-[13px] leading-[19px] text-[#525252]">
+                    Domain email addresses are being finalized alongside launch clearance. Please submit your inquiry via the form for a direct builder reply.
                   </p>
                 )}
               </div>
@@ -243,18 +184,26 @@ export function ContactPageClient() {
                 <p className="text-[#525252]">Within 1 business day (IST), directly from the builders.</p>
               </div>
             </div>
-
-            <div className="flex items-start gap-3 border-t border-[#E5E2DC] pt-4">
-              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#15803D]" aria-hidden="true" />
-              <div className="space-y-1">
-                <p className="font-semibold text-[#171717]">Cal.com Live Slot Embed</p>
-                <p className="text-[13px] text-[#6B6B6B]">
-                  Env-gated via <code className="font-mono text-[12px]">NEXT_PUBLIC_CAL_EMBED_URL</code> — omitted cleanly until configured (no broken iframe).
-                </p>
-              </div>
-            </div>
           </div>
         </div>
+
+        {/* Env-gated Cal.com embed (omitted cleanly if NEXT_PUBLIC_CAL_EMBED_URL is unset) */}
+        {calUrl ? (
+          <div className="overflow-hidden rounded-[16px] border border-[#E5E2DC] bg-white">
+            <div className="flex items-center gap-2 border-b border-[#E5E2DC] bg-[#FAF9F7] px-5 py-3">
+              <Calendar className="h-4 w-4 text-[#C94A16]" aria-hidden="true" />
+              <h3 className="font-heading text-[15px] font-bold text-[#171717]">
+                Pick a 15-Min Slot (IST)
+              </h3>
+            </div>
+            <iframe
+              src={calUrl}
+              title="Book a 15-minute Truptra walkthrough slot"
+              className="h-[460px] w-full border-0"
+              loading="lazy"
+            />
+          </div>
+        ) : null}
 
         <div className="rounded-[16px] border border-[#E5E2DC] bg-[#F3F1ED] p-6 space-y-3">
           <h3 className="font-heading text-[16px] font-bold text-[#171717]">

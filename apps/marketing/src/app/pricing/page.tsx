@@ -1,19 +1,31 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/config/site";
 import { PRICING_FAQS } from "@/data/faqs";
 import { Badge, FaqAccordion } from "@/components/ui";
 import { PricingPageClient } from "@/components/sections/PricingPageClient";
 import { FinalCtaBanner } from "@/components/sections/FinalCtaBanner";
+import {
+  JsonLd,
+  buildBreadcrumbJsonLd,
+  buildFaqPageJsonLd,
+} from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: `Indicative Pricing & 18% GST Breakdown | ${siteConfig.brandName}`,
+  title: "Indicative Pricing & 18% GST Outlay Breakdown | Truptra",
   description:
-    "Transparent per-outlet Indian restaurant SaaS pricing with pre-GST and +18% GST totals shown upfront, 0% dine-in commission, and pass-through rate disclosures.",
+    "Transparent per-outlet Indian restaurant SaaS pricing with pre-GST and +18% GST totals, 0% dine-in commission, and pass-through rate disclosures.",
+  alternates: { canonical: "/pricing" },
 };
 
 export default function PricingPage() {
   return (
     <div className="w-full">
+      <JsonLd data={buildFaqPageJsonLd(PRICING_FAQS)} />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Pricing", path: "/pricing" },
+        ])}
+      />
       <section className="mx-auto w-full max-w-[1280px] px-4 py-12 md:px-6 lg:px-8 lg:py-16 space-y-10">
         <div className="mx-auto max-w-[72ch] text-center space-y-3">
           <Badge variant="planned">Indicative Pre-Launch Pricing — Subject to Pilot Validation</Badge>

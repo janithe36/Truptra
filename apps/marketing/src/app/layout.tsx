@@ -3,6 +3,12 @@ import localFont from "next/font/local";
 import { siteConfig } from "@/config/site";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import {
+  JsonLd,
+  buildOrganizationJsonLd,
+  buildWebSiteJsonLd,
+  getCanonicalSiteOrigin,
+} from "@/components/seo/JsonLd";
 import "./globals.css";
 
 const plusJakartaSans = localFont({
@@ -57,9 +63,22 @@ const jetbrainsMonoExt = localFont({
 });
 
 export const metadata: Metadata = {
-  title: `${siteConfig.brandName} — Calm Operating System for Indian Dine-In Restaurants`,
+  metadataBase: new URL(getCanonicalSiteOrigin()),
+  title: `${siteConfig.brandName} — Restaurant Operating System for Indian Dine-In`,
   description: siteConfig.description,
-  ...(process.env.GITHUB_PAGES === "true"
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: siteConfig.brandName,
+    title: `${siteConfig.brandName} — Restaurant Operating System for Indian Dine-In`,
+    description: siteConfig.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.brandName} — Restaurant Operating System for Indian Dine-In`,
+    description: siteConfig.description,
+  },
+  ...(process.env.NEXT_PUBLIC_ENV !== "production" || process.env.GITHUB_PAGES === "true"
     ? { robots: { index: false, follow: false } }
     : {}),
 };
@@ -82,6 +101,8 @@ export default function RootLayout({
   return (
     <html lang="en-IN" className={fontVariables}>
       <body className="min-h-screen flex flex-col bg-[#FAF9F7] text-[#171717] antialiased">
+        <JsonLd data={buildOrganizationJsonLd()} />
+        <JsonLd data={buildWebSiteJsonLd()} />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-[8px] focus:bg-[#C94A16] focus:px-4 focus:py-2.5 focus:text-[14px] focus:font-semibold focus:text-white focus:shadow-lg"

@@ -58,16 +58,19 @@ export function BrandLogo({
         {siteConfig.brandName}
       </span>
       {showTag ? (
-        <span
-          className={cn(
-            "hidden sm:inline-flex items-center rounded-full border px-2 py-0.5 font-mono text-[11px] font-medium tracking-[0.02em] leading-none",
-            isDark
-              ? "border-[#2A2D35] bg-[#1F222A] text-[#A1A6B3]"
-              : "border-[#E5E2DC] bg-[#F3F1ED] text-[#525252]",
-          )}
-        >
-          {siteConfig.statusLabel}
-        </span>
+        <>
+          <span className="sr-only"> — </span>
+          <span
+            className={cn(
+              "hidden sm:inline-flex items-center rounded-full border px-2 py-0.5 font-mono text-[11px] font-medium tracking-[0.02em] leading-none",
+              isDark
+                ? "border-[#2A2D35] bg-[#1F222A] text-[#A1A6B3]"
+                : "border-[#E5E2DC] bg-[#F3F1ED] text-[#525252]",
+            )}
+          >
+            {siteConfig.statusLabel}
+          </span>
+        </>
       ) : null}
     </span>
   );

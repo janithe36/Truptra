@@ -33,12 +33,18 @@ import {
 import { ReadinessBoardSection } from "@/components/sections/ReadinessBoardSection";
 import { FormatFitSelector } from "@/components/sections/FormatFitSelector";
 import { PricingPreviewSection } from "@/components/sections/PricingPreviewSection";
+import {
+  JsonLd,
+  buildFaqPageJsonLd,
+  buildSoftwareApplicationJsonLd,
+} from "@/components/seo/JsonLd";
 import { cn, withBasePath } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: `${siteConfig.brandName} — Calm Operating System for Indian Dine-In Restaurants`,
+  title: "Truptra — Restaurant Operating System for Indian Dine-In",
   description:
-    "Unite live table floor maps, station-wise Kitchen Display, waiter apps, optional zero-login QR ordering, and GST billing on hardware you already own.",
+    "Unite floor maps, station-wise dark KDS, waiter apps, optional zero-login QR ordering, and integer-paise GST billing on hardware you already own.",
+  alternates: { canonical: "/" },
 };
 
 const MARQUEE_ITEMS = [
@@ -212,6 +218,8 @@ const TRUST_ICONS = [Layers, Lock, Calculator, ShieldCheck] as const;
 export default function HomePage() {
   return (
     <div className="w-full bg-[#F7EEDB]">
+      <JsonLd data={buildSoftwareApplicationJsonLd()} />
+      <JsonLd data={buildFaqPageJsonLd(HOMEPAGE_FAQS)} />
       {/* 1. Bold Sunburst Orange Retro Hero (seamless under transparent sticky top header) */}
       <section
         id="sec-hero"

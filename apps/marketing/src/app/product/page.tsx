@@ -1,21 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, MonitorSmartphone } from "lucide-react";
-import { siteConfig } from "@/config/site";
 import { BYOD_HARDWARE_GUIDE, PRODUCT_SURFACES } from "@/data/modules";
 import { Badge, Button, Card } from "@/components/ui";
 import { FinalCtaBanner } from "@/components/sections/FinalCtaBanner";
+import {
+  JsonLd,
+  buildBreadcrumbJsonLd,
+  buildSoftwareApplicationJsonLd,
+} from "@/components/seo/JsonLd";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: `Product — 7 Dedicated Surfaces | ${siteConfig.brandName}`,
+  title: "Product Surfaces & BYOD Hardware Guide | Truptra Dine-In",
   description:
-    "Explore Guest QR, Floor Map, Dark-Mode Station KDS, Waiter App, Integer-Paise GST POS, Owner Analytics, and Security & Integrations with honest Phase 1–4 badges.",
+    "Explore Guest QR, Floor Map, Station KDS, Waiter App, GST POS, Analytics, and Security surfaces with honest Phase 1–4 badges and printer guidance.",
+  alternates: { canonical: "/product" },
 };
 
 export default function ProductPage() {
   return (
     <div className="w-full">
+      <JsonLd data={buildSoftwareApplicationJsonLd()} />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Product", path: "/product" },
+        ])}
+      />
       <section className="mx-auto w-full max-w-[1280px] px-4 py-12 md:px-6 lg:px-8 lg:py-16 space-y-6">
         <Badge variant="mvp-dev">Core Dine-In MVP · Pilot Development</Badge>
         <h1 className="max-w-[26ch] font-heading text-[30px] font-bold leading-[36px] tracking-[-0.025em] text-[#171717] sm:text-[40px] sm:leading-[46px]">
@@ -121,26 +133,25 @@ export default function ProductPage() {
                 <p className="text-[14px] font-semibold leading-[21px]">
                   {surface.deviceNote}
                 </p>
-                <p
+                <div
                   className={cn(
-                    "border-t pt-3 text-[13px] leading-[19px]",
+                    "border-t pt-3 flex items-center justify-between gap-2 text-[13px] leading-[19px]",
                     isDark
                       ? "border-[#2A2D35] text-[#A1A6B3]"
                       : "border-[#E5E2DC] text-[#525252]",
                   )}
                 >
-                  Interactive browser simulation for this surface mounts in Phase 3 on{" "}
                   <Link
                     href="/demo"
                     className={cn(
-                      "font-semibold underline underline-offset-4",
+                      "inline-flex items-center gap-1.5 font-semibold underline underline-offset-4",
                       isDark ? "text-[#E8632B]" : "text-[#C94A16]",
                     )}
                   >
-                    /demo
-                  </Link>{" "}
-                  using sample data.
-                </p>
+                    <span>Try this surface live inside the Interactive Demo</span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </section>
           );
