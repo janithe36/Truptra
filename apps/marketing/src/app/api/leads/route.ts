@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { formatZodFieldErrors, leadRequestSchema } from "@/lib/schemas";
-import { checkRateLimit } from "@/lib/rate-limit";
+import {
+  checkRateLimit,
+  claimIdempotencyKeyRedis,
+  releaseIdempotencyKeyRedis,
+} from "@/lib/rate-limit";
 import { verifyTurnstileToken } from "@/lib/turnstile";
 import { dispatchLead, generateLeadReferenceId } from "@/lib/leads-dispatcher";
 
@@ -102,10 +106,13 @@ export async function POST(request: Request) {
     );
   }
 
-  // 3. Idempotency dedupe check
+  // 3. Serverless-safe idempotency claim (Upstash Redis SET NX 24h TTL, in-memory fallback for local/unit tests)
   const now = Date.now();
   pruneIdempotencyCache(now);
   const idemKey = parsed.data.idempotencyKey;
+  const referenceId = generateLeadReferenceId();
+  let redisClaimed = false;
+
   if (idemKey) {
     const cached = idempotencyCache.get(idemKey);
     if (cached && cached.expiresAt > now) {
@@ -119,10 +126,25 @@ export async function POST(request: Request) {
         { status: 201 },
       );
     }
+
+    const redisClaim = await claimIdempotencyKeyRedis(idemKey, referenceId);
+    if (redisClaim !== null) {
+      if (!redisClaim.claimed) {
+        return NextResponse.json(
+          {
+            ok: true,
+            referenceId: redisClaim.existingReferenceId ?? referenceId,
+            intent: parsed.data.intent,
+            deduplicated: true,
+          },
+          { status: 201 },
+        );
+      }
+      redisClaimed = true;
+    }
   }
 
   // 4. Real dispatch via Resend + optional HMAC-signed webhook
-  const referenceId = generateLeadReferenceId();
   try {
     await dispatchLead(parsed.data, referenceId);
     if (idemKey) {
@@ -140,6 +162,10 @@ export async function POST(request: Request) {
       { status: 201 },
     );
   } catch (err) {
+    // Allow retry if upstream delivery failed after claiming key
+    if (redisClaimed && idemKey) {
+      await releaseIdempotencyKeyRedis(idemKey);
+    }
     const isConfigMissing =
       err instanceof Error && err.message === "EMAIL_NOT_CONFIGURED";
     return NextResponse.json(

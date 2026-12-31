@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
-import { AlertBanner } from "@/components/ui";
+import { AlertBanner } from "@/components/ui/AlertBanner";
 
 export interface LegalSection {
   id: string;
@@ -25,7 +25,7 @@ export function LegalPolicyLayout({
   return (
     <div className="mx-auto w-full max-w-[920px] px-4 py-12 md:px-6 lg:px-8 lg:py-16">
       <div className="space-y-4">
-        <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.04em] text-[#C94A16]">
+        <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.04em] text-[#A93B0E]">
           Legal &amp; DPDP Transparency · {lastUpdatedLabel}
         </p>
         <h1 className="font-heading text-[28px] font-bold leading-[34px] tracking-[-0.02em] text-[#171717] sm:text-[36px] sm:leading-[44px]">
@@ -62,7 +62,7 @@ export function LegalPolicyLayout({
             <li key={section.id}>
               <a
                 href={`#${section.id}`}
-                className="text-[14px] text-[#525252] underline-offset-4 hover:text-[#C94A16] hover:underline"
+                className="text-[14px] text-[#525252] underline-offset-4 hover:text-[#A93B0E] hover:underline"
               >
                 {section.heading}
               </a>
@@ -94,16 +94,16 @@ export function LegalPolicyLayout({
       </div>
 
       <div className="mt-12 flex flex-wrap items-center gap-4 border-t border-[#E5E2DC] pt-6 text-[14px] text-[#525252]">
-        <Link href="/privacy" className="hover:text-[#C94A16] underline-offset-4 hover:underline">
+        <Link href="/privacy" className="hover:text-[#A93B0E] underline-offset-4 hover:underline">
           Privacy Policy
         </Link>
-        <Link href="/terms" className="hover:text-[#C94A16] underline-offset-4 hover:underline">
+        <Link href="/terms" className="hover:text-[#A93B0E] underline-offset-4 hover:underline">
           Terms of Service
         </Link>
-        <Link href="/cookies" className="hover:text-[#C94A16] underline-offset-4 hover:underline">
+        <Link href="/cookies" className="hover:text-[#A93B0E] underline-offset-4 hover:underline">
           Cookie Policy
         </Link>
-        <Link href="/contact" className="hover:text-[#C94A16] underline-offset-4 hover:underline">
+        <Link href="/contact" className="hover:text-[#A93B0E] underline-offset-4 hover:underline">
           Contact Us
         </Link>
       </div>

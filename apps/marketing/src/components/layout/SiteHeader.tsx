@@ -1,20 +1,39 @@
 "use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, MessageCircle } from "lucide-react";
 import { PRIMARY_NAV_ITEMS } from "@/config/navigation";
-import { buildWhatsAppUrl, siteConfig } from "@/config/site";
+import { buildWhatsAppUrl } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { MobileNavDrawer } from "./MobileNavDrawer";
+
+const MobileNavDrawer = dynamic(
+  () => import("./MobileNavDrawer").then((mod) => mod.MobileNavDrawer),
+  { ssr: false },
+);
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = React.useState(false);
   const [drawerOpen, setDrawerOpen] = React.useState(false);
+  const [drawerMounted, setDrawerMounted] = React.useState(false);
+  const menuBtnRef = React.useRef<HTMLButtonElement | null>(null);
   const whatsappUrl = buildWhatsAppUrl();
+
+  const handleOpenDrawer = () => {
+    setDrawerMounted(true);
+    setDrawerOpen(true);
+  };
+
+  const handleDrawerOpenChange = (open: boolean) => {
+    setDrawerOpen(open);
+    if (!open) {
+      requestAnimationFrame(() => menuBtnRef.current?.focus());
+    }
+  };
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 48);
@@ -39,10 +58,10 @@ export function SiteHeader() {
         <div className="mx-auto flex h-[60px] lg:h-[68px] w-full max-w-[1320px] items-center justify-between gap-3 px-4 md:px-6 lg:px-8">
           <Link
             href="/"
-            aria-label={`${siteConfig.brandName} home`}
             className="shrink-0 rounded-[6px] py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5B841]"
           >
             <BrandLogo showTag tone={overHero ? "dark" : "light"} />
+            <span className="sr-only"> home</span>
           </Link>
 
           <nav
@@ -126,8 +145,9 @@ export function SiteHeader() {
               Demo
             </Link>
             <button
+              ref={menuBtnRef}
               type="button"
-              onClick={() => setDrawerOpen(true)}
+              onClick={handleOpenDrawer}
               aria-label="Open navigation menu"
               aria-expanded={drawerOpen}
               className={cn(
@@ -143,7 +163,9 @@ export function SiteHeader() {
         </div>
       </header>
 
-      <MobileNavDrawer open={drawerOpen} onOpenChange={setDrawerOpen} />
+      {drawerMounted ? (
+        <MobileNavDrawer open={drawerOpen} onOpenChange={handleDrawerOpenChange} />
+      ) : null}
     </>
   );
 }

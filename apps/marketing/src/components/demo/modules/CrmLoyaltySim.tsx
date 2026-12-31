@@ -173,7 +173,7 @@ export function CrmLoyaltySim() {
               </div>
               <div className="flex justify-between border-t border-[#E5E2DC] pt-1 font-bold text-[#171717]">
                 <dt>Exact Total Outlay</dt>
-                <dd className="font-mono text-[#C94A16]">{formatInr(waEstimate.totalPaise)}</dd>
+                <dd className="font-mono text-[#A93B0E]">{formatInr(waEstimate.totalPaise)}</dd>
               </div>
             </dl>
           </div>

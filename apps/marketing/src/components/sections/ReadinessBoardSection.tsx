@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { ROADMAP_COLUMNS } from "@/data/modules";
-import { Badge } from "@/components/ui";
+import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";
 
 /**

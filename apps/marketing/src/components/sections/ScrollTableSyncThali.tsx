@@ -235,8 +235,12 @@ export function ScrollTableSyncThali() {
 
             {/* 7 glowing progress pills */}
             <div
-              className="flex items-center gap-2"
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={7}
+              aria-valuenow={landedCount}
               aria-label={`${landedCount} of 7 OS steps revealed`}
+              className="flex items-center gap-2"
             >
               {SYNC_BOWLS.map((bowl, idx) => {
                 const active = progress >= bowl.threshold || isStaticMode;

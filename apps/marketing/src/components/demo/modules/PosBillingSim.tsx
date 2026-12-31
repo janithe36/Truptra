@@ -252,7 +252,7 @@ export function PosBillingSim() {
                 </span>
                 <span className="flex w-full items-center justify-between font-mono text-[11px] text-[#525252] tabular-nums">
                   <span>{dish.soldOut ? "86 SOLD OUT" : formatInr(dish.fullPaise, { showDecimals: false })}</span>
-                  {!dish.soldOut ? <Plus className="h-3.5 w-3.5 text-[#C94A16]" aria-hidden="true" /> : null}
+                  {!dish.soldOut ? <Plus className="h-3.5 w-3.5 text-[#A93B0E]" aria-hidden="true" /> : null}
                 </span>
               </button>
             ))}
@@ -358,21 +358,23 @@ export function PosBillingSim() {
               <dd className="font-mono">{formatInr(bill.gst.sgstPaise)}</dd>
             </div>
             <div className="flex items-center justify-between text-[#525252]">
-              <label htmlFor="pos-tip-toggle" className="flex cursor-pointer items-center gap-2">
-                <input
-                  id="pos-tip-toggle"
-                  type="checkbox"
-                  checked={tipEnabled}
-                  onChange={(e) => setTipEnabled(e.target.checked)}
-                  className="h-4 w-4 accent-[#C94A16]"
-                />
-                <span>Optional Voluntary 10% Tip (post-tax)</span>
-              </label>
+              <dt>
+                <label htmlFor="pos-tip-toggle" className="flex cursor-pointer items-center gap-2">
+                  <input
+                    id="pos-tip-toggle"
+                    type="checkbox"
+                    checked={tipEnabled}
+                    onChange={(e) => setTipEnabled(e.target.checked)}
+                    className="h-4 w-4 accent-[#C94A16]"
+                  />
+                  <span>Optional Voluntary 10% Tip (post-tax)</span>
+                </label>
+              </dt>
               <dd className="font-mono">{formatInr(bill.tipPaise)}</dd>
             </div>
             <div className="flex justify-between border-t border-[#E5E2DC] pt-2 text-[16px] font-bold text-[#171717]">
               <dt>Grand Total</dt>
-              <dd className="font-mono text-[#C94A16]" data-testid="pos-grand-total">
+              <dd className="font-mono text-[#A93B0E]" data-testid="pos-grand-total">
                 {formatInr(bill.grandTotalPaise)}
               </dd>
             </div>

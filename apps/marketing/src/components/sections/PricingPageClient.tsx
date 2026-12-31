@@ -10,7 +10,7 @@ import {
   type BillingCycle,
 } from "@/config/pricing";
 import { calculateWhatsAppCampaignCost, formatInr } from "@/lib/money";
-import { BillingCycleSwitch, PricingCard } from "@/components/ui";
+import { BillingCycleSwitch, PricingCard } from "@/components/ui/PricingCard";
 import { cn } from "@/lib/utils";
 
 const WA_VOLUMES = [100, 500, 1000] as const;
@@ -222,7 +222,7 @@ export function PricingPageClient() {
             </div>
             <div className="flex items-center justify-between border-t border-[#E5E2DC] pt-2">
               <dt className="font-semibold text-[#171717]">Total Cash Outlay</dt>
-              <dd className="font-heading text-[20px] font-bold text-[#C94A16]">
+              <dd className="font-heading text-[20px] font-bold text-[#A93B0E]">
                 {formatInr(waEstimate.totalPaise)}
               </dd>
             </div>

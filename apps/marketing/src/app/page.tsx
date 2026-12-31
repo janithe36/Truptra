@@ -19,13 +19,12 @@ import {
 import { siteConfig } from "@/config/site";
 import { FAIR_COMPARISON_ROWS, TRUST_PILLARS } from "@/data/modules";
 import { HOMEPAGE_FAQS } from "@/data/faqs";
-import {
-  ComparisonTable,
-  FaqAccordion,
-} from "@/components/ui";
+import { ComparisonTable } from "@/components/ui/ComparisonTable";
+import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { HeroLiveTableSyncWidget } from "@/components/demo/HeroLiveTableSyncWidget";
 import { SandboxLazyLoader } from "@/components/demo/SandboxLazyLoader";
 import { ScrollTableSyncThali } from "@/components/sections/ScrollTableSyncThali";
+import { SectionReveal } from "@/components/motion/MotionIsland";
 import {
   StackedSurfaceDeck,
   type SurfacePosterItem,
@@ -74,7 +73,7 @@ const FRICTION_CARDS = [
   },
   {
     icon: Calculator,
-    tone: "bg-[#EA580C] text-white",
+    tone: "bg-[#C2410C] text-white",
     title: "Slow Group Checkouts",
     before: "Staff waste 10 minutes manually splitting UPI and cash at peak rush.",
     after: "Exact integer-paise CGST/SGST bills with equal or mixed splits.",
@@ -91,11 +90,11 @@ const FRICTION_CARDS = [
 const SURFACE_POSTERS: readonly SurfacePosterItem[] = [
   {
     id: "qr-waiter",
-    bg: "bg-[#EA580C]",
+    bg: "bg-[#C2410C]",
     text: "text-white",
-    sub: "text-[#FEF08A]",
+    sub: "text-[#FEF9C3]",
     btnBg: "bg-[#FFFBF2] text-[#171717]",
-    iconBg: "bg-[#FFFBF2] text-[#EA580C]",
+    iconBg: "bg-[#FFFBF2] text-[#C2410C]",
     iconKey: "smartphone",
     badge: "CORE MVP · PHASE 1",
     title: "QR Ordering & Waiter App",
@@ -308,7 +307,7 @@ export default function HomePage() {
         aria-labelledby="problems-heading"
         className="w-full bg-[#F7EEDB] py-16 lg:py-20"
       >
-        <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-10 px-4 md:px-6 lg:grid-cols-12 lg:px-8">
+        <SectionReveal className="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-10 px-4 md:px-6 lg:grid-cols-12 lg:px-8">
           <div className="relative lg:col-span-6">
             <div className="relative -rotate-1 overflow-hidden rounded-[20px] border-[3px] border-[#171717] bg-white p-2 retro-shadow-lg">
               <div className="relative aspect-[16/10] overflow-hidden rounded-[14px]">
@@ -331,7 +330,7 @@ export default function HomePage() {
 
           <div className="space-y-6 lg:col-span-6">
             <div className="space-y-2">
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#B84214]">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#9A3412]">
                 The Real Dine-In Friction
               </p>
               <h2
@@ -367,7 +366,7 @@ export default function HomePage() {
               })}
             </div>
           </div>
-        </div>
+        </SectionReveal>
       </section>
 
       {/* 4. SIGNATURE SCROLL-DRIVEN THALI ("Scroll to serve Table 05." -> "Table 05 taiyaar hai.") */}
@@ -381,7 +380,7 @@ export default function HomePage() {
       >
         <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6 lg:px-8 space-y-8">
           <div className="mx-auto max-w-[70ch] text-center space-y-2.5">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#B84214]">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#9A3412]">
               Cross-Synchronized Sandbox · No Email Gate
             </p>
             <h2
@@ -409,7 +408,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/demo"
-              className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-full border-2 border-[#171717] bg-[#EA580C] px-5 text-[12px] font-black uppercase text-white retro-shadow-sm"
+              className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-full border-2 border-[#171717] bg-[#C2410C] px-5 text-[12px] font-black uppercase text-white retro-shadow-sm"
             >
               <span>Open Fullscreen</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -556,7 +555,7 @@ export default function HomePage() {
       >
         <div className="mx-auto w-full max-w-[1120px] px-4 md:px-6 lg:px-8 space-y-10">
           <div className="text-center space-y-2">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#B84214]">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#9A3412]">
               One Platform · Honest Build Phases
             </p>
             <h2
@@ -565,7 +564,7 @@ export default function HomePage() {
             >
               6 surfaces. Zero vaporware.
             </h2>
-            <p className="text-[14px] font-bold text-[#B84214]">
+            <p className="text-[14px] font-bold text-[#9A3412]">
               जो आज बन रहा है वही साफ दिखता है — कोई झूठा वादा नहीं
             </p>
           </div>
@@ -575,7 +574,7 @@ export default function HomePage() {
           {/* Complete Honest Readiness Board (sec-readiness) */}
           <div id="sec-readiness" className="scroll-mt-24 space-y-6 pt-8">
             <div className="text-center space-y-2">
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#B84214]">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#9A3412]">
                 Full Public Roadmap
               </p>
               <h3 className="font-heading text-[24px] font-black uppercase text-[#171717] sm:text-[30px]">
@@ -599,7 +598,7 @@ export default function HomePage() {
       >
         <div className="mx-auto w-full max-w-[1152px] px-4 md:px-6 lg:px-8 space-y-10">
           <div className="mx-auto max-w-[68ch] text-center space-y-2">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#B84214]">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#9A3412]">
               Fair Category Comparison
             </p>
             <h2
@@ -626,7 +625,7 @@ export default function HomePage() {
       >
         <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6 lg:px-8 space-y-10">
           <div className="mx-auto max-w-[68ch] text-center space-y-2">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#B84214]">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#9A3412]">
               Radical Pricing Clarity
             </p>
             <h2
@@ -657,7 +656,7 @@ export default function HomePage() {
               </p>
             </div>
             <div className="flex flex-col items-center justify-center gap-3 p-8 text-center md:col-span-7">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-[12px] border-2 border-[#171717] bg-[#FFF0E6] text-[#EA580C] retro-shadow-sm">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-[12px] border-2 border-[#171717] bg-[#FFF0E6] text-[#C2410C] retro-shadow-sm">
                 <Phone className="h-5 w-5" aria-hidden="true" />
               </span>
               <p className="font-heading text-[19px] font-black uppercase text-[#171717]">
@@ -707,7 +706,7 @@ export default function HomePage() {
                   className="rounded-[16px] border border-white/15 bg-white/10 p-5 space-y-3"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#EA580C] text-white">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#C2410C] text-white">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <span className="rounded-full bg-[#F5B841]/20 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#FDE68A]">
@@ -748,9 +747,9 @@ export default function HomePage() {
         aria-labelledby="faq-heading"
         className="w-full bg-[#F7EEDB] py-16 lg:py-20"
       >
-        <div className="mx-auto w-full max-w-[780px] px-4 md:px-6 space-y-8">
+        <SectionReveal className="mx-auto w-full max-w-[780px] px-4 md:px-6 space-y-8">
           <div className="text-center space-y-2">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#B84214]">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#9A3412]">
               Straight Answers
             </p>
             <h2
@@ -762,7 +761,7 @@ export default function HomePage() {
           </div>
 
           <FaqAccordion items={HOMEPAGE_FAQS} defaultValue="live-vs-pilot" />
-        </div>
+        </SectionReveal>
       </section>
     </div>
   );

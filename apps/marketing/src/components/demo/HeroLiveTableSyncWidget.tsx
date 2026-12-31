@@ -2,9 +2,11 @@
 
 import * as React from "react";
 import Link from "next/link";
+import * as m from "motion/react-m";
 import { ArrowRight, CheckCircle2, ChefHat, ReceiptIndianRupee, Smartphone } from "lucide-react";
 import { formatInr } from "@/lib/money";
 import { SimulationBanner } from "@/components/ui/DeviceFrame";
+import { MotionIsland } from "@/components/motion/MotionIsland";
 import { cn } from "@/lib/utils";
 
 type SyncStep = 1 | 2 | 3;
@@ -26,8 +28,15 @@ const STEPS: readonly {
  */
 export function HeroLiveTableSyncWidget() {
   const [step, setStep] = React.useState<SyncStep>(1);
+  const [hasSwitched, setHasSwitched] = React.useState(false);
+
+  const selectStep = (next: SyncStep) => {
+    setHasSwitched(true);
+    setStep(next);
+  };
 
   return (
+    <MotionIsland mode="animation">
     <div className="relative flex min-h-[430px] flex-col overflow-hidden rounded-[20px] border-[3px] border-[#171717] bg-[#FFFBF2] retro-shadow-lg text-[#171717]">
       <SimulationBanner
         outletLabel="Zaika Spice Kitchen"
@@ -51,7 +60,7 @@ export function HeroLiveTableSyncWidget() {
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setStep(s.id)}
+                onClick={() => selectStep(s.id)}
                 className={cn(
                   "flex min-h-[44px] items-center justify-center gap-1.5 rounded-[8px] px-2 text-[12px] font-semibold transition-colors duration-150 cursor-pointer",
                   active
@@ -67,10 +76,14 @@ export function HeroLiveTableSyncWidget() {
           })}
         </div>
 
-        {/* Step panel — fixed minimum height prevents CLS on step switches */}
-        <div
+        {/* Step panel — opacity: 1 on SSR first paint (LCP safe); 180ms crossfade on switches */}
+        <m.div
+          key={step}
           role="tabpanel"
-          className="min-h-[224px] rounded-[12px] border border-[#E5E2DC] bg-[#FAF9F7] p-4 transition-opacity duration-150"
+          initial={hasSwitched ? { opacity: 0.25, y: 4 } : false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          className="min-h-[224px] rounded-[12px] border border-[#E5E2DC] bg-[#FAF9F7] p-4"
         >
           {step === 1 ? (
             <div className="space-y-3">
@@ -102,7 +115,7 @@ export function HeroLiveTableSyncWidget() {
                   <span className="font-mono text-[#171717]">{formatInr(8_000)}</span>
                 </li>
               </ul>
-              <p className="font-mono text-[12px] font-semibold text-[#C94A16] tabular-nums">
+              <p className="font-mono text-[12px] font-semibold text-[#A93B0E] tabular-nums">
                 Subtotal: {formatInr(120_000)} → Tap step 2 to fire stations
               </p>
             </div>
@@ -159,7 +172,7 @@ export function HeroLiveTableSyncWidget() {
                 </div>
                 <div className="flex justify-between border-t border-[#E5E2DC] pt-2 text-[15px] font-bold text-[#171717]">
                   <dt>Grand Total</dt>
-                  <dd className="font-mono text-[#C94A16]">{formatInr(126_000)}</dd>
+                  <dd className="font-mono text-[#A93B0E]">{formatInr(126_000)}</dd>
                 </div>
               </dl>
               <div className="grid grid-cols-2 gap-2 text-[12px] font-semibold tabular-nums">
@@ -172,12 +185,12 @@ export function HeroLiveTableSyncWidget() {
               </div>
             </div>
           )}
-        </div>
+        </m.div>
 
         <div className="flex flex-wrap items-center justify-between gap-2">
           <a
             href="#sec-simulator"
-            className="text-[13px] font-semibold text-[#C94A16] underline-offset-4 hover:underline"
+            className="text-[13px] font-semibold text-[#A93B0E] underline-offset-4 hover:underline"
           >
             Jump to full 8-module sandbox ↓
           </a>
@@ -191,5 +204,6 @@ export function HeroLiveTableSyncWidget() {
         </div>
       </div>
     </div>
+    </MotionIsland>
   );
 }

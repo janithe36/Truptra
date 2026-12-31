@@ -29,6 +29,15 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: {
+    optimizePackageImports: [
+      "lucide-react",
+      "@radix-ui/react-accordion",
+      "@radix-ui/react-dialog",
+      "@radix-ui/react-tabs",
+      "@radix-ui/react-switch",
+    ],
+  },
   output: isStaticExport ? "export" : undefined,
   basePath: process.env.GITHUB_PAGES === "true" ? "/Truptra" : undefined,
   trailingSlash: isStaticExport ? true : undefined,

@@ -13,10 +13,10 @@ export function SiteFooter() {
             <div className="lg:col-span-4 space-y-4">
               <Link
                 href="/"
-                aria-label={`${siteConfig.brandName} home`}
                 className="inline-flex rounded-[6px]"
               >
                 <BrandLogo showTag tone="dark" />
+                <span className="sr-only"> home</span>
               </Link>
               <p className="max-w-[34ch] text-[14px] leading-[22px] text-[#FEE2E2]">
                 {siteConfig.tagline}

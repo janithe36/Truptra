@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PRICING_FAQS } from "@/data/faqs";
-import { Badge, FaqAccordion } from "@/components/ui";
+import { Badge } from "@/components/ui/Badge";
+import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { PricingPageClient } from "@/components/sections/PricingPageClient";
 import { FinalCtaBanner } from "@/components/sections/FinalCtaBanner";
 import {

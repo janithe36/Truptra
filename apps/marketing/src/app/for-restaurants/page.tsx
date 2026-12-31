@@ -4,7 +4,8 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { RESTAURANT_FORMATS } from "@/data/modules";
-import { Badge, Button } from "@/components/ui";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 import { FinalCtaBanner } from "@/components/sections/FinalCtaBanner";
 import { JsonLd, buildBreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { withBasePath } from "@/lib/utils";
@@ -111,7 +112,7 @@ export default function ForRestaurantsPage() {
       >
         <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6 lg:px-8 space-y-8">
           <div className="max-w-[68ch] space-y-2">
-            <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#C94A16]">
+            <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#A93B0E]">
               Honest Fit Checklist
             </p>
             <h2
