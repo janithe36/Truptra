@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -20,24 +21,60 @@ import { siteConfig } from "@/config/site";
 import { FAIR_COMPARISON_ROWS, TRUST_PILLARS } from "@/data/modules";
 import { HOMEPAGE_FAQS } from "@/data/faqs";
 import { ComparisonTable } from "@/components/ui/ComparisonTable";
-import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { HeroLiveTableSyncWidget } from "@/components/demo/HeroLiveTableSyncWidget";
 import { SandboxLazyLoader } from "@/components/demo/SandboxLazyLoader";
-import { ScrollTableSyncThali } from "@/components/sections/ScrollTableSyncThali";
-import { SectionReveal } from "@/components/motion/MotionIsland";
-import {
-  StackedSurfaceDeck,
-  type SurfacePosterItem,
-} from "@/components/sections/StackedSurfaceDeck";
-import { ReadinessBoardSection } from "@/components/sections/ReadinessBoardSection";
-import { FormatFitSelector } from "@/components/sections/FormatFitSelector";
-import { PricingPreviewSection } from "@/components/sections/PricingPreviewSection";
+import { SectionReveal } from "@/components/motion/SectionReveal";
+import type { SurfacePosterItem } from "@/components/sections/StackedSurfaceDeck";
 import {
   JsonLd,
   buildFaqPageJsonLd,
   buildSoftwareApplicationJsonLd,
 } from "@/components/seo/JsonLd";
 import { cn, withBasePath } from "@/lib/utils";
+
+const ScrollTableSyncThali = dynamic(
+  () => import("@/components/sections/ScrollTableSyncThali").then((m) => m.ScrollTableSyncThali),
+  {
+    loading: () => (
+      <div className="w-full min-h-[540px] lg:h-[260vh] bg-[#1B3D2B] border-y-2 border-[#171717]" aria-hidden="true" />
+    ),
+  },
+);
+
+const StackedSurfaceDeck = dynamic(
+  () => import("@/components/sections/StackedSurfaceDeck").then((m) => m.StackedSurfaceDeck),
+  {
+    loading: () => <div className="w-full min-h-[1200px]" aria-hidden="true" />,
+  },
+);
+
+const ReadinessBoardSection = dynamic(
+  () => import("@/components/sections/ReadinessBoardSection").then((m) => m.ReadinessBoardSection),
+  {
+    loading: () => <div className="w-full min-h-[260px]" aria-hidden="true" />,
+  },
+);
+
+const FormatFitSelector = dynamic(
+  () => import("@/components/sections/FormatFitSelector").then((m) => m.FormatFitSelector),
+  {
+    loading: () => <div className="w-full min-h-[420px]" aria-hidden="true" />,
+  },
+);
+
+const PricingPreviewSection = dynamic(
+  () => import("@/components/sections/PricingPreviewSection").then((m) => m.PricingPreviewSection),
+  {
+    loading: () => <div className="w-full min-h-[520px]" aria-hidden="true" />,
+  },
+);
+
+const FaqAccordion = dynamic(
+  () => import("@/components/ui/FaqAccordion").then((m) => m.FaqAccordion),
+  {
+    loading: () => <div className="w-full min-h-[460px]" aria-hidden="true" />,
+  },
+);
 
 export const metadata: Metadata = {
   title: "Truptra — Restaurant Operating System for Indian Dine-In",

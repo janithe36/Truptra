@@ -30,6 +30,11 @@ describe("File 07 WCAG 2.1/2.2 AA contrast verification", () => {
     { label: "Light Muted text on Subtle", fg: "#6B6B6B", bg: "#F3F1ED", min: 4.5 },
     { label: "White text on Brand Primary CTA", fg: "#FFFFFF", bg: "#C94A16", min: 4.5 },
     { label: "White text on Brand Hover CTA", fg: "#FFFFFF", bg: "#A93B0E", min: 4.5 },
+    { label: "White text on Deep Sunburst Orange (#C2410C)", fg: "#FFFFFF", bg: "#C2410C", min: 4.5 },
+    { label: "Warm Cream highlight on Deep Sunburst Orange (#C2410C)", fg: "#FEF9C3", bg: "#C2410C", min: 4.5 },
+    { label: "Brand Hover text on Canvas (#FAF9F7)", fg: "#A93B0E", bg: "#FAF9F7", min: 4.5 },
+    { label: "Brand Hover text on Subtle (#F3F1ED)", fg: "#A93B0E", bg: "#F3F1ED", min: 4.5 },
+    { label: "Deep Rust eyebrow on Cream (#EFE4CC)", fg: "#9A3412", bg: "#EFE4CC", min: 4.5 },
     { label: "Brand Hover text on Brand Soft tint", fg: "#A93B0E", bg: "#FFF3ED", min: 4.5 },
     { label: "White text on WhatsApp green button", fg: "#FFFFFF", bg: "#15803D", min: 4.5 },
 

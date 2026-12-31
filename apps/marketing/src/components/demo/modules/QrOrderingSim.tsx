@@ -110,7 +110,11 @@ export function QrOrderingSim() {
 
   const copyWifi = () => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
-      void navigator.clipboard.writeText(DEMO_SAMPLE_OUTLET.wifiCode).catch(() => {});
+      navigator.clipboard
+        .writeText(DEMO_SAMPLE_OUTLET.wifiCode)
+        .then(() => setCopiedWifi(true))
+        .catch(() => setCopiedWifi(false));
+      return;
     }
     setCopiedWifi(true);
   };

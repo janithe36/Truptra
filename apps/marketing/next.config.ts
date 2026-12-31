@@ -29,6 +29,8 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Emit <meta name="description"> & OG tags inside <head> (not streamed in <body>) for Lighthouse & crawlers
+  htmlLimitedBots: /.*/,
   experimental: {
     optimizePackageImports: [
       "lucide-react",
