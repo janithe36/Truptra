@@ -28,7 +28,7 @@ export function HeroLiveTableSyncWidget() {
   const [step, setStep] = React.useState<SyncStep>(1);
 
   return (
-    <div className="flex min-h-[430px] flex-col overflow-hidden rounded-[16px] border border-[#E5E2DC] bg-white shadow-sm">
+    <div className="relative flex min-h-[430px] flex-col overflow-hidden rounded-[20px] border-[3px] border-[#171717] bg-[#FFFBF2] retro-shadow-lg text-[#171717]">
       <SimulationBanner
         outletLabel="Zaika Spice Kitchen"
         readinessLabel="Table 05 Live Sync"
