@@ -4,11 +4,13 @@ import {
   LegalPolicyLayout,
   type LegalSection,
 } from "@/components/sections/LegalPolicyLayout";
+import { JsonLd, buildBreadcrumbJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: `Cookie Policy (Draft) | ${siteConfig.brandName}`,
+  title: "Draft Cookie & Storage Policy | Truptra Marketing",
   description:
-    "Plain-language Cookie Policy detailing zero ad trackers, zero auth cookies, and strictly necessary browser storage on the Truptra marketing site.",
+    "Plain-language Cookie Policy detailing zero advertising trackers, zero auth cookies, and minimal essential browser storage on the Truptra site.",
+  alternates: { canonical: "/cookies" },
 };
 
 const SECTIONS: readonly LegalSection[] = [
@@ -30,11 +32,11 @@ const SECTIONS: readonly LegalSection[] = [
     id: "functional-storage",
     heading: "3. Minimal Functional Storage & Security Checks",
     paragraphs: [
-      "As interactive capabilities roll out across Phases 3–4, the site may rely strictly on necessary mechanisms:",
+      "This site relies strictly on essential mechanisms for interactive previews and anti-spam protection:",
     ],
     bullets: [
       "In-memory client state for interactive demo simulations (resets on refresh or via Reset Demo)",
-      "Cloudflare Turnstile anti-spam verification token strictly on form pages (Phase 4)",
+      "Cloudflare Turnstile anti-spam verification token strictly on form pages",
       "Optional cookieless, non-PII aggregate analytics honoring browser Do-Not-Track settings",
     ],
   },
@@ -49,11 +51,19 @@ const SECTIONS: readonly LegalSection[] = [
 
 export default function CookiesPage() {
   return (
-    <LegalPolicyLayout
-      title="Cookie Policy (Draft)"
-      summary="How this marketing website minimizes cookies and local storage with zero advertising trackers."
-      lastUpdatedLabel="Draft · Pre-Counsel"
-      sections={SECTIONS}
-    />
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Cookie Policy", path: "/cookies" },
+        ])}
+      />
+      <LegalPolicyLayout
+        title="Cookie Policy (Draft)"
+        summary="How this marketing website minimizes cookies and local storage with zero advertising trackers."
+        lastUpdatedLabel="Draft · Pre-Counsel"
+        sections={SECTIONS}
+      />
+    </>
   );
 }

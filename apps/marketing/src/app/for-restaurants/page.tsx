@@ -6,12 +6,14 @@ import { siteConfig } from "@/config/site";
 import { RESTAURANT_FORMATS } from "@/data/modules";
 import { Badge, Button } from "@/components/ui";
 import { FinalCtaBanner } from "@/components/sections/FinalCtaBanner";
+import { JsonLd, buildBreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { withBasePath } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: `For Indian Restaurants & Format Fit Guide | ${siteConfig.brandName}`,
+  title: "Format Fit Guide for Indian Dine-In Venues | Truptra",
   description:
-    "Honest format-fit guide for Casual Dining, Cafes & Bakeries, 2–10 Outlet Brands, and QSR/Food Courts—including where Truptra is not the right fit today.",
+    "Honest format-fit guide for Casual Dining, Cafes, 2–10 Outlet Brands, and QSRs—plus where Truptra is not the right fit today (Swiggy/Zomato P4+).",
+  alternates: { canonical: "/for-restaurants" },
 };
 
 const GOOD_FIT = [
@@ -32,6 +34,12 @@ const WAIT_FIT = [
 export default function ForRestaurantsPage() {
   return (
     <div className="w-full">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "For Restaurants", path: "/for-restaurants" },
+        ])}
+      />
       <section className="mx-auto w-full max-w-[1280px] px-4 py-12 md:px-6 lg:px-8 lg:py-16 space-y-4">
         <Badge variant="mvp-dev">India-First Dine-In Focus</Badge>
         <h1 className="max-w-[26ch] font-heading text-[30px] font-bold leading-[36px] tracking-[-0.025em] text-[#171717] sm:text-[42px] sm:leading-[48px]">

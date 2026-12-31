@@ -1,19 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { siteConfig } from "@/config/site";
 import { Badge, Button, SimulationBanner } from "@/components/ui";
 import { SandboxLazyLoader } from "@/components/demo/SandboxLazyLoader";
+import { LeadCaptureForm } from "@/components/forms/LeadCaptureForm";
+import { JsonLd, buildBreadcrumbJsonLd } from "@/components/seo/JsonLd";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: `Interactive Demo Sandbox | ${siteConfig.brandName}`,
+  title: "Interactive 8-Module Restaurant OS Sandbox | Truptra OS",
   description:
-    "Explore Truptra's cross-synchronized 8-module restaurant workflow in your browser—zero signup gate, clearly labeled sample restaurant data.",
+    "Click through Truptra's cross-synchronized POS, QR, KDS, Floor Map, Waiter, Analytics, CRM, and Inventory sandbox—zero signup, sample data only.",
+  alternates: { canonical: "/demo" },
 };
 
 export default function DemoPage() {
   return (
     <div className="w-full">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Interactive Demo", path: "/demo" },
+        ])}
+      />
       <div className="w-full border-b border-[#E5E2DC] bg-white">
         <SimulationBanner
           readinessLabel="Zero Signup Gate · All 8 Modules Live"
@@ -42,6 +52,25 @@ export default function DemoPage() {
         </div>
 
         <SandboxLazyLoader initialTab="pos" fullscreen />
+
+        {/* Compact Walkthrough Request below sandbox (never gates the simulator above) */}
+        <section
+          aria-labelledby="demo-walkthrough-heading"
+          className="mx-auto mt-8 max-w-[760px] rounded-[16px] border border-[#E5E2DC] bg-white p-6 sm:p-8 space-y-4"
+        >
+          <div className="space-y-1">
+            <h2
+              id="demo-walkthrough-heading"
+              className="font-heading text-[22px] font-bold text-[#171717]"
+            >
+              Want to walk through this with your own menu?
+            </h2>
+            <p className="text-[14px] text-[#525252]">
+              Optional — request a focused 15-minute walkthrough. No pressure, and the sandbox above stays completely open without submitting.
+            </p>
+          </div>
+          <LeadCaptureForm intent="DEMO" compact idPrefix="demo-walkthrough" />
+        </section>
       </section>
     </div>
   );

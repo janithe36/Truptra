@@ -6,11 +6,13 @@ import { CAPABILITY_MATRIX, TRUST_PILLARS } from "@/data/modules";
 import { Badge, Button, Card } from "@/components/ui";
 import { ReadinessBoardSection } from "@/components/sections/ReadinessBoardSection";
 import { FinalCtaBanner } from "@/components/sections/FinalCtaBanner";
+import { JsonLd, buildBreadcrumbJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: `About & Public Roadmap | ${siteConfig.brandName}`,
+  title: "About Truptra & Complete 24-Item Public Roadmap (IN)",
   description:
-    "Why we are building Truptra for Friday-night Indian dine-in hospitality, our 4 architectural pillars, and the complete 24-item public readiness roadmap.",
+    "Why we are building Truptra for lively Indian dine-in rooms, our 4 engineering pillars, and exact Phase 1–4 readiness across all 24 capabilities.",
+  alternates: { canonical: "/about" },
 };
 
 const PILLAR_ICONS = [Layers, Lock, Calculator, ShieldCheck] as const;
@@ -18,6 +20,12 @@ const PILLAR_ICONS = [Layers, Lock, Calculator, ShieldCheck] as const;
 export default function AboutPage() {
   return (
     <div className="w-full">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About & Roadmap", path: "/about" },
+        ])}
+      />
       <section className="mx-auto w-full max-w-[1280px] px-4 py-12 md:px-6 lg:px-8 lg:py-16 space-y-6">
         <Badge variant="available">Phase 0 Blueprint Complete · Early Access</Badge>
         <h1 className="max-w-[26ch] font-heading text-[30px] font-bold leading-[36px] tracking-[-0.025em] text-[#171717] sm:text-[42px] sm:leading-[48px]">

@@ -4,11 +4,13 @@ import {
   LegalPolicyLayout,
   type LegalSection,
 } from "@/components/sections/LegalPolicyLayout";
+import { JsonLd, buildBreadcrumbJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: `Terms of Service (Draft) | ${siteConfig.brandName}`,
+  title: "Draft Terms of Service & Pre-Launch Terms | Truptra",
   description:
-    "Plain-language draft Terms of Service for the Truptra B2B SaaS marketing website, clarifying pre-launch status, sample simulations, and FSSAI responsibility.",
+    "Plain-language draft Terms of Service for the Truptra marketing site, clarifying early-access status, sample data, and restaurant FSSAI duties.",
+  alternates: { canonical: "/terms" },
 };
 
 const SECTIONS: readonly LegalSection[] = [
@@ -57,11 +59,19 @@ const SECTIONS: readonly LegalSection[] = [
 
 export default function TermsPage() {
   return (
-    <LegalPolicyLayout
-      title="Terms of Service (Draft)"
-      summary="Clear pre-launch website terms separating Truptra's SaaS technology role from restaurant FSSAI, tax, and guest dining obligations."
-      lastUpdatedLabel="Draft · Pre-Counsel"
-      sections={SECTIONS}
-    />
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Terms of Service", path: "/terms" },
+        ])}
+      />
+      <LegalPolicyLayout
+        title="Terms of Service (Draft)"
+        summary="Clear pre-launch website terms separating Truptra's SaaS technology role from restaurant FSSAI, tax, and guest dining obligations."
+        lastUpdatedLabel="Draft · Pre-Counsel"
+        sections={SECTIONS}
+      />
+    </>
   );
 }

@@ -2,16 +2,26 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { Badge } from "@/components/ui";
 import { ContactPageClient } from "@/components/sections/ContactPageClient";
+import { JsonLd, buildBreadcrumbJsonLd } from "@/components/seo/JsonLd";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: `Contact & Founding Pilot Intake | ${siteConfig.brandName}`,
+  title: "Contact Founders & Founding Pilot Application | Truptra",
   description:
-    "Talk directly to the team building Truptra. Book a 15-minute walkthrough, apply for the Founding Pilot Cohort, or reach us on WhatsApp.",
+    "Book a 15-minute walkthrough, apply for the Founding Pilot Cohort, or send a general inquiry directly to the builders—reply within 1 business day.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
     <div className="mx-auto w-full max-w-[1280px] px-4 py-12 md:px-6 lg:px-8 lg:py-16 space-y-10">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ])}
+      />
       <div className="max-w-[70ch] space-y-3">
         <Badge variant="available">Direct Builder Response · Within 1 Business Day</Badge>
         <h1 className="font-heading text-[30px] font-bold leading-[36px] tracking-[-0.025em] text-[#171717] sm:text-[42px] sm:leading-[48px]">
