@@ -3,19 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  BarChart3,
-  Boxes,
   Calculator,
   CalendarCheck,
-  ChefHat,
   CreditCard,
   Flame,
   HeartHandshake,
-  LayoutGrid,
   Layers,
   Lock,
   Phone,
-  ReceiptIndianRupee,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -31,6 +26,10 @@ import {
 import { HeroLiveTableSyncWidget } from "@/components/demo/HeroLiveTableSyncWidget";
 import { SandboxLazyLoader } from "@/components/demo/SandboxLazyLoader";
 import { ScrollTableSyncThali } from "@/components/sections/ScrollTableSyncThali";
+import {
+  StackedSurfaceDeck,
+  type SurfacePosterItem,
+} from "@/components/sections/StackedSurfaceDeck";
 import { ReadinessBoardSection } from "@/components/sections/ReadinessBoardSection";
 import { FormatFitSelector } from "@/components/sections/FormatFitSelector";
 import { PricingPreviewSection } from "@/components/sections/PricingPreviewSection";
@@ -83,7 +82,7 @@ const FRICTION_CARDS = [
   },
 ] as const;
 
-const SURFACE_POSTERS = [
+const SURFACE_POSTERS: readonly SurfacePosterItem[] = [
   {
     id: "qr-waiter",
     bg: "bg-[#EA580C]",
@@ -91,7 +90,7 @@ const SURFACE_POSTERS = [
     sub: "text-[#FEF08A]",
     btnBg: "bg-[#FFFBF2] text-[#171717]",
     iconBg: "bg-[#FFFBF2] text-[#EA580C]",
-    icon: Smartphone,
+    iconKey: "smartphone",
     badge: "CORE MVP · PHASE 1",
     title: "QR Ordering & Waiter App",
     hindi: "बिना लॉगिन के आसान ऑर्डरिंग",
@@ -110,7 +109,7 @@ const SURFACE_POSTERS = [
     sub: "text-[#FEE2E2]",
     btnBg: "bg-[#FFFBF2] text-[#171717]",
     iconBg: "bg-[#FFFBF2] text-[#B91C1C]",
-    icon: ChefHat,
+    iconKey: "chef-hat",
     badge: "CORE MVP · PHASE 1",
     title: "Station-Wise Dark KDS",
     hindi: "हर स्टेशन का साफ़, तेज़ डिस्प्ले",
@@ -129,7 +128,7 @@ const SURFACE_POSTERS = [
     sub: "text-[#DCFCE7]",
     btnBg: "bg-[#FFFBF2] text-[#171717]",
     iconBg: "bg-[#FFFBF2] text-[#15803D]",
-    icon: ReceiptIndianRupee,
+    iconKey: "receipt",
     badge: "CORE MVP · PHASE 1",
     title: "GST Billing & Split POS",
     hindi: "पक्का हिसाब, बिना झंझट",
@@ -148,7 +147,7 @@ const SURFACE_POSTERS = [
     sub: "text-[#78350F]",
     btnBg: "bg-[#FFFBF2] text-[#171717]",
     iconBg: "bg-[#171717] text-[#F5B841]",
-    icon: LayoutGrid,
+    iconKey: "layout-grid",
     badge: "CORE MVP · PHASE 1",
     title: "Live Table Floor Map",
     hindi: "पूरा हॉल एक नज़र में",
@@ -167,7 +166,7 @@ const SURFACE_POSTERS = [
     sub: "text-[#FECACA]",
     btnBg: "bg-[#FFFBF2] text-[#171717]",
     iconBg: "bg-[#FFFBF2] text-[#7F1D1D]",
-    icon: BarChart3,
+    iconKey: "bar-chart",
     badge: "PHASE 1 TODAY · PHASE 2 DEEP",
     title: "Analytics & DPDP CRM",
     hindi: "सही डेटा, पूरी प्राइवेसी",
@@ -186,7 +185,7 @@ const SURFACE_POSTERS = [
     sub: "text-[#DCFCE7]",
     btnBg: "bg-[#FFFBF2] text-[#171717]",
     iconBg: "bg-[#FFFBF2] text-[#166534]",
-    icon: Boxes,
+    iconKey: "boxes",
     badge: "ROADMAP · PHASE 4",
     title: "Inventory & Aggregators",
     hindi: "आने वाले फ़ीचर्स — पूरी ईमानदारी के साथ",
@@ -198,7 +197,7 @@ const SURFACE_POSTERS = [
     img: "/images/sample/veg-biryani.jpg",
     alt: "Illustrative biryani pot representing future recipe costing and inventory",
   },
-] as const;
+];
 
 const SURFACE_REELS = [
   { src: "/images/sample/paneer-tikka.jpg", tag: "PHASE 1", label: "Tandoor KDS" },
@@ -563,70 +562,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="space-y-6">
-            {SURFACE_POSTERS.map((poster) => {
-              const Icon = poster.icon;
-              return (
-                <article
-                  key={poster.id}
-                  className={cn(
-                    "grid grid-cols-1 overflow-hidden rounded-[22px] border-[3px] border-[#171717] retro-shadow-lg md:grid-cols-12",
-                    poster.bg,
-                    poster.text,
-                  )}
-                >
-                  <div className="flex flex-col justify-between gap-5 p-6 sm:p-8 md:col-span-6">
-                    <div className="space-y-2.5">
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <span
-                          className={cn(
-                            "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#171717] retro-shadow-sm",
-                            poster.iconBg,
-                          )}
-                        >
-                          <Icon className="h-4 w-4" aria-hidden="true" />
-                        </span>
-                        <span className="inline-flex items-center rounded-full border border-current/40 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.04em]">
-                          {poster.badge}
-                        </span>
-                      </div>
-                      <h3 className="font-heading text-[26px] font-black uppercase leading-[29px] sm:text-[32px] sm:leading-[35px]">
-                        {poster.title}
-                      </h3>
-                      <p className={cn("text-[14px] font-bold", poster.sub)}>{poster.hindi}</p>
-                      <p className="text-[14px] leading-[21px] opacity-95">{poster.summary}</p>
-                    </div>
-                    <div className="flex flex-wrap gap-2.5">
-                      <Link
-                        href={poster.ctaHref}
-                        className={cn(
-                          "inline-flex min-h-[42px] items-center rounded-full border-2 border-[#171717] px-5 text-[12px] font-black uppercase tracking-[0.03em] retro-shadow-sm",
-                          poster.btnBg,
-                        )}
-                      >
-                        {poster.ctaLabel}
-                      </Link>
-                      <Link
-                        href={poster.moreHref}
-                        className="inline-flex min-h-[42px] items-center rounded-full border-2 border-current px-5 text-[12px] font-bold uppercase tracking-[0.03em]"
-                      >
-                        Learn More →
-                      </Link>
-                    </div>
-                  </div>
-                  <div className="relative min-h-[220px] border-t-[3px] border-[#171717] md:col-span-6 md:min-h-[260px] md:border-l-[3px] md:border-t-0">
-                    <Image
-                      src={withBasePath(poster.img)}
-                      alt={poster.alt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 560px"
-                      className="object-cover"
-                    />
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          <StackedSurfaceDeck items={SURFACE_POSTERS} />
 
           {/* Complete Honest Readiness Board (sec-readiness) */}
           <div id="sec-readiness" className="scroll-mt-24 space-y-6 pt-8">
