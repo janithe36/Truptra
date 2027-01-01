@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Badge, Button, SimulationBanner } from "@/components/ui";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { SimulationBanner } from "@/components/ui/DeviceFrame";
 import { SandboxLazyLoader } from "@/components/demo/SandboxLazyLoader";
 import { LeadCaptureForm } from "@/components/forms/LeadCaptureForm";
 import { JsonLd, buildBreadcrumbJsonLd } from "@/components/seo/JsonLd";

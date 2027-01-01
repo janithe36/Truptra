@@ -54,14 +54,22 @@ function mockFetchHandlers(opts: {
     webhookOk = true,
   } = opts;
 
-  const spy = vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+  const spy = vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
     const url = typeof input === "string" ? input : input.toString();
 
     if (url.includes("upstash.io/pipeline")) {
+      const bodyText = typeof init?.body === "string" ? init.body : "";
+      if (bodyText.includes('"SET"')) {
+        return new Response(JSON.stringify([{ result: "OK" }]), { status: 200 });
+      }
       return new Response(
         JSON.stringify([{ result: 0 }, { result: 1 }, { result: rateCount }, { result: 1 }]),
         { status: 200 },
       );
+    }
+
+    if (url.includes("upstash.io/del/")) {
+      return new Response(JSON.stringify({ result: 1 }), { status: 200 });
     }
 
     if (url.includes("challenges.cloudflare.com/turnstile/v0/siteverify")) {

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { Badge } from "@/components/ui";
+import { Badge } from "@/components/ui/Badge";
 import { ContactPageClient } from "@/components/sections/ContactPageClient";
 import { JsonLd, buildBreadcrumbJsonLd } from "@/components/seo/JsonLd";
 

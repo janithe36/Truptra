@@ -2,9 +2,11 @@
 
 import * as React from "react";
 import Link from "next/link";
+import * as m from "motion/react-m";
 import { CheckCircle2, RotateCcw } from "lucide-react";
 import { DEMO_MODULES_META, type DemoTabId } from "@/data/demo-seed";
 import { DemoStoreProvider, useDemoStore } from "@/components/demo/DemoStoreProvider";
+import { MotionIsland } from "@/components/motion/MotionIsland";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { SimulationBanner } from "@/components/ui/DeviceFrame";
@@ -24,6 +26,15 @@ function SandboxInner({ fullscreen = false }: { fullscreen?: boolean }) {
   const resetDemo = useDemoStore((s) => s.resetDemo);
   const statusMessage = useDemoStore((s) => s.statusMessage);
   const clearStatusMessage = useDemoStore((s) => s.clearStatusMessage);
+  const [isDesktop, setIsDesktop] = React.useState(false);
+
+  React.useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   const meta =
     DEMO_MODULES_META.find((m) => m.id === activeTab) ?? DEMO_MODULES_META[0];
@@ -78,27 +89,52 @@ function SandboxInner({ fullscreen = false }: { fullscreen?: boolean }) {
                 aria-selected={active}
                 onClick={() => setActiveTab(mod.id)}
                 className={cn(
-                  "min-h-[44px] shrink-0 snap-start whitespace-nowrap rounded-[8px] px-3.5 text-[13px] font-semibold transition-colors cursor-pointer",
+                  "relative min-h-[44px] shrink-0 snap-start whitespace-nowrap rounded-[8px] px-3.5 text-[13px] font-semibold transition-colors cursor-pointer",
                   active
                     ? mod.id === "kds"
-                      ? "bg-[#0C0D10] text-[#F5F5F7]"
-                      : "bg-[#171717] text-white"
+                      ? "text-[#F5F5F7]"
+                      : "text-white"
                     : "text-[#525252] hover:bg-white/80 hover:text-[#171717]",
                 )}
               >
-                {mod.tabLabel}
+                {active ? (
+                  isDesktop ? (
+                    <m.span
+                      layoutId="sandbox-active-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      aria-hidden="true"
+                      className={cn(
+                        "absolute inset-0 rounded-[8px]",
+                        mod.id === "kds" ? "bg-[#0C0D10]" : "bg-[#171717]",
+                      )}
+                    />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "absolute inset-0 rounded-[8px]",
+                        mod.id === "kds" ? "bg-[#0C0D10]" : "bg-[#171717]",
+                      )}
+                    />
+                  )
+                ) : null}
+                <span className="relative z-10">{mod.tabLabel}</span>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Live cross-sync status bar */}
+      {/* Live cross-sync status bar with subtle scale/opacity pop (180ms) */}
       {statusMessage ? (
-        <div
+        <m.div
+          key={statusMessage}
           role="status"
           aria-live="polite"
-          className="flex items-center justify-between gap-3 border-b border-[#15803D]/25 bg-[#DCFCE7]/60 px-4 py-2 text-[12px] font-medium text-[#14532D]"
+          initial={{ opacity: 0.4, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          className="flex items-center justify-between gap-3 border-b border-[#15803D]/25 bg-[#DCFCE7]/60 px-4 py-2 text-[12px] font-medium text-[#14532D] origin-top"
         >
           <span className="inline-flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -107,17 +143,23 @@ function SandboxInner({ fullscreen = false }: { fullscreen?: boolean }) {
           <button
             type="button"
             onClick={clearStatusMessage}
-            className="text-[11px] font-bold underline cursor-pointer shrink-0"
+            className="min-h-[32px] px-2 text-[11px] font-bold underline cursor-pointer shrink-0"
           >
             Dismiss
           </button>
-        </div>
+        </m.div>
       ) : null}
 
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        <div className={cn("min-w-0", fullscreen ? "lg:col-span-9" : "lg:col-span-8")}>
+        <m.div
+          key={activeTab}
+          initial={{ opacity: 0.9, scale: 0.99 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          className={cn("min-w-0 origin-top", fullscreen ? "lg:col-span-9" : "lg:col-span-8")}
+        >
           {renderModule()}
-        </div>
+        </m.div>
 
         <aside
           className={cn(
@@ -170,8 +212,10 @@ export function SandboxShell({
   fullscreen?: boolean;
 }) {
   return (
-    <DemoStoreProvider initialTab={initialTab}>
-      <SandboxInner fullscreen={fullscreen} />
-    </DemoStoreProvider>
+    <MotionIsland mode="max">
+      <DemoStoreProvider initialTab={initialTab}>
+        <SandboxInner fullscreen={fullscreen} />
+      </DemoStoreProvider>
+    </MotionIsland>
   );
 }

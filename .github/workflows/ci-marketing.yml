@@ -1,0 +1,50 @@
+name: CI — Truptra Marketing Website
+
+on:
+  pull_request:
+    branches: ["main", "phase-*"]
+  push:
+    branches: ["main", "phase-*"]
+
+concurrency:
+  group: ci-marketing-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.12.4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Unit, API & Honesty Audit Tests (Vitest)
+        run: pnpm test
+
+      - name: Build Production Server Bundle
+        run: pnpm build
+
+      - name: Install Playwright Chromium
+        run: pnpm --filter @truptra/marketing exec playwright install --with-deps chromium
+
+      - name: Run Playwright E2E, Release QA & axe-core WCAG AA Suite
+        run: pnpm --filter @truptra/marketing exec playwright test --workers=2 --reporter=list

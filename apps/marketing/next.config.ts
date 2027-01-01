@@ -29,6 +29,21 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Emit <meta name="description"> & OG tags inside <head> (not streamed in <body>) for Lighthouse & crawlers.
+  // GUARDRAIL: Because `/.*/` disables streaming metadata for ALL clients, NEVER add async
+  // network/database I/O to `generateMetadata` (or static `metadata` exports) in this app.
+  // All 10 routes currently emit synchronous static metadata only. If dynamic metadata I/O is
+  // ever introduced, narrow this regex to default crawlers + `Chrome-Lighthouse`.
+  htmlLimitedBots: /.*/,
+  experimental: {
+    optimizePackageImports: [
+      "lucide-react",
+      "@radix-ui/react-accordion",
+      "@radix-ui/react-dialog",
+      "@radix-ui/react-tabs",
+      "@radix-ui/react-switch",
+    ],
+  },
   output: isStaticExport ? "export" : undefined,
   basePath: process.env.GITHUB_PAGES === "true" ? "/Truptra" : undefined,
   trailingSlash: isStaticExport ? true : undefined,

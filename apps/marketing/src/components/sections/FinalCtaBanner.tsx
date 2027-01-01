@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { buildWhatsAppUrl } from "@/config/site";
-import { Button } from "@/components/ui";
+import { Button } from "@/components/ui/Button";
 
 export interface FinalCtaBannerProps {
   headline?: string;

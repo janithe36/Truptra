@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, MonitorSmartphone } from "lucide-react";
 import { BYOD_HARDWARE_GUIDE, PRODUCT_SURFACES } from "@/data/modules";
-import { Badge, Button, Card } from "@/components/ui";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import { FinalCtaBanner } from "@/components/sections/FinalCtaBanner";
 import {
   JsonLd,
@@ -79,7 +81,7 @@ export default function ProductPage() {
                   <span
                     className={cn(
                       "font-mono text-[12px] font-semibold uppercase tracking-[0.04em]",
-                      isDark ? "text-[#E8632B]" : "text-[#C94A16]",
+                      isDark ? "text-[#E8632B]" : "text-[#A93B0E]",
                     )}
                   >
                     {surface.eyebrow}
@@ -145,7 +147,7 @@ export default function ProductPage() {
                     href="/demo"
                     className={cn(
                       "inline-flex items-center gap-1.5 font-semibold underline underline-offset-4",
-                      isDark ? "text-[#E8632B]" : "text-[#C94A16]",
+                      isDark ? "text-[#E8632B]" : "text-[#A93B0E]",
                     )}
                   >
                     <span>Try this surface live inside the Interactive Demo</span>
@@ -166,7 +168,7 @@ export default function ProductPage() {
         <div className="mx-auto w-full max-w-[1280px] px-4 md:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div className="space-y-2 max-w-[64ch]">
-              <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#C94A16]">
+              <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#A93B0E]">
                 BYOD Hardware &amp; Printers
               </p>
               <h2
@@ -187,7 +189,7 @@ export default function ProductPage() {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {BYOD_HARDWARE_GUIDE.map((item) => (
               <Card key={item.title} className="flex h-full flex-col gap-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-[#E5E2DC] bg-[#FFF3ED] text-[#C94A16]">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-[#E5E2DC] bg-[#FFF3ED] text-[#A93B0E]">
                   <MonitorSmartphone className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h3 className="font-heading text-[17px] font-semibold text-[#171717]">

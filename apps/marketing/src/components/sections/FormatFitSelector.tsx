@@ -5,7 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Info } from "lucide-react";
 import { RESTAURANT_FORMATS } from "@/data/modules";
-import { Badge, Button } from "@/components/ui";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 import { cn, withBasePath } from "@/lib/utils";
 
 /**
@@ -26,7 +27,7 @@ export function FormatFitSelector() {
         aria-label="Select your restaurant format"
         className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-2.5"
       >
-        {RESTAURANT_FORMATS.map((fmt) => {
+        {RESTAURANT_FORMATS.map((fmt, idx) => {
           const isSelected = fmt.id === active.id;
           return (
             <button
@@ -34,7 +35,21 @@ export function FormatFitSelector() {
               type="button"
               role="tab"
               aria-selected={isSelected}
+              tabIndex={isSelected ? 0 : -1}
               onClick={() => setActiveId(fmt.id)}
+              onKeyDown={(e) => {
+                if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+                e.preventDefault();
+                const dir = e.key === "ArrowRight" ? 1 : -1;
+                const nextIdx =
+                  (idx + dir + RESTAURANT_FORMATS.length) % RESTAURANT_FORMATS.length;
+                const nextFmt = RESTAURANT_FORMATS[nextIdx];
+                if (!nextFmt) return;
+                setActiveId(nextFmt.id);
+                const tablist = e.currentTarget.parentElement;
+                const nextBtn = tablist?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[nextIdx];
+                nextBtn?.focus();
+              }}
               className={cn(
                 "min-h-[44px] rounded-full border px-4 text-[14px] font-semibold transition-colors duration-150 cursor-pointer",
                 isSelected

@@ -10,15 +10,15 @@ import {
   leadRequestSchema,
   type LeadIntent,
 } from "@/lib/schemas";
+import { Button } from "@/components/ui/Button";
 import {
-  Button,
   ConsentCheckbox,
   FormField,
   IndiaPhoneInput,
   Input,
   Select,
   Textarea,
-} from "@/components/ui";
+} from "@/components/ui/FormField";
 import { cn } from "@/lib/utils";
 
 declare global {
@@ -549,7 +549,7 @@ export function LeadCaptureForm({
         label={
           <>
             I consent to {siteConfig.brandName} contacting me regarding this inquiry in line with the draft{" "}
-            <Link href="/privacy" className="font-semibold text-[#C94A16] underline underline-offset-4">
+            <Link href="/privacy" className="font-semibold text-[#A93B0E] underline underline-offset-4">
               DPDP Privacy Policy
             </Link>
             . (Unchecked by default.)

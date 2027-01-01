@@ -4,7 +4,8 @@ import * as React from "react";
 import { Calendar, Clock, Mail, MessageCircle } from "lucide-react";
 import { buildWhatsAppUrl, isConfiguredValue, siteConfig } from "@/config/site";
 import type { LeadIntent } from "@/lib/schemas";
-import { AlertBanner, Button } from "@/components/ui";
+import { AlertBanner } from "@/components/ui/AlertBanner";
+import { Button } from "@/components/ui/Button";
 import { LeadCaptureForm } from "@/components/forms/LeadCaptureForm";
 import { cn } from "@/lib/utils";
 
@@ -147,7 +148,7 @@ export function ContactPageClient() {
             </div>
 
             <div className="flex items-start gap-3 border-t border-[#E5E2DC] pt-4">
-              <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#C94A16]" aria-hidden="true" />
+              <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#A93B0E]" aria-hidden="true" />
               <div className="space-y-1">
                 <p className="font-semibold text-[#171717]">Founder &amp; Support Email</p>
                 {hasRealContactEmail || hasRealSupportEmail ? (
@@ -155,7 +156,7 @@ export function ContactPageClient() {
                     {hasRealContactEmail ? (
                       <a
                         href={`mailto:${siteConfig.placeholders.contactEmail}`}
-                        className="font-mono text-[13px] text-[#C94A16] underline-offset-4 hover:underline"
+                        className="font-mono text-[13px] text-[#A93B0E] underline-offset-4 hover:underline"
                       >
                         {siteConfig.placeholders.contactEmail}
                       </a>
@@ -191,7 +192,7 @@ export function ContactPageClient() {
         {calUrl ? (
           <div className="overflow-hidden rounded-[16px] border border-[#E5E2DC] bg-white">
             <div className="flex items-center gap-2 border-b border-[#E5E2DC] bg-[#FAF9F7] px-5 py-3">
-              <Calendar className="h-4 w-4 text-[#C94A16]" aria-hidden="true" />
+              <Calendar className="h-4 w-4 text-[#A93B0E]" aria-hidden="true" />
               <h3 className="font-heading text-[15px] font-bold text-[#171717]">
                 Pick a 15-Min Slot (IST)
               </h3>
@@ -211,15 +212,15 @@ export function ContactPageClient() {
           </h3>
           <ol className="space-y-2.5 text-[14px] leading-[20px] text-[#525252]">
             <li className="flex gap-2.5">
-              <span className="font-mono text-[12px] font-bold text-[#C94A16]">01</span>
+              <span className="font-mono text-[12px] font-bold text-[#A93B0E]">01</span>
               <span>Share your restaurant format, table count, and current billing setup.</span>
             </li>
             <li className="flex gap-2.5">
-              <span className="font-mono text-[12px] font-bold text-[#C94A16]">02</span>
+              <span className="font-mono text-[12px] font-bold text-[#A93B0E]">02</span>
               <span>We reply within 1 business day to confirm whether Truptra fits your workflow today.</span>
             </li>
             <li className="flex gap-2.5">
-              <span className="font-mono text-[12px] font-bold text-[#C94A16]">03</span>
+              <span className="font-mono text-[12px] font-bold text-[#A93B0E]">03</span>
               <span>Join a focused 15-minute walkthrough—no sales pressure and zero lock-in.</span>
             </li>
           </ol>

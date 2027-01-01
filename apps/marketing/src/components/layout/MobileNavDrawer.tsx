@@ -22,9 +22,9 @@ export function MobileNavDrawer({ open, onOpenChange }: MobileNavDrawerProps) {
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] lg:hidden" />
+        <DialogPrimitive.Overlay className="truptra-overlay-enter fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] lg:hidden" />
         <DialogPrimitive.Content
-          className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[360px] flex-col border-l border-[#E5E2DC] bg-[#FAF9F7] shadow-xl focus:outline-none lg:hidden"
+          className="truptra-drawer-right fixed inset-y-0 right-0 z-50 flex w-full max-w-[360px] flex-col border-l border-[#E5E2DC] bg-[#FAF9F7] shadow-xl focus:outline-none lg:hidden"
         >
           <div className="flex h-[60px] items-center justify-between border-b border-[#E5E2DC] bg-white px-4">
             <DialogPrimitive.Title className="sr-only">
@@ -37,9 +37,9 @@ export function MobileNavDrawer({ open, onOpenChange }: MobileNavDrawerProps) {
               href="/"
               onClick={() => onOpenChange(false)}
               className="rounded-[6px]"
-              aria-label={`${siteConfig.brandName} home`}
             >
               <BrandLogo compact />
+              <span className="sr-only"> home</span>
             </Link>
             <DialogPrimitive.Close
               aria-label="Close navigation menu"

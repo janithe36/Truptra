@@ -30,10 +30,10 @@ export function Modal({
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px]" />
+        <DialogPrimitive.Overlay className="truptra-overlay-enter fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px]" />
         <DialogPrimitive.Content
           className={cn(
-            "fixed z-50 w-full max-h-[90vh] overflow-y-auto border shadow-lg focus:outline-none",
+            "truptra-modal-enter fixed z-50 w-full max-h-[90vh] overflow-y-auto border shadow-lg focus:outline-none",
             "bottom-0 left-0 right-0 rounded-t-[20px] sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:max-w-[540px] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-[16px]",
             isDark
               ? "border-[#2A2D35] bg-[#16181D] text-[#F5F5F7]"
@@ -103,9 +103,10 @@ export function ActionDrawer({
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px]" />
+        <DialogPrimitive.Overlay className="truptra-overlay-enter fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px]" />
         <DialogPrimitive.Content
           className={cn(
+            side === "right" ? "truptra-drawer-right" : "truptra-drawer-left",
             "fixed inset-y-0 z-50 flex w-full max-w-[400px] flex-col border shadow-xl focus:outline-none",
             side === "right" ? "right-0 border-l" : "left-0 border-r",
             isDark

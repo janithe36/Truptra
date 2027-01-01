@@ -26,6 +26,12 @@ const STEPS: readonly {
  */
 export function HeroLiveTableSyncWidget() {
   const [step, setStep] = React.useState<SyncStep>(1);
+  const [hasSwitched, setHasSwitched] = React.useState(false);
+
+  const selectStep = (next: SyncStep) => {
+    setHasSwitched(true);
+    setStep(next);
+  };
 
   return (
     <div className="relative flex min-h-[430px] flex-col overflow-hidden rounded-[20px] border-[3px] border-[#171717] bg-[#FFFBF2] retro-shadow-lg text-[#171717]">
@@ -51,7 +57,7 @@ export function HeroLiveTableSyncWidget() {
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setStep(s.id)}
+                onClick={() => selectStep(s.id)}
                 className={cn(
                   "flex min-h-[44px] items-center justify-center gap-1.5 rounded-[8px] px-2 text-[12px] font-semibold transition-colors duration-150 cursor-pointer",
                   active
@@ -67,10 +73,14 @@ export function HeroLiveTableSyncWidget() {
           })}
         </div>
 
-        {/* Step panel — fixed minimum height prevents CLS on step switches */}
+        {/* Step panel — opacity: 1 on SSR first paint (LCP safe); 180ms CSS crossfade on switches */}
         <div
+          key={step}
           role="tabpanel"
-          className="min-h-[224px] rounded-[12px] border border-[#E5E2DC] bg-[#FAF9F7] p-4 transition-opacity duration-150"
+          className={cn(
+            "min-h-[224px] rounded-[12px] border border-[#E5E2DC] bg-[#FAF9F7] p-4",
+            hasSwitched && "truptra-step-fade",
+          )}
         >
           {step === 1 ? (
             <div className="space-y-3">
@@ -102,7 +112,7 @@ export function HeroLiveTableSyncWidget() {
                   <span className="font-mono text-[#171717]">{formatInr(8_000)}</span>
                 </li>
               </ul>
-              <p className="font-mono text-[12px] font-semibold text-[#C94A16] tabular-nums">
+              <p className="font-mono text-[12px] font-semibold text-[#A93B0E] tabular-nums">
                 Subtotal: {formatInr(120_000)} → Tap step 2 to fire stations
               </p>
             </div>
@@ -159,7 +169,7 @@ export function HeroLiveTableSyncWidget() {
                 </div>
                 <div className="flex justify-between border-t border-[#E5E2DC] pt-2 text-[15px] font-bold text-[#171717]">
                   <dt>Grand Total</dt>
-                  <dd className="font-mono text-[#C94A16]">{formatInr(126_000)}</dd>
+                  <dd className="font-mono text-[#A93B0E]">{formatInr(126_000)}</dd>
                 </div>
               </dl>
               <div className="grid grid-cols-2 gap-2 text-[12px] font-semibold tabular-nums">
@@ -177,7 +187,7 @@ export function HeroLiveTableSyncWidget() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <a
             href="#sec-simulator"
-            className="text-[13px] font-semibold text-[#C94A16] underline-offset-4 hover:underline"
+            className="text-[13px] font-semibold text-[#A93B0E] underline-offset-4 hover:underline"
           >
             Jump to full 8-module sandbox ↓
           </a>

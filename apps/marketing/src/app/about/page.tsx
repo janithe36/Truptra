@@ -3,7 +3,9 @@ import Link from "next/link";
 import { ArrowRight, Calculator, Layers, Lock, MapPin, ShieldCheck, User } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { CAPABILITY_MATRIX, TRUST_PILLARS } from "@/data/modules";
-import { Badge, Button, Card } from "@/components/ui";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import { ReadinessBoardSection } from "@/components/sections/ReadinessBoardSection";
 import { FinalCtaBanner } from "@/components/sections/FinalCtaBanner";
 import { JsonLd, buildBreadcrumbJsonLd } from "@/components/seo/JsonLd";
@@ -37,7 +39,7 @@ export default function AboutPage() {
 
         <div className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2 max-w-[720px]">
           <Card className="flex items-start gap-3">
-            <User className="mt-0.5 h-5 w-5 shrink-0 text-[#C94A16]" aria-hidden="true" />
+            <User className="mt-0.5 h-5 w-5 shrink-0 text-[#A93B0E]" aria-hidden="true" />
             <div>
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[#6B6B6B]">
                 Founder / Builder Contact
@@ -52,7 +54,7 @@ export default function AboutPage() {
           </Card>
 
           <Card className="flex items-start gap-3">
-            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#C94A16]" aria-hidden="true" />
+            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#A93B0E]" aria-hidden="true" />
             <div>
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[#6B6B6B]">
                 Pilot Launch Geography
@@ -124,7 +126,7 @@ export default function AboutPage() {
       >
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-[68ch] space-y-2">
-            <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#C94A16]">
+            <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.05em] text-[#A93B0E]">
               Public Roadmap · Zero Vaporware
             </p>
             <h2

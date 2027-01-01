@@ -44,15 +44,15 @@ export function middleware(request: NextRequest) {
   if (isFormRoute) {
     // Per-request cryptographic nonce + 'strict-dynamic' strictly on dynamic form routes
     const nonce = btoa(crypto.randomUUID());
+    const cspValue = buildCspHeader({ nonce, includeCal });
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set("x-nonce", nonce);
+    // Forward CSP header on request headers too so Next.js 15 attaches nonce="..." to bootstrap scripts
+    requestHeaders.set(cspHeaderKey, cspValue);
     response = NextResponse.next({
       request: { headers: requestHeaders },
     });
-    response.headers.set(
-      cspHeaderKey,
-      buildCspHeader({ nonce, includeCal }),
-    );
+    response.headers.set(cspHeaderKey, cspValue);
   } else {
     // Static allowlisted CSP preserving CDN cacheability on marketing routes
     response = NextResponse.next();

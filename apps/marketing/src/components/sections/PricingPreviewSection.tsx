@@ -10,7 +10,8 @@ import {
   type BillingCycle,
 } from "@/config/pricing";
 import { calculateWhatsAppCampaignCost, formatInr } from "@/lib/money";
-import { BillingCycleSwitch, Button, PricingCard } from "@/components/ui";
+import { BillingCycleSwitch, PricingCard } from "@/components/ui/PricingCard";
+import { Button } from "@/components/ui/Button";
 
 const HOMEPAGE_PLAN_IDS = new Set(["founding-pilot", "starter", "growth"]);
 
