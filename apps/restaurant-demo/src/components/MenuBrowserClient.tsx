@@ -165,7 +165,7 @@ export function MenuBrowserClient() {
                 <div className="flex flex-1 flex-col justify-between gap-2 min-w-0">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <VegMarker isJain={dish.isJain} />
+                      <VegMarker dietary={dish.dietary} isJain={dish.isJain} />
                       {dish.soldOut ? (
                         <span className="rounded-full border border-[#B91C1C]/30 bg-[#FEE2E2] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#7F1D1D]">
                           86 · SOLD OUT TODAY

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarCheck, CheckCircle2, Phone } from "lucide-react";
-import config from "@/config/restaurant-config.json";
+import config, { demoRobotsMeta, isDemoMode } from "@/config/restaurant-config";
 import { getPartyBySlug, PARTY_PACKAGES } from "@/data/parties";
 import { calculateOrderTotals, formatInr } from "@/lib/money";
 
@@ -19,8 +19,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const pkg = getPartyBySlug(slug);
   return {
-    title: pkg ? `${pkg.title} (Demo) | ${config.name}` : config.name,
-    robots: { index: false, follow: false },
+    title: pkg
+      ? isDemoMode
+        ? `${pkg.title} (Demo) | ${config.name}`
+        : `${pkg.title} | ${config.name}`
+      : config.name,
+    robots: demoRobotsMeta,
   };
 }
 

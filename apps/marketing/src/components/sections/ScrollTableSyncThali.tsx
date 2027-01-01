@@ -1,9 +1,7 @@
-"use client";
-
-import * as React from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { cn, withBasePath } from "@/lib/utils";
+import { ScrollTableSyncEnhancer } from "./ScrollTableSyncEnhancer";
 
 interface SyncBowl {
   id: string;
@@ -115,111 +113,46 @@ const SYNC_BOWLS: readonly SyncBowl[] = [
   },
 ] as const;
 
-function clamp01(v: number): number {
-  return Math.max(0, Math.min(1, v));
-}
+const BOWL_META = SYNC_BOWLS.map((b) => ({
+  id: b.id,
+  fromX: b.fromX,
+  fromY: b.fromY,
+  threshold: b.threshold,
+}));
 
-function easeOutBack(x: number): number {
-  const c1 = 1.35;
-  const c3 = c1 + 1;
-  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
-}
+const SECTION_ID = "sec-table-sync";
 
 /**
- * Signature scroll-driven "Scroll to serve Table 05." -> "Table 05 taiyaar hai." section.
- * Uses GPU-only transform + opacity via requestAnimationFrame.
- * Automatically renders completed state on mobile (<1024px) & prefers-reduced-motion.
+ * Server-rendered scroll-driven "Table 05 taiyaar hai." thali showcase.
+ * Full crawlable SSR HTML renders completed at opacity: 1 (zero CLS, zero mobile JS overhead).
+ * Desktop scroll animation attaches lazily via ScrollTableSyncEnhancer when near viewport.
  */
 export function ScrollTableSyncThali() {
-  const trackRef = React.useRef<HTMLDivElement | null>(null);
-  const [progress, setProgress] = React.useState(0);
-  const [isStaticMode, setIsStaticMode] = React.useState(false);
-
-  React.useEffect(() => {
-    const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const desktopMq = window.matchMedia("(min-width: 1024px)");
-
-    const updateMode = () => {
-      const shouldStatic = reducedMq.matches || !desktopMq.matches;
-      setIsStaticMode(shouldStatic);
-      if (shouldStatic) setProgress(1);
-    };
-
-    updateMode();
-    reducedMq.addEventListener("change", updateMode);
-    desktopMq.addEventListener("change", updateMode);
-
-    let rafId = 0;
-    const onScroll = () => {
-      if (reducedMq.matches || !desktopMq.matches) return;
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        const el = trackRef.current;
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const scrollable = Math.max(1, rect.height - window.innerHeight);
-        setProgress(clamp01(-rect.top / scrollable));
-      });
-    };
-
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      reducedMq.removeEventListener("change", updateMode);
-      desktopMq.removeEventListener("change", updateMode);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
-  const landedCount = SYNC_BOWLS.filter((b) => progress >= b.threshold).length;
-  const isComplete = progress >= 0.9 || isStaticMode;
-  const pocketFade = isStaticMode ? 0 : clamp01(1 - progress / 0.2);
-
   return (
     <section
-      ref={trackRef}
+      id={SECTION_ID}
       aria-label="Interactive scroll-to-fill Table 05 sync showcase"
-      className={cn(
-        "relative w-full bg-banana-leaf text-[#FFFBF2] border-y-2 border-[#171717]",
-        isStaticMode ? "py-14 lg:py-20" : "lg:h-[260vh]",
-      )}
+      className="relative w-full bg-banana-leaf text-[#FFFBF2] border-y-2 border-[#171717] py-14 lg:py-20 motion-safe:lg:py-0 motion-safe:lg:h-[260vh]"
     >
-      <div
-        className={cn(
-          "mx-auto flex w-full max-w-[1320px] flex-col items-center justify-center gap-10 px-4 md:px-6 lg:grid lg:grid-cols-12 lg:gap-12 lg:px-8",
-          !isStaticMode && "lg:sticky lg:top-[68px] lg:h-[calc(100vh-68px)] lg:py-8",
-        )}
-      >
+      <div className="mx-auto flex w-full max-w-[1320px] flex-col items-center justify-center gap-10 px-4 md:px-6 lg:grid lg:grid-cols-12 lg:gap-12 lg:px-8 motion-safe:lg:sticky motion-safe:lg:top-[68px] motion-safe:lg:h-[calc(100vh-68px)] motion-safe:lg:py-8">
         {/* Left Copy Column */}
         <div className="space-y-5 text-center lg:col-span-5 lg:text-left">
           <span className="inline-flex items-center rounded-full border border-[#86EFAC]/35 bg-[#12291C]/85 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[#DCFCE7]">
             One Table · 7 Synced Steps
           </span>
 
-          <h2 className="font-thali-serif text-[38px] font-bold leading-[42px] tracking-[-0.02em] sm:text-[50px] sm:leading-[54px] lg:text-[58px] lg:leading-[62px]">
-            {isComplete ? (
-              <>
-                Table 05{" "}
-                <span className="text-[#F5B841]">taiyaar hai.</span>
-              </>
-            ) : progress < 0.14 ? (
-              "Scroll to serve Table 05."
-            ) : (
-              <>
-                Synced from{" "}
-                <span className="text-[#F5B841]">kitchen to bill.</span>
-              </>
-            )}
+          <h2
+            data-thali-heading
+            className="font-thali-serif text-[38px] font-bold leading-[42px] tracking-[-0.02em] sm:text-[50px] sm:leading-[54px] lg:text-[58px] lg:leading-[62px]"
+          >
+            Table 05 <span className="text-[#F5B841]">taiyaar hai.</span>
           </h2>
 
-          <p className="mx-auto max-w-[38ch] text-[15px] leading-[24px] text-[#D1FAE5]/90 lg:mx-0 lg:text-[17px]">
-            {isComplete
-              ? "One order, 7 synced surfaces — try all 8 modules interactively in the sandbox below."
-              : `${landedCount} of 7 live OS steps fired — keep scrolling to watch Sample Table 05 sync.`}
+          <p
+            data-thali-subtitle
+            className="mx-auto max-w-[38ch] text-[15px] leading-[24px] text-[#D1FAE5]/90 lg:mx-0 lg:text-[17px]"
+          >
+            One order, 7 synced surfaces — try all 8 modules interactively in the sandbox below.
           </p>
 
           <div className="flex flex-col items-center gap-5 lg:items-start">
@@ -233,29 +166,23 @@ export function ScrollTableSyncThali() {
               </span>
             </a>
 
-            {/* 7 glowing progress pills */}
             <div
+              data-thali-progress
               role="progressbar"
               aria-valuemin={0}
               aria-valuemax={7}
-              aria-valuenow={landedCount}
-              aria-label={`${landedCount} of 7 OS steps revealed`}
+              aria-valuenow={7}
+              aria-label="7 of 7 OS steps revealed"
               className="flex items-center gap-2"
             >
-              {SYNC_BOWLS.map((bowl, idx) => {
-                const active = progress >= bowl.threshold || isStaticMode;
-                return (
-                  <span
-                    key={bowl.id}
-                    aria-hidden="true"
-                    className={cn(
-                      "h-1.5 w-7 rounded-full transition-colors duration-200",
-                      active ? "bg-[#F5B841]" : "bg-white/25",
-                      idx === landedCount - 1 && !isComplete && "w-9",
-                    )}
-                  />
-                );
-              })}
+              {SYNC_BOWLS.map((bowl) => (
+                <span
+                  key={bowl.id}
+                  data-thali-pill
+                  aria-hidden="true"
+                  className="h-1.5 w-7 rounded-full bg-[#F5B841] transition-colors duration-200"
+                />
+              ))}
             </div>
           </div>
         </div>
@@ -270,65 +197,51 @@ export function ScrollTableSyncThali() {
                   className="pointer-events-none absolute inset-[6%] rounded-full border border-white/60 shadow-[inset_0_2px_10px_rgba(15,23,42,0.12)]"
                 />
 
-                {/* Empty-plate crescent pocket sliding away cleanly as dishes arrive */}
-                {pocketFade > 0.01 ? (
+                {/* Empty-plate crescent pocket revealed only when desktop scroll enhancer runs */}
+                <div
+                  data-thali-pocket
+                  aria-hidden="true"
+                  style={{ opacity: 0, transform: "translate3d(-50%, 32px, 0)" }}
+                  className="bg-steel-pocket pointer-events-none absolute bottom-[-4%] left-1/2 z-30 h-[34%] w-[94%] rounded-b-full border-t border-white/80 will-change-transform"
+                />
+
+                {SYNC_BOWLS.map((bowl) => (
                   <div
-                    aria-hidden="true"
+                    key={bowl.id}
+                    data-thali-bowl={bowl.id}
                     style={{
-                      opacity: pocketFade,
-                      transform: `translate3d(-50%, ${(1 - pocketFade) * 32}px, 0)`,
+                      top: `${bowl.topPct}%`,
+                      left: `${bowl.leftPct}%`,
+                      width: `${bowl.sizePct}%`,
+                      opacity: 1,
+                      transform: "translate3d(-50%, -50%, 0) scale(1)",
+                      zIndex: bowl.isCenter ? 20 : 10,
                     }}
-                    className="bg-steel-pocket pointer-events-none absolute bottom-[-4%] left-1/2 z-30 h-[34%] w-[94%] rounded-b-full border-t border-white/80 will-change-transform"
-                  />
-                ) : null}
-
-                {SYNC_BOWLS.map((bowl) => {
-                  const local = isStaticMode
-                    ? 1
-                    : clamp01((progress - (bowl.threshold - 0.11)) / 0.11);
-                  const eased = easeOutBack(local);
-                  const tx = isStaticMode ? 0 : (1 - local) * bowl.fromX;
-                  const ty = isStaticMode ? 0 : (1 - local) * bowl.fromY;
-                  const scale = isStaticMode ? 1 : 0.45 + 0.55 * eased;
-                  const opacity = isStaticMode ? 1 : clamp01(local * 1.35);
-
-                  return (
-                    <div
-                      key={bowl.id}
-                      style={{
-                        top: `${bowl.topPct}%`,
-                        left: `${bowl.leftPct}%`,
-                        width: `${bowl.sizePct}%`,
-                        opacity,
-                        transform: `translate3d(calc(-50% + ${tx}px), calc(-50% + ${ty}px), 0) scale(${scale})`,
-                        zIndex: bowl.isCenter ? 20 : 10,
-                      }}
-                      className="pointer-events-none absolute aspect-square will-change-transform"
-                    >
-                      <div className="bg-steel-rim h-full w-full rounded-full p-[6%] shadow-[0_10px_22px_rgba(0,0,0,0.34)]">
-                        <div className="relative h-full w-full overflow-hidden rounded-full border border-white/70 bg-[#EFE4CC]">
-                          <Image
-                            src={withBasePath(bowl.image)}
-                            alt={bowl.alt}
-                            fill
-                            sizes="(max-width: 768px) 120px, 180px"
-                            className="object-cover"
-                          />
-                        </div>
+                    className="pointer-events-none absolute aspect-square will-change-transform"
+                  >
+                    <div className="bg-steel-rim h-full w-full rounded-full p-[6%] shadow-[0_10px_22px_rgba(0,0,0,0.34)]">
+                      <div className="relative h-full w-full overflow-hidden rounded-full border border-white/70 bg-[#EFE4CC]">
+                        <Image
+                          src={withBasePath(bowl.image)}
+                          alt={bowl.alt}
+                          fill
+                          sizes="(max-width: 768px) 120px, 180px"
+                          className="object-cover"
+                        />
                       </div>
-                      <span
-                        className={cn(
-                          "absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#171717]/20 bg-[#FFFBF2] px-2.5 py-0.5 font-heading text-[8px] sm:text-[10px] font-black uppercase tracking-[0.03em] text-[#171717] shadow-md",
-                          bowl.labelPos === "top"
-                            ? "-top-3 -rotate-2"
-                            : "-bottom-3 rotate-1",
-                        )}
-                      >
-                        {bowl.label}
-                      </span>
                     </div>
-                  );
-                })}
+                    <span
+                      className={cn(
+                        "absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#171717]/20 bg-[#FFFBF2] px-2.5 py-0.5 font-heading text-[8px] sm:text-[10px] font-black uppercase tracking-[0.03em] text-[#171717] shadow-md",
+                        bowl.labelPos === "top"
+                          ? "-top-3 -rotate-2"
+                          : "-bottom-3 rotate-1",
+                      )}
+                    >
+                      {bowl.label}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -338,6 +251,8 @@ export function ScrollTableSyncThali() {
           </p>
         </div>
       </div>
+
+      <ScrollTableSyncEnhancer sectionId={SECTION_ID} bowls={BOWL_META} />
     </section>
   );
 }

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import config from "@/config/restaurant-config.json";
+import config, { demoRobotsMeta, isDemoMode } from "@/config/restaurant-config";
 import { BookTableClient } from "@/components/BookTableClient";
 
 export const metadata: Metadata = {
-  title: `Book a Table (Demo) | ${config.name}`,
-  robots: { index: false, follow: false },
+  title: isDemoMode ? `Book a Table (Demo) | ${config.name}` : `Book a Table | ${config.name}`,
+  robots: demoRobotsMeta,
 };
 
 export default function BookPage() {

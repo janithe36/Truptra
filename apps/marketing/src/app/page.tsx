@@ -24,29 +24,17 @@ import { ComparisonTable } from "@/components/ui/ComparisonTable";
 import { HeroLiveTableSyncWidget } from "@/components/demo/HeroLiveTableSyncWidget";
 import { SandboxLazyLoader } from "@/components/demo/SandboxLazyLoader";
 import { SectionReveal } from "@/components/motion/SectionReveal";
-import type { SurfacePosterItem } from "@/components/sections/StackedSurfaceDeck";
+import {
+  StackedSurfaceDeck,
+  type SurfacePosterItem,
+} from "@/components/sections/StackedSurfaceDeck";
+import { ScrollTableSyncThali } from "@/components/sections/ScrollTableSyncThali";
 import {
   JsonLd,
   buildFaqPageJsonLd,
   buildSoftwareApplicationJsonLd,
 } from "@/components/seo/JsonLd";
 import { cn, withBasePath } from "@/lib/utils";
-
-const ScrollTableSyncThali = dynamic(
-  () => import("@/components/sections/ScrollTableSyncThali").then((m) => m.ScrollTableSyncThali),
-  {
-    loading: () => (
-      <div className="w-full min-h-[540px] lg:h-[260vh] bg-[#1B3D2B] border-y-2 border-[#171717]" aria-hidden="true" />
-    ),
-  },
-);
-
-const StackedSurfaceDeck = dynamic(
-  () => import("@/components/sections/StackedSurfaceDeck").then((m) => m.StackedSurfaceDeck),
-  {
-    loading: () => <div className="w-full min-h-[1200px]" aria-hidden="true" />,
-  },
-);
 
 const ReadinessBoardSection = dynamic(
   () => import("@/components/sections/ReadinessBoardSection").then((m) => m.ReadinessBoardSection),

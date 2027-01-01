@@ -66,6 +66,37 @@ Pre-launch clearance checklist (complete before announcing publicly):
 - Update legal entity, domain, emails, WhatsApp, and pilot placeholders inside [site.ts](file:///c:/Users/acer/Downloads/Truptra/apps/marketing/src/config/site.ts) (and update `poweredBy.saasUrl` in [restaurant-config.json](file:///c:/Users/acer/Downloads/Truptra/apps/restaurant-demo/src/config/restaurant-config.json) once the production domain is live).
 
 Post-Vercel cutover steps:
-1. **Step 1 immediately after Vercel cutover:** Remove or disable `.github/workflows/deploy-pages.yml` (static export is incompatible with `POST /api/leads`, `middleware.ts`, and Edge `opengraph-image.tsx`).
-2. Review & merge PR `phase-6-release` → `main` once `.github/workflows/ci-marketing.yml` passes green.
-3. Spot-check the live production URL on a **real Android 4G phone** and **iPhone Safari** (scroll thali, sticky card deck, 8-module sandbox, modal/drawer bottom sheets, and `/contact` form).
+1. **Step 1 immediately after Vercel cutover:** `.github/workflows/deploy-pages.yml` is already removed on `phase-6-release` (static export is incompatible with `POST /api/leads`, `middleware.ts`, and Edge `opengraph-image.tsx`). Merging `phase-6-release` → `main` retires GitHub Pages cleanly.
+2. Run the zero-dependency live smoke test against your Vercel URL (disable Vercel Preview/Deployment Protection first if you see HTTP 401/403):
+   ```bash
+   node apps/marketing/scripts/verify-live.mjs https://truptra.vercel.app
+   ```
+3. Review & merge PR `phase-6-release` → `main` once `.github/workflows/ci-marketing.yml` passes green.
+4. Spot-check the live production URL on a **real Android 4G phone** and **iPhone Safari** (scroll thali, sticky card deck, 8-module sandbox, modal/drawer bottom sheets, and `/contact` form).
+
+---
+
+## 5. `FINAL_MERGE_COMMANDS.md` — Exact Merge Checklist (`phase-6-release` → `main`)
+
+Run these commands **only after** `node apps/marketing/scripts/verify-live.mjs https://truptra.vercel.app` reports `ALL CHECKS PASSED` and CI is green:
+
+```bash
+# 1. Verify your live Vercel deployment is publicly accessible & healthy
+node apps/marketing/scripts/verify-live.mjs https://truptra.vercel.app
+
+# 2. Fetch latest refs and switch to main
+git fetch origin
+git checkout main
+git pull origin main
+
+# 3. Merge phase-6-release into main (keeps full commit history cleanly)
+git merge --no-ff phase-6-release -m "chore(release): merge phase-6-release into main for Vercel bom1 production"
+
+# 4. Push main to GitHub (this also retires .github/workflows/deploy-pages.yml on main)
+git push origin main
+
+# 5. Re-verify production after Vercel finishes auto-deploying main
+node apps/marketing/scripts/verify-live.mjs https://truptra.vercel.app
+```
+
+> **Note:** Also disable **Settings → Pages** inside GitHub repo settings if you want the old `janithe36.github.io/Truptra` URL taken offline completely.

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import config from "@/config/restaurant-config.json";
+import config, { isDemoMode } from "@/config/restaurant-config";
 import { PARTY_PACKAGES } from "@/data/parties";
 
 export function SiteFooter() {
@@ -27,10 +27,14 @@ export function SiteFooter() {
                 </div>
               </div>
               <p className="max-w-[38ch] text-[13px] leading-[20px] text-[#FECACA]">
-                {config.englishTagline} Fictional sample restaurant showcase built to demonstrate Category B storefronts.
+                {config.englishTagline}
+                {isDemoMode
+                  ? " Fictional sample restaurant showcase built to demonstrate Category B storefronts."
+                  : ""}
               </p>
               <p className="inline-block rounded-[8px] border border-[#FCA5A5]/40 bg-[#7F1D1D] px-3 py-1.5 font-mono text-[11px] text-[#FDE68A]">
-                FSSAI: {config.contact.fssaiLicense} (Sample)
+                FSSAI: {config.contact.fssaiLicense}
+                {isDemoMode ? " (Sample)" : ""}
               </p>
             </div>
 
@@ -69,7 +73,7 @@ export function SiteFooter() {
               <Link href="/refund-policy" className="hover:text-white">Refund Policy</Link>
             </div>
             <p>
-              Online menu &amp; ordering powered by{" "}
+              Powered by{" "}
               <a
                 href={config.poweredBy.saasUrl}
                 className="font-bold text-[#FDE68A] underline underline-offset-4 hover:text-white"

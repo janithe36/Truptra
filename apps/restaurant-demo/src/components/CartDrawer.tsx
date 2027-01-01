@@ -66,7 +66,7 @@ export function CartDrawer() {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="space-y-1">
-                        <VegMarker isJain={item.isJain} />
+                        <VegMarker dietary={item.dietary} isJain={item.isJain} />
                         <p className="font-heading text-[14px] font-bold text-[#1C1917]">
                           {item.name}
                         </p>

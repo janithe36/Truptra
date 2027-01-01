@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
-import config from "@/config/restaurant-config.json";
+import config, { demoRobotsMeta, isDemoMode } from "@/config/restaurant-config";
 import { PARTY_PACKAGES } from "@/data/parties";
 import { formatInr } from "@/lib/money";
 
 export const metadata: Metadata = {
-  title: `Parties & Group Dining (Demo) | ${config.name}`,
-  robots: { index: false, follow: false },
+  title: isDemoMode
+    ? `Parties & Group Dining (Demo) | ${config.name}`
+    : `Parties & Group Dining | ${config.name}`,
+  robots: demoRobotsMeta,
 };
 
 export default function PartiesIndexPage() {

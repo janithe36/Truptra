@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { MenuDish } from "@/data/menu";
+import type { DietaryType, MenuDish } from "@/config/restaurant-config";
 
 export type PortionSize = "half" | "full";
 
@@ -7,6 +7,7 @@ export interface CartItem {
   key: string;
   dishId: string;
   name: string;
+  dietary: DietaryType;
   size: PortionSize;
   unitPricePaise: number;
   isJain: boolean;
@@ -51,6 +52,7 @@ export const useCartStore = create<CartState>((set) => ({
             key,
             dishId: dish.id,
             name: dish.name,
+            dietary: dish.dietary,
             size: resolvedSize,
             unitPricePaise,
             isJain: dish.isJain,

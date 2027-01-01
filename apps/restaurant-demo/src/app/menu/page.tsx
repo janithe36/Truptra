@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import config from "@/config/restaurant-config.json";
+import config, { demoRobotsMeta, isDemoMode } from "@/config/restaurant-config";
 import { MenuBrowserClient } from "@/components/MenuBrowserClient";
 
 export const metadata: Metadata = {
-  title: `Full Menu (Sample Demo) | ${config.name}`,
-  robots: { index: false, follow: false },
+  title: isDemoMode ? `Full Menu (Sample Demo) | ${config.name}` : `Full Menu | ${config.name}`,
+  robots: demoRobotsMeta,
 };
 
 export default function MenuPage() {
