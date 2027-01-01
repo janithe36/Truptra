@@ -61,8 +61,11 @@ Provider prerequisites before enabling production traffic:
 
 ## 4. Retire Temporary GitHub Pages & Merge to `main`
 
-1. After manual **IP India (`tmrsearch.ipindia.gov.in`)** & **MCA V3** clearance for **Truptra** (Classes 9, 42, 35, 43) and Indian **legal counsel review** of `/privacy`, `/terms`, and `/cookies`:
-   - Update legal entity, domain, emails, WhatsApp, and pilot placeholders inside [site.ts](file:///c:/Users/acer/Downloads/Truptra/apps/marketing/src/config/site.ts).
-2. Remove or disable `.github/workflows/deploy-pages.yml` (static export is incompatible with `POST /api/leads`, `middleware.ts`, and Edge `opengraph-image.tsx`).
-3. Review & merge PR `phase-6-release` → `main` once `.github/workflows/ci-marketing.yml` passes green.
-4. Spot-check the live production URL on a **real Android 4G phone** and **iPhone Safari** (scroll thali, sticky card deck, 8-module sandbox, modal/drawer bottom sheets, and `/contact` form).
+Pre-launch clearance checklist (complete before announcing publicly):
+- Manual **IP India (`tmrsearch.ipindia.gov.in`)** & **MCA V3** clearance for **Truptra** (Classes 9, 42, 35, 43) and Indian **legal counsel review** of `/privacy`, `/terms`, and `/cookies`.
+- Update legal entity, domain, emails, WhatsApp, and pilot placeholders inside [site.ts](file:///c:/Users/acer/Downloads/Truptra/apps/marketing/src/config/site.ts) (and update `poweredBy.saasUrl` in [restaurant-config.json](file:///c:/Users/acer/Downloads/Truptra/apps/restaurant-demo/src/config/restaurant-config.json) once the production domain is live).
+
+Post-Vercel cutover steps:
+1. **Step 1 immediately after Vercel cutover:** Remove or disable `.github/workflows/deploy-pages.yml` (static export is incompatible with `POST /api/leads`, `middleware.ts`, and Edge `opengraph-image.tsx`).
+2. Review & merge PR `phase-6-release` → `main` once `.github/workflows/ci-marketing.yml` passes green.
+3. Spot-check the live production URL on a **real Android 4G phone** and **iPhone Safari** (scroll thali, sticky card deck, 8-module sandbox, modal/drawer bottom sheets, and `/contact` form).
