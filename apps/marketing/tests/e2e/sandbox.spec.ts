@@ -22,6 +22,7 @@ test.describe("Phase 3: Cross-synchronized 8-module sandbox", () => {
 
     await expect(page.getByTestId("qr-order-tracker")).toContainText("ORD-216");
     await expect(page.getByTestId("qr-order-tracker")).toContainText("Paneer Makhani");
+    await expect(page.getByTestId("tour-step-orderNoOnion")).toHaveAttribute("aria-pressed", "true");
 
     // Verify Floor Map reflects active cooking state for T5
     await page.getByTestId("sandbox-tab-floor").click();
@@ -35,6 +36,7 @@ test.describe("Phase 3: Cross-synchronized 8-module sandbox", () => {
     const startBtn = page.getByRole("button", { name: "Start Cooking" }).first();
     await startBtn.click();
     await page.getByRole("button", { name: "Mark Ready" }).first().click();
+    await expect(page.getByTestId("tour-step-kdsReady")).toHaveAttribute("aria-pressed", "true");
 
     // Verify QR Tracker reflects READY and Waiter App receives pickup alert
     await page.getByTestId("sandbox-tab-qr").click();
@@ -54,9 +56,10 @@ test.describe("Phase 3: Cross-synchronized 8-module sandbox", () => {
     const naanBtn = page.getByTestId("qr-dish-garlic-naan").getByRole("button", { name: "Sold Out" });
     await expect(naanBtn).toBeDisabled();
 
-    // Reset Demo restores clean seed
+    // Reset Demo restores clean seed & resets guided tour progress
     await page.getByRole("button", { name: "Reset Demo" }).first().click();
     await expect(page.getByTestId("qr-dish-garlic-naan").getByRole("button", { name: "Add" })).toBeEnabled();
+    await expect(page.getByTestId("tour-step-orderNoOnion")).toHaveAttribute("aria-pressed", "false");
 
     expect(errors).toEqual([]);
   });
@@ -86,7 +89,8 @@ test.describe("Phase 3: Cross-synchronized 8-module sandbox", () => {
     await expect(receipt).toContainText("₹1,260.00");
     await page.getByRole("button", { name: "Close dialog" }).click();
 
-    // Verify Analytics updated live (+1 order, +₹1,200 ex-GST net sales)
+    // Verify Analytics updated live (+1 order, +₹1,200 ex-GST net sales) & POS tour step checked
+    await expect(page.getByTestId("tour-step-posSettle")).toHaveAttribute("aria-pressed", "true");
     await page.getByTestId("sandbox-tab-analytics").click();
     await expect(page.getByTestId("analytics-orders-today")).toHaveText("47");
     await expect(page.getByTestId("analytics-net-sales")).toHaveText("₹49,720");

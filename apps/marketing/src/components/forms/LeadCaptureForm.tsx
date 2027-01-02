@@ -264,7 +264,7 @@ export function LeadCaptureForm({
             </p>
             <iframe
               src={calUrl}
-              title="Schedule a 15-minute Truptra walkthrough"
+              title="Schedule a 15-minute Ziyavo walkthrough"
               className="h-[460px] w-full border-0"
               loading="lazy"
             />

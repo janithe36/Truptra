@@ -21,7 +21,7 @@ export const HOMEPAGE_FAQS: readonly FaqItem[] = [
     id: "existing-hardware",
     question: "Do I have to buy proprietary POS hardware or new printers?",
     answer:
-      "No. Truptra runs in modern browsers on the counter PC, laptop, Android tablets, staff smartphones, and 58mm/80mm USB or LAN thermal printers you already own. Phase 1 uses standard browser receipt printing, and Phase 2 adds a local silent ESC/POS print bridge.",
+      "No. Ziyavo runs in modern browsers on the counter PC, laptop, Android tablets, staff smartphones, and 58mm/80mm USB or LAN thermal printers you already own. Phase 1 uses standard browser receipt printing, and Phase 2 adds a local silent ESC/POS print bridge.",
   },
   {
     id: "gst-5-vs-18",
@@ -51,7 +51,7 @@ export const HOMEPAGE_FAQS: readonly FaqItem[] = [
     id: "guest-data-ownership",
     question: "Who owns our guest profiles, menu, and sales data?",
     answer:
-      "You do—100%. Under our DPDP Act 2023 / Rules 2025-aligned design, your restaurant remains the Data Fiduciary for guest dining records while Truptra acts strictly as your software technology provider. Marketing messages only go to guests with explicit recorded opt-in consent, and you can export or leave without lock-in.",
+      "You do—100%. Under our DPDP Act 2023 / Rules 2025-aligned design, your restaurant remains the Data Fiduciary for guest dining records while Ziyavo acts strictly as your software technology provider. Marketing messages only go to guests with explicit recorded opt-in consent, and you can export or leave without lock-in.",
   },
 ] as const;
 

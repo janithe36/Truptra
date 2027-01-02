@@ -7,11 +7,15 @@ import {
 import { JsonLd, buildBreadcrumbJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Draft Cookie & Storage Policy | Truptra Marketing",
+  title: "Draft Cookie & Storage Policy | Ziyavo Marketing",
   description:
-    "Plain-language Cookie Policy detailing zero advertising trackers, zero auth cookies, and minimal essential browser storage on the Truptra site.",
+    "Plain-language Cookie Policy detailing zero advertising trackers, zero auth cookies, and minimal essential browser storage on the Ziyavo site.",
   alternates: { canonical: "/cookies" },
 };
+
+const grievanceContact = siteConfig.placeholders.grievanceOfficerEmail
+  ? `at ${siteConfig.placeholders.grievanceOfficerEmail}`
+  : "via our Contact page inquiry form";
 
 const SECTIONS: readonly LegalSection[] = [
   {
@@ -44,7 +48,7 @@ const SECTIONS: readonly LegalSection[] = [
     id: "managing-preferences",
     heading: "4. Managing Browser Settings & Contact",
     paragraphs: [
-      `You can clear or block browser storage at any time via your device browser settings without breaking static marketing content. Questions can be sent to ${siteConfig.placeholders.grievanceOfficerEmail}.`,
+      `You can clear or block browser storage at any time via your device browser settings without breaking static marketing content. Questions can be sent ${grievanceContact}.`,
     ],
   },
 ];

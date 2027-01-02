@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { CheckCircle2, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
-import config from "@/config/restaurant-config.json";
+import config, { buildWhatsAppHref } from "@/config/restaurant-config";
 import { calculateOrderTotals, formatInr } from "@/lib/money";
 import { getCartSubtotalPaise, useCartStore } from "@/store/cart";
 import { VegMarker } from "./VegMarker";
@@ -140,7 +140,7 @@ export function OrderClient() {
               {items.map((item) => (
                 <li key={item.key} className="flex items-center justify-between gap-3 py-3">
                   <div className="space-y-1 min-w-0">
-                    <VegMarker isJain={item.isJain} />
+                    <VegMarker dietary={item.dietary} isJain={item.isJain} />
                     <p className="font-heading text-[15px] font-bold text-[#1C1917] truncate">
                       {item.name}
                     </p>
@@ -285,6 +285,25 @@ export function OrderClient() {
         <p className="text-[12px] leading-[17px] text-[#57534E]">
           {config.delivery.paymentDisclosure}
         </p>
+
+        {(() => {
+          const waHref =
+            items.length > 0
+              ? buildWhatsAppHref(
+                  `Hi ${config.name}, I'd like to place a ${mode} order (${items.map((i) => `${i.quantity}x ${i.name} (${i.size})`).join(", ")}). Estimated total: ${formatInr(totals.grandTotalPaise, true)}.`,
+                )
+              : null;
+          return waHref ? (
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-[44px] w-full items-center justify-center rounded-[10px] border-2 border-[#15803D] bg-[#DCFCE7] text-[14px] font-bold text-[#14532D] hover:bg-[#BBF7D0]"
+            >
+              Send Order via WhatsApp
+            </a>
+          ) : null;
+        })()}
 
         <button
           type="submit"

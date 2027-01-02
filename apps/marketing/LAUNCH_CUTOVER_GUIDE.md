@@ -1,31 +1,27 @@
-# Truptra Marketing Website — Launch Cutover Guide (`apps/marketing/`)
+# Ziyavo Launch Cutover Guide (Both Vercel `bom1` Projects)
 
-Concise founder checklist for moving from the temporary GitHub Pages preview to production **Vercel Pro (`bom1` Mumbai)** hosting.
+Concise founder checklist for deploying **Project 1 (Ziyavo B2B SaaS Marketing Site)** and **Project 2 (Category B Restaurant Demo Storefront)** on **Vercel Pro (`bom1` Mumbai)** and retiring the legacy GitHub Pages workflow.
 
-> **Important:** Vercel **Hobby** prohibits commercial business websites. Use **Vercel Pro** (or equivalent commercial Node/Edge hosting) before launching publicly.
+> **Commercial Hosting Note:** Vercel **Hobby** prohibits commercial business websites. Upgrade to **Vercel Pro** (or equivalent commercial Node/Edge hosting) before public launch.
 
 ---
 
-## 1. Import Into Vercel (Mumbai Edge `bom1`)
+## 1. Project 1 — Ziyavo SaaS Marketing Site (`apps/marketing`)
 
-1. Sign in to Vercel → **Add New → Project** → select `janithe36/Truptra`.
-2. Set **Root Directory** to `apps/marketing`.
-3. Confirm [vercel.json](file:///c:/Users/acer/Downloads/Truptra/apps/marketing/vercel.json) settings are detected:
-   - Framework: `Next.js`
-   - Regions: `bom1` (Mumbai)
-   - Install Command: `pnpm install --frozen-lockfile`
-   - Build Command: `pnpm --filter @truptra/marketing build`
-4. Attach your verified domain (`www.[DOMAIN]`, with apex 301 redirecting to `www`). Put Cloudflare DNS/WAF in front if desired.
-
-## 2. Environment Variables (Copy-Paste Keys)
-
-Set **Staging/Preview** and **Production** values separately in **Vercel → Settings → Environment Variables** (never commit `.env.local`):
+1. Vercel → **Add New → Project** → import this Git repo.
+2. Set **Root Directory** to `apps/marketing` (settings in [vercel.json](file:///c:/Users/acer/Downloads/Truptra/apps/marketing/vercel.json) pin `"regions": ["bom1"]`, `pnpm install --frozen-lockfile`, `pnpm --filter @truptra/marketing build`).
+3. Copy-paste Environment Variables (set **Preview/Staging** and **Production** separately):
 
 ```env
 # Public client variables
-NEXT_PUBLIC_SITE_URL=https://www.<your-domain>
-NEXT_PUBLIC_BRAND_NAME=Truptra
-NEXT_PUBLIC_ENV=production           # Keep "staging" on Preview deployments so crawlers stay blocked!
+NEXT_PUBLIC_SITE_URL=https://www.<your-ziyavo-domain>
+NEXT_PUBLIC_BRAND_NAME=Ziyavo
+NEXT_PUBLIC_LEGAL_ENTITY_NAME=Ziyavo (Early-Access Software Initiative — India)
+NEXT_PUBLIC_FOUNDER_NAME=Ziyavo Founding Team (Pune, India)
+NEXT_PUBLIC_CONTACT_EMAIL=hello@<your-ziyavo-domain>
+NEXT_PUBLIC_SUPPORT_EMAIL=support@<your-ziyavo-domain>
+NEXT_PUBLIC_GRIEVANCE_EMAIL=privacy@<your-ziyavo-domain>
+NEXT_PUBLIC_ENV=production           # Keep "staging" on Preview deployments so crawlers stay blocked
 NEXT_PUBLIC_WHATSAPP_E164=+91<10-digit-number>
 NEXT_PUBLIC_TURNSTILE_SITE_KEY=<cloudflare-turnstile-site-key>
 NEXT_PUBLIC_CAL_EMBED_URL=           # Optional: https://app.cal.com/<handle>/15min
@@ -38,34 +34,53 @@ RESEND_API_KEY=<resend-api-key>
 LEADS_FROM_EMAIL=hello@<verified-domain>
 LEADS_TO_EMAIL=<founder-inbox>
 LEADS_WEBHOOK_URL=                   # Optional: HTTPS CRM / Sheets sink
-LEADS_WEBHOOK_SECRET=                # Optional: HMAC-SHA256 signing secret
-CSP_REPORT_ONLY=true                 # Flip to "false" after staging CSP verification!
+LEADS_WEBHOOK_SECRET=                # Optional: HMAC-SHA256 signing secret (X-Ziyavo-Signature)
+CSP_REPORT_ONLY=true                 # Verify 0 violations in staging, then flip to "false"
 ```
 
-Provider prerequisites before enabling production traffic:
-- **Resend:** Verify sending domain DNS records (`SPF`, `DKIM`, `DMARC`).
-- **Cloudflare Turnstile:** Allowlist exact staging and production hostnames.
-- **Upstash Redis:** Confirm REST database is live in `ap-south-1` (Mumbai) or nearest region.
+---
 
-## 3. Staging Smoke Test
+## 2. Project 2 — Category B Restaurant Demo (`apps/restaurant-demo`)
 
-1. Deploy `phase-6-release` as a **Vercel Preview** with `NEXT_PUBLIC_ENV=staging` and `CSP_REPORT_ONLY=true`.
-2. Confirm `/robots.txt` returns `Disallow: /` and HTTP headers include `X-Robots-Tag: noindex, nofollow`.
-3. Open `/contact` and `/demo` in Chrome DevTools Console → verify **0 CSP violation reports**.
-4. Submit **1 real test lead** on `/contact?intent=pilot` → confirm:
-   - HTTP `201` with `TRP-...` reference ID
-   - Founder `[PILOT]` alert arrives in `LEADS_TO_EMAIL`
-   - Confirmation email arrives in applicant inbox
-   - Optional webhook receives valid `X-Truptra-Signature`
-5. Flip `CSP_REPORT_ONLY=false` on Production and verify enforcing `Content-Security-Policy` still yields **0 console errors**.
+1. Vercel → **Add New → Project** → import the same Git repo as a **separate Vercel project**.
+2. Set **Root Directory** to `apps/restaurant-demo` (settings in [vercel.json](file:///c:/Users/acer/Downloads/Truptra/apps/restaurant-demo/vercel.json) pin `"regions": ["bom1"]`, `pnpm --filter @truptra/restaurant-demo build`).
+3. Set Environment Variables:
 
-## 4. Retire Temporary GitHub Pages & Merge to `main`
+```env
+# "true" = demo ribbon visible + robots noindex/nofollow + X-Robots-Tag header
+# "false" = real client restaurant deployment (ribbon hidden, local SEO indexing enabled)
+NEXT_PUBLIC_DEMO_MODE=true
+NEXT_PUBLIC_ZIYAVO_SAAS_URL=https://www.<your-ziyavo-domain>/for-restaurants?ref=demo-footer
+NEXT_PUBLIC_RESTAURANT_WHATSAPP_E164=   # Real client E.164 WhatsApp number
+NEXT_PUBLIC_RESTAURANT_MAPS_URL=        # Real client Google Maps share link
+```
 
-Pre-launch clearance checklist (complete before announcing publicly):
-- Manual **IP India (`tmrsearch.ipindia.gov.in`)** & **MCA V3** clearance for **Truptra** (Classes 9, 42, 35, 43) and Indian **legal counsel review** of `/privacy`, `/terms`, and `/cookies`.
-- Update legal entity, domain, emails, WhatsApp, and pilot placeholders inside [site.ts](file:///c:/Users/acer/Downloads/Truptra/apps/marketing/src/config/site.ts) (and update `poweredBy.saasUrl` in [restaurant-config.json](file:///c:/Users/acer/Downloads/Truptra/apps/restaurant-demo/src/config/restaurant-config.json) once the production domain is live).
+To clone for a paying restaurant in **< 30 minutes**, edit only [restaurant-config.ts](file:///c:/Users/acer/Downloads/Truptra/apps/restaurant-demo/src/config/restaurant-config.ts), swap licensed photos under `apps/restaurant-demo/public/images/`, and set `NEXT_PUBLIC_DEMO_MODE=false`.
 
-Post-Vercel cutover steps:
-1. **Step 1 immediately after Vercel cutover:** Remove or disable `.github/workflows/deploy-pages.yml` (static export is incompatible with `POST /api/leads`, `middleware.ts`, and Edge `opengraph-image.tsx`).
-2. Review & merge PR `phase-6-release` → `main` once `.github/workflows/ci-marketing.yml` passes green.
-3. Spot-check the live production URL on a **real Android 4G phone** and **iPhone Safari** (scroll thali, sticky card deck, 8-module sandbox, modal/drawer bottom sheets, and `/contact` form).
+---
+
+## 3. Cloudflare Turnstile, Resend & Smoke Testing
+
+1. **Cloudflare Turnstile:** Allowlist **exact** hostnames (`your-site.vercel.app`, `www.<your-ziyavo-domain>`, and Preview domains if testing Turnstile on previews).
+2. **Resend:** Verify sending domain DNS (`SPF`, `DKIM`, `DMARC`).
+3. **Upstash Redis:** Confirm REST database is active (recommended `ap-south-1` Mumbai).
+4. **Live Smoke Test (all 12 routes + headers + sitemap + `/api/leads` `400` probe):**
+   ```bash
+   node apps/marketing/scripts/verify-live.mjs https://your-site.vercel.app
+   ```
+5. Disable **Vercel Deployment Protection** on public production URLs (otherwise `verify-live.mjs` flags HTTP `401`/`403`).
+6. Submit 1 real lead on `/contact?intent=pilot` → confirm HTTP `201` with `ZYV-...` reference ID, `[PILOT]` email arrival, and `X-Ziyavo-Signature` header if webhook is enabled. Flip `CSP_REPORT_ONLY=false` after verifying 0 console CSP errors.
+
+---
+
+## 4. Exact 3 Merge Commands (`feat/ziyavo-launch-ready` → `main`)
+
+Legacy `.github/workflows/deploy-pages.yml` and `apps/marketing/public/.nojekyll` are already removed on `feat/ziyavo-launch-ready`. Once `verify-live.mjs` passes cleanly:
+
+```bash
+git fetch origin && git checkout main && git pull origin main
+git merge --no-ff feat/ziyavo-launch-ready -m "chore(release): merge feat/ziyavo-launch-ready (Ziyavo rebrand, /pune, /tools/gst-calculator, Pages retirement)"
+git push origin main
+```
+
+After merging, disable **GitHub → Settings → Pages** if you want the old static preview URL offline, then run `node apps/marketing/scripts/verify-live.mjs https://www.<your-ziyavo-domain>` one final time.

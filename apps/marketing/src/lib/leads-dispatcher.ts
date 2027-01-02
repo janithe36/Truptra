@@ -13,7 +13,7 @@ function escapeHtml(value: string): string {
 export function generateLeadReferenceId(): string {
   const datePart = new Date().toISOString().slice(0, 10).replaceAll("-", "");
   const suffix = randomBytes(3).toString("hex").toUpperCase();
-  return `TRP-${datePart}-${suffix}`;
+  return `ZYV-${datePart}-${suffix}`;
 }
 
 export function buildIntentPrefix(intent: LeadRequestValidated["intent"]): string {
@@ -91,7 +91,7 @@ async function sendOptionalWebhook(params: {
     const signature = createHmac("sha256", params.webhookSecret)
       .update(payload)
       .digest("hex");
-    headers["X-Truptra-Signature"] = `sha256=${signature}`;
+    headers["X-Ziyavo-Signature"] = `sha256=${signature}`;
   }
 
   const res = await fetch(params.webhookUrl, {
@@ -189,8 +189,8 @@ export async function dispatchLead(
   // Polite confirmation to applicant (honest review timeline, never claims instant activation)
   const applicantSubject =
     lead.intent === "PILOT_APPLICATION"
-      ? `We received your Truptra Founding Pilot application (${referenceId})`
-      : `We received your Truptra request (${referenceId})`;
+      ? `We received your Ziyavo Founding Pilot application (${referenceId})`
+      : `We received your Ziyavo request (${referenceId})`;
 
   const applicantText = [
     `Hi ${lead.fullName},`,
@@ -200,7 +200,7 @@ export async function dispatchLead(
       ? "Our team reviews Founding Pilot applications personally within 1 business day (IST). This is an application receipt, not instant account activation."
       : "Our builders reply personally within 1 business day (IST) — no outsourced call centers or hard sales pitch.",
     "",
-    "— Team Truptra",
+    "— Team Ziyavo",
   ].join("\n");
 
   await sendResendEmail({
@@ -212,7 +212,7 @@ export async function dispatchLead(
       lead.intent === "PILOT_APPLICATION"
         ? "Our team reviews Founding Pilot applications personally within 1 business day (IST). This is an application receipt, not instant account activation."
         : "Our builders reply personally within 1 business day (IST) — no outsourced call centers or hard sales pitch.",
-    )}</p><p>— Team Truptra</p>`,
+    )}</p><p>— Team Ziyavo</p>`,
     text: applicantText,
   });
 

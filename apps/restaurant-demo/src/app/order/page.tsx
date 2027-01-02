@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import config from "@/config/restaurant-config.json";
+import config, { demoRobotsMeta, isDemoMode } from "@/config/restaurant-config";
 import { OrderClient } from "@/components/OrderClient";
 
 export const metadata: Metadata = {
-  title: `Direct Ordering Demo | ${config.name}`,
-  robots: { index: false, follow: false },
+  title: isDemoMode ? `Direct Ordering Demo | ${config.name}` : `Order Direct | ${config.name}`,
+  robots: demoRobotsMeta,
 };
 
 export default function OrderPage() {

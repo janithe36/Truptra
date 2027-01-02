@@ -99,6 +99,30 @@ export function buildBreadcrumbJsonLd(
   };
 }
 
+export function buildWebApplicationJsonLd(params: {
+  name: string;
+  path: string;
+  description: string;
+}) {
+  const origin = getCanonicalSiteOrigin();
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: params.name,
+    url: `${origin}${params.path}`,
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Any",
+    isAccessibleForFree: true,
+    inLanguage: "en-IN",
+    description: params.description,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "INR",
+    },
+  };
+}
+
 /** Safely serializes JSON-LD into a server-rendered script tag (escapes `<` to block script breakout). */
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
   const serialized = JSON.stringify(data).replaceAll("<", "\\u003c");

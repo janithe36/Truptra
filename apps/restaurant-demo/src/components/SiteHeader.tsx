@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Menu, ShoppingBag, X } from "lucide-react";
-import config from "@/config/restaurant-config.json";
+import config from "@/config/restaurant-config";
 import { getCartCount, useCartStore } from "@/store/cart";
 import { cn } from "@/lib/utils";
 import { CartDrawer } from "./CartDrawer";

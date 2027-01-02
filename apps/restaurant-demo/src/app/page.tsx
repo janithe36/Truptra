@@ -16,7 +16,7 @@ import {
   Users,
   Utensils,
 } from "lucide-react";
-import config from "@/config/restaurant-config.json";
+import config from "@/config/restaurant-config";
 import { PARTY_PACKAGES } from "@/data/parties";
 import { formatInr } from "@/lib/money";
 import { ScrollThaliSection } from "@/components/ScrollThaliSection";

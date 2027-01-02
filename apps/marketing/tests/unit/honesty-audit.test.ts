@@ -15,7 +15,7 @@ function listSourceFiles(dir: string): string[] {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       out.push(...listSourceFiles(full));
-    } else if (/\.(ts|tsx)$/.test(entry.name)) {
+    } else if (/\.(ts|tsx|css)$/.test(entry.name)) {
       out.push(full);
     }
   }
@@ -29,21 +29,21 @@ function stripComments(source: string): string {
     .replace(/\/\/[^\n]*/g, "");
 }
 
-describe("Phase 6: Automated honesty, brand hygiene & dead-control audit", () => {
+describe("Ziyavo Launch-Ready: Automated honesty, brand hygiene & dead-control audit", () => {
   const files = listSourceFiles(SRC_ROOT);
 
-  it("contains zero TABLEOS references in user-facing source code", () => {
+  it("contains zero TABLEOS or Truptra references in source code", () => {
     const hits: string[] = [];
     for (const file of files) {
       const clean = stripComments(fs.readFileSync(file, "utf8"));
-      if (/\bTABLEOS\b/i.test(clean)) {
+      if (/\bTABLEOS\b/i.test(clean) || /\bTruptra\b/i.test(clean)) {
         hits.push(path.relative(SRC_ROOT, file));
       }
     }
-    expect(hits, `Unexpected TABLEOS strings in: ${hits.join(", ")}`).toEqual([]);
+    expect(hits, `Unexpected legacy brand strings in: ${hits.join(", ")}`).toEqual([]);
   });
 
-  it("contains zero ® trademark symbols next to Truptra or in UI copy", () => {
+  it("contains zero ® trademark symbols next to Ziyavo or in UI copy", () => {
     const hits: string[] = [];
     for (const file of files) {
       const clean = stripComments(fs.readFileSync(file, "utf8"));
@@ -54,7 +54,21 @@ describe("Phase 6: Automated honesty, brand hygiene & dead-control audit", () =>
     expect(hits, `Unexpected ® symbol in: ${hits.join(", ")}`).toEqual([]);
   });
 
-  it("contains zero lorem ipsum, fake certifications, or dead handlers", () => {
+  it("contains zero raw [BRACKET_PLACEHOLDER] tokens in source code", () => {
+    const allowedTags = new Set(["[PILOT]", "[DEMO]", "[INQUIRY]"]);
+    const hits: string[] = [];
+    for (const file of files) {
+      const clean = stripComments(fs.readFileSync(file, "utf8"));
+      const matches = clean.match(/\[[A-Z][A-Z0-9_]{3,}\]/g) ?? [];
+      const bad = matches.filter((m) => !allowedTags.has(m));
+      if (bad.length > 0) {
+        hits.push(`${path.relative(SRC_ROOT, file)} -> ${bad.join(", ")}`);
+      }
+    }
+    expect(hits, `Raw placeholder tokens found: ${hits.join(" | ")}`).toEqual([]);
+  });
+
+  it("contains zero lorem ipsum, fake certifications, stale Phase 3 copy, or dead handlers", () => {
     const forbidden: Array<{ label: string; regex: RegExp }> = [
       { label: "lorem ipsum", regex: /lorem ipsum/i },
       { label: "fake ISO 27001 Certified", regex: /ISO\s*27001\s+Certified/i },
@@ -78,32 +92,21 @@ describe("Phase 6: Automated honesty, brand hygiene & dead-control audit", () =>
     expect(violations).toEqual([]);
   });
 
-  it("does not leak raw [WHATSAPP_E164], [CONTACT_EMAIL], or [SUPPORT_EMAIL] in /contact UI components", () => {
-    const contactFiles = [
-      path.join(SRC_ROOT, "components/sections/ContactPageClient.tsx"),
-      path.join(SRC_ROOT, "components/forms/LeadCaptureForm.tsx"),
-    ];
-    for (const file of contactFiles) {
-      const clean = stripComments(fs.readFileSync(file, "utf8"));
-      expect(clean).not.toContain("[WHATSAPP_E164]");
-      expect(clean).not.toContain("[CONTACT_EMAIL]");
-      expect(clean).not.toContain("[SUPPORT_EMAIL]");
-    }
-  });
-
-  it("emits zero AggregateRating or Review JSON-LD schemas", () => {
+  it("emits zero AggregateRating or Review JSON-LD schemas and uses Ziyavo consistently", () => {
     const payloads = [
       JSON.stringify(buildOrganizationJsonLd()),
       JSON.stringify(buildWebSiteJsonLd()),
       JSON.stringify(buildSoftwareApplicationJsonLd()),
     ];
     for (const payload of payloads) {
+      expect(payload).toContain("Ziyavo");
+      expect(payload).not.toContain("Truptra");
       expect(payload).not.toContain("AggregateRating");
       expect(payload).not.toContain('"@type":"Review"');
     }
   });
 
-  it("mounts persistent simulation banner and Reset Demo across the 8-module SandboxShell", () => {
+  it("mounts persistent simulation banner, Guided 60-Second Tour, and Reset Demo in SandboxShell", () => {
     const shell = fs.readFileSync(
       path.join(SRC_ROOT, "components/demo/SandboxShell.tsx"),
       "utf8",
@@ -113,6 +116,7 @@ describe("Phase 6: Automated honesty, brand hygiene & dead-control audit", () =>
       "utf8",
     );
     expect(shell).toContain("SimulationBanner");
+    expect(shell).toContain("60-Sec Table 05 Tour");
     expect(shell).toContain("Reset Demo");
     expect(shell).toContain("DEMO_MODULES_META");
     expect(frame.toUpperCase()).toContain("INTERACTIVE SIMULATION");

@@ -97,7 +97,7 @@ export function SiteHeader() {
             })}
           </nav>
 
-          {/* Desktop actions (no dead Sign In button while app.[domain] is unbuilt) */}
+          {/* Desktop actions (no dead Sign In button while the Restaurant OS app is pre-launch) */}
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             {whatsappUrl ? (
               <a

@@ -11,9 +11,9 @@ import { JsonLd, buildBreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { withBasePath } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Format Fit Guide for Indian Dine-In Venues | Truptra",
+  title: "Format Fit Guide for Indian Dine-In Venues | Ziyavo",
   description:
-    "Honest format-fit guide for Casual Dining, Cafes, 2–10 Outlet Brands, and QSRs—plus where Truptra is not the right fit today (Swiggy/Zomato P4+).",
+    "Honest format-fit guide for Casual Dining, Cafes, 2–10 Outlet Brands, and QSRs—plus where Ziyavo is not the right fit today (Swiggy/Zomato P4+).",
   alternates: { canonical: "/for-restaurants" },
 };
 
@@ -149,11 +149,16 @@ export default function ForRestaurantsPage() {
             </div>
           </div>
 
-          <div className="text-center">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <Button asChild variant="primary" size="md">
               <Link href="/contact?intent=demo">
                 <span>Check Fit With Founders</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="md">
+              <Link href="/pune">
+                <span>See Pune Founding Pilot</span>
               </Link>
             </Button>
           </div>

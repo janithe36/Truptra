@@ -8,7 +8,7 @@ export function SiteFooter() {
     <div className="w-full">
       <div className="bg-awning-stripe" aria-hidden="true" />
       <footer className="bg-[#8F1D1D] text-[#FFFBF2]">
-        <div className="mx-auto w-full max-w-[1280px] px-4 py-12 md:px-6 lg:px-8 lg:py-16">
+        <div className="mx-auto w-full max-w-[1280px] px-4 pt-12 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:px-6 md:pb-12 lg:px-8 lg:py-16">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4 space-y-4">
               <Link

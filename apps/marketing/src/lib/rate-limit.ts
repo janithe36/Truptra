@@ -11,7 +11,7 @@ const WINDOW_SECONDS = 60;
 const MAX_REQUESTS_PER_WINDOW = 5;
 
 function hashIp(ip: string): string {
-  return createHash("sha256").update(`truptra-rl:${ip}`).digest("hex").slice(0, 24);
+  return createHash("sha256").update(`ziyavo-rl:${ip}`).digest("hex").slice(0, 24);
 }
 
 export interface IdempotencyClaimResult {

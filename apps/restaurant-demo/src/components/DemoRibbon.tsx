@@ -1,12 +1,14 @@
 import { ArrowRight, FlaskConical } from "lucide-react";
-import config from "@/config/restaurant-config.json";
+import config, { isDemoMode } from "@/config/restaurant-config";
 
 /**
- * Mandatory pinned top ribbon per OPTIONAL_RESTAURANT_DEMO_WEBSITE_SPEC.md
- * clearly separating this Category B fictional demo storefront from real restaurants
- * and linking back to the Truptra Category A B2B SaaS website.
+ * Env-controlled pinned top ribbon.
+ * Visible whenever NEXT_PUBLIC_DEMO_MODE !== "false" (default "true").
+ * Hidden automatically when deployed for a real client restaurant with NEXT_PUBLIC_DEMO_MODE="false".
  */
 export function DemoRibbon() {
+  if (!isDemoMode) return null;
+
   return (
     <div
       role="region"
@@ -17,10 +19,10 @@ export function DemoRibbon() {
         <p className="inline-flex flex-wrap items-center justify-center gap-1.5 font-medium">
           <FlaskConical className="h-3.5 w-3.5 shrink-0 text-[#FBBF24]" aria-hidden="true" />
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[#FDE68A]">
-            Sample Restaurant Demo Website
+            SAMPLE RESTAURANT DEMO
           </span>
           <span className="text-[#D6D3D1]">
-            · Powered by {config.poweredBy.label} · Fictional sample menu; no real food orders are placed here.
+            · Powered by {config.poweredBy.label} · Fictional sample menu — no real orders are placed here
           </span>
         </p>
         <a

@@ -3,14 +3,15 @@ import { buildWhatsAppUrl, isConfiguredValue, siteConfig } from "@/config/site";
 import { PRIMARY_NAV_ITEMS } from "@/config/navigation";
 
 describe("site.ts brand & placeholder hygiene", () => {
-  it("uses Truptra cleanly without a ® symbol or legacy codename", () => {
-    expect(siteConfig.brandName).toBe("Truptra");
+  it("uses Ziyavo cleanly without a ® symbol, legacy codename, or raw bracket tokens", () => {
+    expect(siteConfig.brandName).toBe("Ziyavo");
     expect(siteConfig.brandName).not.toContain("®");
     expect(siteConfig.footerNotice).not.toContain("®");
     expect(siteConfig.footerNotice.toUpperCase()).not.toContain("TABLEOS");
-    expect(siteConfig.footerNotice).toBe(
-      "Truptra · Early-Access Product · [LEGAL_ENTITY_NAME] · 0% dine-in commission · Payouts settle directly to your bank.",
-    );
+    expect(siteConfig.footerNotice.toUpperCase()).not.toContain("TRUPTRA");
+    expect(siteConfig.footerNotice).not.toMatch(/\[[A-Z_]+\]/);
+    expect(siteConfig.placeholders.pilotCity).toBe("Pune");
+    expect(siteConfig.placeholders.pilotCohortLimit).toBe("First 10 Founding Dine-In Outlets in Pune");
   });
 
   it("treats bracketed placeholders as unconfigured and avoids broken wa.me links", () => {

@@ -11,7 +11,7 @@ import {
 } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Indicative Pricing & 18% GST Outlay Breakdown | Truptra",
+  title: "Indicative Pricing & 18% GST Outlay Breakdown | Ziyavo",
   description:
     "Transparent per-outlet Indian restaurant SaaS pricing with pre-GST and +18% GST totals, 0% dine-in commission, and pass-through rate disclosures.",
   alternates: { canonical: "/pricing" },
@@ -34,7 +34,13 @@ export default function PricingPage() {
             Transparent pricing without per-order commissions or hidden bundle fees.
           </h1>
           <p className="text-[16px] leading-[25px] text-[#525252]">
-            Counter UPI carries ₹0 MDR directly to your bank. Online Razorpay payments (Phase 2) use your own verified merchant account so payouts settle directly to you—never held in our float.
+            Counter UPI carries ₹0 MDR directly to your bank. Online Razorpay payments (Phase 2) use your own verified merchant account so payouts settle directly to you—never held in our float.{" "}
+            <a
+              href="/tools/gst-calculator"
+              className="font-semibold text-[#A93B0E] underline underline-offset-4 hover:text-[#171717]"
+            >
+              Open free GST &amp; POS Cost Calculator →
+            </a>
           </p>
         </div>
 

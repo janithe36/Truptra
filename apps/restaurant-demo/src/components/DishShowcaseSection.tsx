@@ -157,7 +157,11 @@ export function DishShowcaseSection() {
 
                 <div className="flex flex-1 flex-col gap-2 p-5">
                   <div className="flex items-center justify-between gap-2">
-                    <VegMarker isJain={dish.isJain} label="Pure Veg" />
+                    <VegMarker
+                      dietary={dish.dietary}
+                      isJain={dish.isJain}
+                      label={dish.dietary === "VEG" ? "Pure Veg" : dish.dietary === "EGG" ? "Egg" : "Non-Veg"}
+                    />
                     {dish.soldOut ? (
                       <span className="rounded-full border border-[#991B1B] bg-[#FEE2E2] px-2 py-0.5 font-mono text-[10px] font-bold text-[#7F1D1D]">
                         86 SOLD OUT

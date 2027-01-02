@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { CheckCircle2, Phone } from "lucide-react";
-import config from "@/config/restaurant-config.json";
+import config, { buildWhatsAppHref } from "@/config/restaurant-config";
 import { PARTY_PACKAGES } from "@/data/parties";
 
 const SLOTS = ["12:30 PM", "1:30 PM", "2:30 PM", "7:00 PM", "8:00 PM", "9:00 PM"] as const;
@@ -212,6 +212,22 @@ export function BookTableClient() {
               {error}
             </p>
           ) : null}
+
+          {(() => {
+            const waHref = buildWhatsAppHref(
+              `Hi ${config.name}, I'd like to reserve a table for ${guests} guests on ${date} at ${slot} (${config.seatingZones.find((z) => z.id === zone)?.name ?? zone}).`,
+            );
+            return waHref ? (
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-[46px] w-full items-center justify-center rounded-[10px] border-2 border-[#15803D] bg-[#DCFCE7] text-[14px] font-bold text-[#14532D] hover:bg-[#BBF7D0]"
+              >
+                Send Booking Request via WhatsApp
+              </a>
+            ) : null;
+          })()}
 
           <button
             type="submit"

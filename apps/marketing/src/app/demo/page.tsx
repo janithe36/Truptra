@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
+import { buildWhatsAppUrl, siteConfig } from "@/config/site";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { SimulationBanner } from "@/components/ui/DeviceFrame";
@@ -11,13 +12,15 @@ import { JsonLd, buildBreadcrumbJsonLd } from "@/components/seo/JsonLd";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Interactive 8-Module Restaurant OS Sandbox | Truptra OS",
+  title: "Interactive 8-Module Restaurant OS Sandbox | Ziyavo OS",
   description:
-    "Click through Truptra's cross-synchronized POS, QR, KDS, Floor Map, Waiter, Analytics, CRM, and Inventory sandbox—zero signup, sample data only.",
+    "Click through Ziyavo's cross-synchronized POS, QR, KDS, Floor Map, Waiter, Analytics, CRM, and Inventory sandbox—zero signup, sample data only.",
   alternates: { canonical: "/demo" },
 };
 
 export default function DemoPage() {
+  const menuPhotoWa = buildWhatsAppUrl(siteConfig.menuPhotoWhatsAppMessage);
+
   return (
     <div className="w-full">
       <JsonLd
@@ -55,21 +58,41 @@ export default function DemoPage() {
 
         <SandboxLazyLoader initialTab="pos" fullscreen />
 
-        {/* Compact Walkthrough Request below sandbox (never gates the simulator above) */}
+        {/* High-converting Menu-Photo Walkthrough CTA + compact form below sandbox */}
         <section
           aria-labelledby="demo-walkthrough-heading"
-          className="mx-auto mt-8 max-w-[760px] rounded-[16px] border border-[#E5E2DC] bg-white p-6 sm:p-8 space-y-4"
+          className="mx-auto mt-8 max-w-[820px] rounded-[16px] border-2 border-[#171717] bg-white p-6 sm:p-8 space-y-5 retro-shadow"
         >
-          <div className="space-y-1">
-            <h2
-              id="demo-walkthrough-heading"
-              className="font-heading text-[22px] font-bold text-[#171717]"
-            >
-              Want to walk through this with your own menu?
-            </h2>
-            <p className="text-[14px] text-[#525252]">
-              Optional — request a focused 15-minute walkthrough. No pressure, and the sandbox above stays completely open without submitting.
-            </p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div className="space-y-1.5">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-[#A93B0E]">
+                Personalized Live Walkthrough
+              </p>
+              <h2
+                id="demo-walkthrough-heading"
+                className="font-heading text-[24px] font-bold text-[#171717]"
+              >
+                See {siteConfig.brandName} on Your Own Menu
+              </h2>
+              <p className="max-w-[60ch] text-[14px] leading-[21px] text-[#525252]">
+                Book a 15-minute walkthrough—or share a photo of your printed menu on WhatsApp and we will preload 10 of your own dishes for a live floor-to-kitchen demo.
+              </p>
+            </div>
+            {menuPhotoWa ? (
+              <Button asChild variant="whatsapp" size="md" className="shrink-0">
+                <a href={menuPhotoWa} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Send Menu Photo</span>
+                </a>
+              </Button>
+            ) : (
+              <Button asChild variant="outline" size="md" className="shrink-0">
+                <Link href="/contact?channel=whatsapp">
+                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>WhatsApp on Launch</span>
+                </Link>
+              </Button>
+            )}
           </div>
           <LeadCaptureForm intent="DEMO" compact idPrefix="demo-walkthrough" />
         </section>

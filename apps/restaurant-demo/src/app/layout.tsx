@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import config from "@/config/restaurant-config.json";
+import config, { demoRobotsMeta, isDemoMode } from "@/config/restaurant-config";
 import { DemoRibbon } from "@/components/DemoRibbon";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -57,12 +57,15 @@ const jetbrainsMonoExt = localFont({
   variable: "--font-jetbrains-mono-ext",
 });
 
-/** Strict noindex/nofollow so hungry local diners never mistake this demo for an active restaurant. */
+/** Env-controlled robots directive: noindex/nofollow in demo mode, indexable when NEXT_PUBLIC_DEMO_MODE=false. */
 export const metadata: Metadata = {
-  title: `${config.name} — Sample Restaurant Demo Website | Powered by ${config.poweredBy.label}`,
-  description:
-    "Fictional Category B sample restaurant storefront demonstrating menus, direct ordering, table bookings, and occasion pages powered by Truptra.",
-  robots: { index: false, follow: false },
+  title: isDemoMode
+    ? `${config.name} — Sample Restaurant Demo Website | Powered by ${config.poweredBy.label}`
+    : `${config.name} — ${config.dietaryBadge}`,
+  description: isDemoMode
+    ? "Fictional Category B sample restaurant storefront demonstrating menus, direct ordering, table bookings, and occasion pages powered by Ziyavo."
+    : config.englishTagline,
+  robots: demoRobotsMeta,
 };
 
 export default function RootLayout({

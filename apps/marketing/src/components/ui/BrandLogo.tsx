@@ -9,8 +9,8 @@ export interface BrandLogoProps {
 }
 
 /**
- * Brand-agnostic geometric placeholder mark + wordmark sourced from siteConfig.brandName.
- * Displays Truptra cleanly WITHOUT a ® symbol until formal trademark registration is completed.
+ * Crisp original geometric Z icon mark (<1 KB inline SVG) + Ziyavo wordmark.
+ * Displays Ziyavo cleanly WITHOUT a ® symbol until formal trademark registration completes.
  */
 export function BrandLogo({
   tone = "light",
@@ -37,16 +37,16 @@ export function BrandLogo({
           rx="8"
           fill={isDark ? "#E8632B" : "#C94A16"}
         />
-        {/* Abstract dining table + synchronized tray lines (brand-agnostic geometry) */}
+        {/* Crisp geometric Z representing floor -> kitchen -> bill flow */}
         <path
-          d="M8.5 11.5H23.5M16 11.5V22.5M11.5 22.5H20.5"
+          d="M9 10H23L10 22H23"
           stroke="#FFFFFF"
-          strokeWidth="2.4"
+          strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="11" cy="17" r="1.75" fill="#FFF3ED" />
-        <circle cx="21" cy="17" r="1.75" fill="#FFF3ED" />
+        <circle cx="9" cy="10" r="1.6" fill="#FEF08A" />
+        <circle cx="23" cy="22" r="1.6" fill="#FEF08A" />
       </svg>
       <span
         className={cn(

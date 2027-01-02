@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { siteConfig } from "@/config/site";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { MobileStickyBar } from "@/components/layout/MobileStickyBar";
 import {
   JsonLd,
   buildOrganizationJsonLd,
@@ -114,6 +115,7 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        <MobileStickyBar />
       </body>
     </html>
   );

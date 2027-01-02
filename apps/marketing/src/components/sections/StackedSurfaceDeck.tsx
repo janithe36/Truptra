@@ -1,6 +1,3 @@
-"use client";
-
-import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -12,6 +9,7 @@ import {
   Smartphone,
 } from "lucide-react";
 import { cn, withBasePath } from "@/lib/utils";
+import { StackedSurfaceDeckEnhancer } from "./StackedSurfaceDeckEnhancer";
 
 type IconKey =
   | "smartphone"
@@ -21,7 +19,10 @@ type IconKey =
   | "bar-chart"
   | "boxes";
 
-const ICON_MAP: Record<IconKey, React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>> = {
+const ICON_MAP: Record<
+  IconKey,
+  React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>
+> = {
   smartphone: Smartphone,
   "chef-hat": ChefHat,
   receipt: ReceiptIndianRupee,
@@ -53,106 +54,16 @@ export interface StackedSurfaceDeckProps {
   items: readonly SurfacePosterItem[];
 }
 
-function clamp01(v: number): number {
-  return Math.max(0, Math.min(1, v));
-}
+const DECK_ROOT_ID = "surface-deck-root";
 
 /**
- * Sticky sliding card-deck animation for the 6 bold surface poster cards.
- * As the user scrolls on desktop (>=768px), each card pins cleanly below the header
- * and the next card slides smoothly up over it with GPU compositor transform + scale depth.
- * Automatically degrades to a clean static stack on mobile and prefers-reduced-motion.
+ * Server-rendered sticky sliding card-deck for the 6 bold surface poster cards.
+ * Keeps 100% crawlable SSR HTML and zero React hydration overhead for cards/icons/images.
+ * Desktop scroll depth scale attaches lazily via StackedSurfaceDeckEnhancer near viewport.
  */
 export function StackedSurfaceDeck({ items }: StackedSurfaceDeckProps) {
-  const wrapperRefs = React.useRef<Array<HTMLDivElement | null>>([]);
-  const cardRefs = React.useRef<Array<HTMLElement | null>>([]);
-  const veilRefs = React.useRef<Array<HTMLDivElement | null>>([]);
-  const [enableStack, setEnableStack] = React.useState(false);
-
-  React.useEffect(() => {
-    const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const desktopMq = window.matchMedia("(min-width: 768px)");
-
-    const clearStyles = () => {
-      cardRefs.current.forEach((el) => {
-        if (!el) return;
-        el.style.transform = "";
-      });
-      veilRefs.current.forEach((el) => {
-        if (!el) return;
-        el.style.opacity = "0";
-      });
-    };
-
-    const syncMode = () => {
-      const active = !reducedMq.matches && desktopMq.matches;
-      setEnableStack(active);
-      if (!active) clearStyles();
-    };
-
-    let rafId = 0;
-    const updateDeck = () => {
-      if (reducedMq.matches || !desktopMq.matches) return;
-
-      const count = items.length;
-      for (let i = 0; i < count; i++) {
-        const card = cardRefs.current[i];
-        const veil = veilRefs.current[i];
-        if (!card) continue;
-
-        const stickyTop = 86 + i * 14;
-        // Calculate how far subsequent cards have slid over card[i]
-        let covered = 0;
-        for (let j = i + 1; j < count; j++) {
-          const nextWrapper = wrapperRefs.current[j];
-          if (!nextWrapper) continue;
-          const nextRect = nextWrapper.getBoundingClientRect();
-          const nextStickyTop = 86 + j * 14;
-          const distance = nextRect.top - nextStickyTop;
-          const slideSpan = Math.max(260, nextRect.height * 0.9);
-          const progress = clamp01(1 - distance / slideSpan);
-          if (progress > 0) covered += progress;
-        }
-
-        // Subtle scale + lift back as later cards slide over this card
-        const depth = Math.min(covered, 3.2);
-        const scale = 1 - depth * 0.028;
-        const shiftY = -depth * 6;
-        card.style.transform = `translate3d(0, ${shiftY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
-        if (veil) {
-          veil.style.opacity = `${Math.min(depth * 0.09, 0.24).toFixed(3)}`;
-        }
-
-        // Unused stickyTop kept clear for reader clarity
-        void stickyTop;
-      }
-    };
-
-    const onScroll = () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(updateDeck);
-    };
-
-    syncMode();
-    updateDeck();
-
-    reducedMq.addEventListener("change", syncMode);
-    desktopMq.addEventListener("change", syncMode);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      reducedMq.removeEventListener("change", syncMode);
-      desktopMq.removeEventListener("change", syncMode);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      clearStyles();
-    };
-  }, [items.length]);
-
   return (
-    <div className="space-y-6 md:space-y-12 pb-2 md:pb-8">
+    <div id={DECK_ROOT_ID} className="space-y-6 md:space-y-12 pb-2 md:pb-8">
       {items.map((poster, idx) => {
         const Icon = ICON_MAP[poster.iconKey];
         const stickyTopPx = 86 + idx * 14;
@@ -160,24 +71,14 @@ export function StackedSurfaceDeck({ items }: StackedSurfaceDeckProps) {
         return (
           <div
             key={poster.id}
-            ref={(el) => {
-              wrapperRefs.current[idx] = el;
+            data-stack-wrapper={idx}
+            style={{
+              top: `${stickyTopPx}px`,
+              zIndex: idx + 1,
             }}
-            style={
-              enableStack
-                ? {
-                    position: "sticky",
-                    top: `${stickyTopPx}px`,
-                    zIndex: idx + 1,
-                  }
-                : undefined
-            }
-            className="w-full"
+            className="w-full md:motion-safe:sticky"
           >
             <article
-              ref={(el) => {
-                cardRefs.current[idx] = el;
-              }}
               data-stack-card={idx}
               className={cn(
                 "relative grid grid-cols-1 overflow-hidden rounded-[22px] border-[3px] border-[#171717] retro-shadow-lg md:grid-cols-12 origin-top will-change-transform transition-shadow duration-200",
@@ -185,11 +86,9 @@ export function StackedSurfaceDeck({ items }: StackedSurfaceDeckProps) {
                 poster.text,
               )}
             >
-              {/* Subtle depth dimming veil controlled smoothly via scroll */}
+              {/* Subtle depth dimming veil controlled smoothly via scroll on desktop */}
               <div
-                ref={(el) => {
-                  veilRefs.current[idx] = el;
-                }}
+                data-stack-veil={idx}
                 aria-hidden="true"
                 style={{ opacity: 0 }}
                 className="pointer-events-none absolute inset-0 z-20 bg-[#171717]"
@@ -253,6 +152,8 @@ export function StackedSurfaceDeck({ items }: StackedSurfaceDeckProps) {
           </div>
         );
       })}
+
+      <StackedSurfaceDeckEnhancer rootId={DECK_ROOT_ID} count={items.length} />
     </div>
   );
 }

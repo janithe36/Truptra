@@ -24,29 +24,17 @@ import { ComparisonTable } from "@/components/ui/ComparisonTable";
 import { HeroLiveTableSyncWidget } from "@/components/demo/HeroLiveTableSyncWidget";
 import { SandboxLazyLoader } from "@/components/demo/SandboxLazyLoader";
 import { SectionReveal } from "@/components/motion/SectionReveal";
-import type { SurfacePosterItem } from "@/components/sections/StackedSurfaceDeck";
+import {
+  StackedSurfaceDeck,
+  type SurfacePosterItem,
+} from "@/components/sections/StackedSurfaceDeck";
+import { ScrollTableSyncThali } from "@/components/sections/ScrollTableSyncThali";
 import {
   JsonLd,
   buildFaqPageJsonLd,
   buildSoftwareApplicationJsonLd,
 } from "@/components/seo/JsonLd";
 import { cn, withBasePath } from "@/lib/utils";
-
-const ScrollTableSyncThali = dynamic(
-  () => import("@/components/sections/ScrollTableSyncThali").then((m) => m.ScrollTableSyncThali),
-  {
-    loading: () => (
-      <div className="w-full min-h-[540px] lg:h-[260vh] bg-[#1B3D2B] border-y-2 border-[#171717]" aria-hidden="true" />
-    ),
-  },
-);
-
-const StackedSurfaceDeck = dynamic(
-  () => import("@/components/sections/StackedSurfaceDeck").then((m) => m.StackedSurfaceDeck),
-  {
-    loading: () => <div className="w-full min-h-[1200px]" aria-hidden="true" />,
-  },
-);
 
 const ReadinessBoardSection = dynamic(
   () => import("@/components/sections/ReadinessBoardSection").then((m) => m.ReadinessBoardSection),
@@ -77,7 +65,7 @@ const FaqAccordion = dynamic(
 );
 
 export const metadata: Metadata = {
-  title: "Truptra — Restaurant Operating System for Indian Dine-In",
+  title: "Ziyavo — Restaurant Operating System for Indian Dine-In",
   description:
     "Unite floor maps, station-wise dark KDS, waiter apps, optional zero-login QR ordering, and integer-paise GST billing on hardware you already own.",
   alternates: { canonical: "/" },
@@ -799,6 +787,36 @@ export default function HomePage() {
 
           <FaqAccordion items={HOMEPAGE_FAQS} defaultValue="live-vs-pilot" />
         </SectionReveal>
+      </section>
+
+      {/* 11. Final Menu-Photo Walkthrough CTA Banner */}
+      <section className="mx-auto w-full max-w-[1152px] px-4 pb-16 md:px-6 lg:px-8">
+        <div className="rounded-[24px] border-[3px] border-[#171717] bg-[#16181D] px-6 py-10 text-center text-[#F5F5F7] retro-shadow-lg sm:px-10 sm:py-14">
+          <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.06em] text-[#F5B841]">
+            See {siteConfig.brandName} on Your Own Menu · {siteConfig.placeholders.pilotCity} Pilot Open
+          </p>
+          <h2 className="mx-auto mt-3 max-w-[26ch] font-heading text-[26px] font-black uppercase leading-[32px] tracking-[-0.02em] sm:text-[36px] sm:leading-[42px]">
+            See {siteConfig.brandName} on Your Own Menu
+          </h2>
+          <p className="mx-auto mt-4 max-w-[62ch] text-[15px] leading-[24px] text-[#E7E5E4]">
+            Book a 15-minute walkthrough—or share a photo of your printed menu on WhatsApp and we will preload 10 of your own dishes for a live floor-to-kitchen demo.
+          </p>
+          <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+            <Link
+              href="/contact?intent=demo"
+              className="marigold-glow inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-[#171717] bg-[#F5B841] px-7 text-[14px] font-black uppercase text-[#171717]"
+            >
+              <span>Book 15-Min Walkthrough</span>
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/pune"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-white/40 px-7 text-[14px] font-bold text-white transition-colors hover:bg-white/10"
+            >
+              Pune Founding Pilot →
+            </Link>
+          </div>
+        </div>
       </section>
     </div>
   );

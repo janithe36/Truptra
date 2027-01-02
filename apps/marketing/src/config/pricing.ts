@@ -39,7 +39,7 @@ export const INDICATIVE_PLANS: readonly IndicativePlan[] = [
     id: "founding-pilot",
     name: "Founding Pilot Partner",
     badge: "Active Now",
-    subtitle: `Limited to ${siteConfig.placeholders.pilotCohortLimit} dine-in restaurants and cafes in ${siteConfig.placeholders.pilotCity}.`,
+    subtitle: `${siteConfig.placeholders.pilotCohortLimit} (cafes & casual dining).`,
     featured: true,
     isCustom: true,
     unitLabel: "pilot terms",

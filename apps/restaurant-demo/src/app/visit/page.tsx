@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Accessibility, Car, Clock, MapPin, Phone } from "lucide-react";
-import config from "@/config/restaurant-config.json";
+import config, { demoRobotsMeta, isDemoMode } from "@/config/restaurant-config";
 
 export const metadata: Metadata = {
-  title: `Visit & Ambience (Demo) | ${config.name}`,
-  robots: { index: false, follow: false },
+  title: isDemoMode
+    ? `Visit & Ambience (Demo) | ${config.name}`
+    : `Visit & Ambience | ${config.name}`,
+  robots: demoRobotsMeta,
 };
 
 export default function VisitPage() {
@@ -54,6 +56,16 @@ export default function VisitPage() {
             <Phone className="h-4 w-4 text-[#B84214]" aria-hidden="true" />
             {config.contact.phoneDisplay}
           </p>
+          {config.contact.mapsQueryUrl ? (
+            <a
+              href={config.contact.mapsQueryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex text-[13px] font-bold text-[#B84214] hover:underline"
+            >
+              Open in Google Maps →
+            </a>
+          ) : null}
         </div>
 
         <div className="rounded-[16px] border border-[#E8DDD0] bg-white p-6 space-y-3">

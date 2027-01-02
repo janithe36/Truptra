@@ -6,6 +6,8 @@ const ALL_ROUTES = [
   "/demo",
   "/pricing",
   "/for-restaurants",
+  "/pune",
+  "/tools/gst-calculator",
   "/about",
   "/contact",
   "/privacy",
@@ -13,12 +15,13 @@ const ALL_ROUTES = [
   "/cookies",
 ] as const;
 
-test.describe("Phase 6: Release QA sweep (links, assets, headers, touch targets, reflow)", () => {
-  test("All 10 public routes return 200, security headers, 0 errors, 0 broken assets, valid images & internal links", async ({
+test.describe("Ziyavo Release QA sweep (12 routes, links, assets, headers, tour, sticky bar, reflow)", () => {
+  test("All 12 public routes return 200, security headers, 0 errors, zero legacy/bracket text, valid images & internal links", async ({
     page,
     request,
   }) => {
     const seenInternalLinks = new Set<string>();
+    test.setTimeout(150_000);
 
     for (const route of ALL_ROUTES) {
       const consoleErrors: string[] = [];
@@ -49,8 +52,6 @@ test.describe("Phase 6: Release QA sweep (links, assets, headers, touch targets,
       expect(headers["x-frame-options"]).toBe("DENY");
       expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
 
-      test.setTimeout(120_000);
-      // Step-scroll instantaneously (html has scroll-behavior: smooth) so lazy images actually load
       await page.evaluate(async () => {
         const imgs = Array.from(document.querySelectorAll("img"));
         for (const img of imgs) {
@@ -59,7 +60,7 @@ test.describe("Phase 6: Release QA sweep (links, assets, headers, touch targets,
         const step = 700;
         for (let y = 0; y <= document.body.scrollHeight; y += step) {
           window.scrollTo({ top: y, behavior: "instant" });
-          await new Promise((r) => setTimeout(r, 40));
+          await new Promise((r) => setTimeout(r, 30));
         }
         window.scrollTo({ top: 0, behavior: "instant" });
         await Promise.all(
@@ -75,7 +76,6 @@ test.describe("Phase 6: Release QA sweep (links, assets, headers, touch targets,
         );
       });
 
-      // Verify all images loaded with non-empty alt (unless decorative aria-hidden)
       const badImages = await page.evaluate(() => {
         const imgs = Array.from(document.querySelectorAll("img"));
         return imgs
@@ -88,7 +88,6 @@ test.describe("Phase 6: Release QA sweep (links, assets, headers, touch targets,
       });
       expect(badImages, `Broken or missing-alt images on ${route}`).toEqual([]);
 
-      // Collect internal links
       const links = await page.evaluate(() =>
         Array.from(document.querySelectorAll("a[href]"))
           .map((a) => a.getAttribute("href") ?? "")
@@ -99,16 +98,12 @@ test.describe("Phase 6: Release QA sweep (links, assets, headers, touch targets,
         seenInternalLinks.add(clean);
       }
 
-      // Raw contact placeholder check on non-legal marketing routes
-      // (Draft legal policies intentionally keep legal-counsel placeholders.)
       const text = await page.locator("body").innerText();
-      expect(text.toUpperCase()).not.toContain("TABLEOS");
-      expect(text).not.toContain("®");
-      if (!["/privacy", "/terms", "/cookies"].includes(route)) {
-        expect(text).not.toContain("[WHATSAPP_E164]");
-        expect(text).not.toContain("[CONTACT_EMAIL]");
-        expect(text).not.toContain("[SUPPORT_EMAIL]");
-      }
+      expect(text.toUpperCase(), `TABLEOS leaked on ${route}`).not.toContain("TABLEOS");
+      expect(text.toUpperCase(), `TRUPTRA leaked on ${route}`).not.toContain("TRUPTRA");
+      expect(text, `Ziyavo missing on ${route}`).toContain("Ziyavo");
+      expect(text, `® leaked on ${route}`).not.toContain("®");
+      expect(text, `Raw bracket token leaked on ${route}`).not.toMatch(/\[[A-Z][A-Z0-9_]{3,}\]/);
 
       expect(consoleErrors, `Console errors on ${route}`).toEqual([]);
       expect(pageErrors, `Page errors on ${route}`).toEqual([]);
@@ -119,38 +114,68 @@ test.describe("Phase 6: Release QA sweep (links, assets, headers, touch targets,
       page.off("response", onResponse);
     }
 
-    // Verify every collected internal link resolves cleanly
     for (const target of seenInternalLinks) {
       const checkRes = await request.get(target);
       expect(checkRes.status(), `Internal link ${target} returned ${checkRes.status()}`).toBe(200);
     }
   });
 
-  test("Mobile 360px touch targets (>=44px nav/CTA, >=52px KDS actions) & 6-breakpoint reflow", async ({
+  test("Guided 4-step tour, GST Calculator tabs, Mobile Sticky Bar (>=44px), KDS >=52px, and 6-breakpoint reflow", async ({
     page,
   }) => {
-    test.setTimeout(90_000);
+    test.setTimeout(120_000);
+
+    // 1. Mobile Sticky Bar on / (visible <768px, >=44px targets), hidden on /demo & /contact
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto("/", { waitUntil: "load" });
+    const stickyBar = page.getByTestId("mobile-sticky-bar");
+    await expect(stickyBar).toBeVisible();
+    const demoLink = stickyBar.getByRole("link", { name: /Try Live Demo/i });
+    const demoBox = await demoLink.boundingBox();
+    expect(demoBox?.height ?? 0).toBeGreaterThanOrEqual(44);
 
+    // Menu trigger >=44px & hides sticky bar when drawer opens
     const menuTrigger = page.getByRole("button", { name: "Open navigation menu" });
     const menuBox = await menuTrigger.boundingBox();
     expect(menuBox?.height ?? 0).toBeGreaterThanOrEqual(44);
     expect(menuBox?.width ?? 0).toBeGreaterThanOrEqual(44);
+    await menuTrigger.click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await expect(stickyBar).toBeHidden();
+    await page.keyboard.press("Escape");
 
-    // KDS action buttons at 360px must be >=52px tall
+    // 2. Guided 4-step Tour + KDS >=52px + sticky bar hidden on /demo
     await page.goto("/demo", { waitUntil: "networkidle" });
+    await expect(page.getByTestId("mobile-sticky-bar")).toBeHidden();
+    const tourBar = page.getByTestId("guided-tour-bar");
+    await expect(tourBar).toBeVisible();
+    await expect(page.getByTestId("tour-step-orderNoOnion")).toBeVisible();
+    await expect(page.getByTestId("tour-step-kdsReady")).toBeVisible();
+    await expect(page.getByTestId("tour-step-waiterWater")).toBeVisible();
+    await expect(page.getByTestId("tour-step-posSettle")).toBeVisible();
+
     await page.getByTestId("sandbox-tab-kds").click();
     const startBtn = page.getByRole("button", { name: "Start Cooking" }).first();
     await expect(startBtn).toBeVisible();
-    await page.waitForTimeout(260); // wait for 180ms scale pop animation to settle at 1.0
+    await page.waitForTimeout(260);
     const kdsBox = await startBtn.boundingBox();
     expect(kdsBox?.height ?? 0, "KDS action button height < 52px").toBeGreaterThanOrEqual(51.9);
 
-    // Reflow sweep across 6 breakpoints on core routes
+    // 3. GST Calculator exact math check (₹1,200 + 5% = ₹1,260.00 -> 2x split ₹630.00)
+    await page.goto("/tools/gst-calculator", { waitUntil: "load" });
+    await expect(page.locator("body")).toContainText("₹1,260.00");
+    await expect(page.locator("body")).toContainText("₹630.00");
+    await page.getByRole("tab", { name: /True Annual POS Cost/i }).click();
+    await expect(page.locator("body")).toContainText("Deadweight 18% GST");
+
+    // 4. Hidden sticky bar on /contact
+    await page.goto("/contact", { waitUntil: "load" });
+    await expect(page.getByTestId("mobile-sticky-bar")).toBeHidden();
+
+    // 5. Reflow sweep across 6 breakpoints on core + new routes
     for (const width of [320, 360, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 800 });
-      for (const route of ["/", "/product", "/pricing", "/contact", "/demo"]) {
+      for (const route of ["/", "/product", "/pricing", "/pune", "/tools/gst-calculator", "/contact", "/demo"]) {
         await page.goto(route, { waitUntil: "load" });
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth > window.innerWidth + 1,
