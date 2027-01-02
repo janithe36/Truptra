@@ -73,7 +73,7 @@ export function SiteFooter() {
               <Link href="/refund-policy" className="hover:text-white">Refund Policy</Link>
             </div>
             <p>
-              Powered by{" "}
+              Online menu &amp; ordering powered by{" "}
               <a
                 href={config.poweredBy.saasUrl}
                 className="font-bold text-[#FDE68A] underline underline-offset-4 hover:text-white"

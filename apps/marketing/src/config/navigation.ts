@@ -9,7 +9,7 @@ export interface FooterColumn {
   links: NavItem[];
 }
 
-/** Strictly 5 high-intent center links per File 04 (no dead Sign In link). */
+/** Strictly 5 high-intent center links (no dead Sign In link). */
 export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
   { label: "Product", href: "/product" },
   { label: "Interactive Demo", href: "/demo" },
@@ -23,6 +23,8 @@ export const MOBILE_NAV_ITEMS: readonly NavItem[] = [
   { label: "Product (7 Surfaces)", href: "/product" },
   { label: "Interactive Demo", href: "/demo" },
   { label: "For Restaurants", href: "/for-restaurants" },
+  { label: "Pune Founding Pilot", href: "/pune" },
+  { label: "GST & POS Calculator", href: "/tools/gst-calculator" },
   { label: "Pricing & GST", href: "/pricing" },
   { label: "About & Roadmap", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -41,27 +43,28 @@ export const FOOTER_COLUMNS: readonly FooterColumn[] = [
   {
     heading: "Built For",
     links: [
+      { label: "Pune Founding Pilot", href: "/pune" },
       { label: "Casual Dining", href: "/for-restaurants#casual-dining" },
       { label: "Cafes & Bakeries", href: "/for-restaurants#cafes" },
       { label: "2–10 Outlet Brands", href: "/for-restaurants#multi-outlet" },
-      { label: "QSR & Food Courts", href: "/for-restaurants#qsr" },
     ],
   },
   {
-    heading: "Company",
+    heading: "Free Tools",
     links: [
-      { label: "About Truptra", href: "/about" },
+      { label: "GST & POS Cost Calculator", href: "/tools/gst-calculator" },
+      { label: "Interactive Table 05 Demo", href: "/demo" },
       { label: "Apply for Founding Pilot", href: "/contact?intent=pilot" },
       { label: "Book 15-Min Walkthrough", href: "/contact?intent=demo" },
-      { label: "Contact Us", href: "/contact" },
     ],
   },
   {
-    heading: "Legal (Draft)",
+    heading: "Company & Legal",
     links: [
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms of Service", href: "/terms" },
-      { label: "Cookie Policy", href: "/cookies" },
+      { label: "About Ziyavo", href: "/about" },
+      { label: "Privacy Policy (Draft)", href: "/privacy" },
+      { label: "Terms of Service (Draft)", href: "/terms" },
+      { label: "Cookie Policy (Draft)", href: "/cookies" },
     ],
   },
 ] as const;

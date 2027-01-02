@@ -7,19 +7,26 @@ import {
 import { JsonLd, buildBreadcrumbJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Draft Privacy Policy (DPDP Act 2023) | Truptra SaaS",
+  title: "Draft Privacy Policy (DPDP Act 2023) | Ziyavo SaaS",
   description:
-    "Plain-language draft Privacy Policy aligned to India's DPDP Act 2023 & Rules 2025, separating restaurant Data Fiduciary duties from Truptra's role.",
+    "Plain-language draft Privacy Policy aligned to India's DPDP Act 2023 & Rules 2025, separating restaurant Data Fiduciary duties from Ziyavo's role.",
   alternates: { canonical: "/privacy" },
 };
+
+const grievanceContact = siteConfig.placeholders.grievanceOfficerEmail
+  ? `at ${siteConfig.placeholders.grievanceOfficerEmail}`
+  : "via the Contact page inquiry form";
+const generalContact = siteConfig.placeholders.contactEmail
+  ? ` (general inquiries: ${siteConfig.placeholders.contactEmail})`
+  : "";
 
 const SECTIONS: readonly LegalSection[] = [
   {
     id: "role-separation",
     heading: "1. Clear Role Separation (Data Fiduciary vs. Software Provider)",
     paragraphs: [
-      `This draft policy describes how ${siteConfig.placeholders.legalEntityName} ("${siteConfig.brandName}") handles personal data collected through this marketing website (${siteConfig.placeholders.domain}) and explains our planned architecture for future restaurant software accounts.`,
-      "For future Restaurant OS deployments, each participating restaurant remains the independent Data Fiduciary responsible for its dining guests, menu disclosures, FSSAI food-safety obligations, allergen accuracy, and lawful notices inside its venue. Truptra acts strictly as a technology processor acting on the restaurant's documented instructions.",
+      `This draft policy describes how ${siteConfig.placeholders.legalEntityName} handles personal data collected through this marketing website and explains our planned architecture for future restaurant software accounts.`,
+      "For future Restaurant OS deployments, each participating restaurant remains the independent Data Fiduciary responsible for its dining guests, menu disclosures, FSSAI food-safety obligations, allergen accuracy, and lawful notices inside its venue. Ziyavo acts strictly as a technology processor acting on the restaurant's documented instructions.",
     ],
   },
   {
@@ -38,7 +45,7 @@ const SECTIONS: readonly LegalSection[] = [
     id: "dpdp-rights",
     heading: "3. Your Rights Under India's DPDP Act 2023 & Rules 2025",
     paragraphs: [
-      "In preparation for India's Digital Personal Data Protection (DPDP) Rules 2025 compliance timeline, individuals interacting with Truptra can request:",
+      "In preparation for India's Digital Personal Data Protection (DPDP) Rules 2025 compliance timeline, individuals interacting with Ziyavo can request:",
     ],
     bullets: [
       "Summary access to personal data processed about them",
@@ -51,7 +58,7 @@ const SECTIONS: readonly LegalSection[] = [
     id: "storage-security",
     heading: "4. Hosting Region & Security Architecture",
     paragraphs: [
-      "Truptra's production Restaurant OS platform is architected for hosting in AWS Mumbai (ap-south-1) with PostgreSQL Row-Level Security isolating every restaurant tenant's records. Raw payment card numbers are never stored on Truptra servers; hosted payment checkout runs through Razorpay in Phase 2+.",
+      "Ziyavo's production Restaurant OS platform is architected for hosting in AWS Mumbai (ap-south-1) with PostgreSQL Row-Level Security isolating every restaurant tenant's records. Raw payment card numbers are never stored on Ziyavo servers; hosted payment checkout runs through Razorpay in Phase 2+.",
       "This draft does not claim external ISO, SOC, or PCI-DSS certifications prior to formal audit completion.",
     ],
   },
@@ -59,7 +66,7 @@ const SECTIONS: readonly LegalSection[] = [
     id: "grievance",
     heading: "5. Grievance & Privacy Contact",
     paragraphs: [
-      `For privacy questions, consent withdrawal, or erasure requests, contact our designated Grievance Officer placeholder at ${siteConfig.placeholders.grievanceOfficerEmail} (general inquiries: ${siteConfig.placeholders.contactEmail}). Final postal address and statutory officer details will be populated upon legal entity confirmation prior to paid commercial launch.`,
+      `For privacy questions, consent withdrawal, or erasure requests, reach our Grievance Officer ${grievanceContact}${generalContact}. Final statutory postal address and named Grievance Officer details will be published upon incorporation prior to paid commercial launch.`,
     ],
   },
 ];

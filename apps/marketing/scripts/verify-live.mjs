@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency Node 22 live production/staging smoke test for @truptra/marketing.
+ * Zero-dependency Node 22 live production/staging smoke test for Ziyavo (@truptra/marketing).
  *
  * Usage:
- *   node apps/marketing/scripts/verify-live.mjs https://truptra.vercel.app
+ *   node apps/marketing/scripts/verify-live.mjs https://your-site.vercel.app
  *   node apps/marketing/scripts/verify-live.mjs http://127.0.0.1:3000
  */
 
-const rawBase = process.argv[2] ?? "https://truptra.vercel.app";
+const rawBase = process.argv[2] ?? "https://ziyavo.vercel.app";
 const baseUrl = rawBase.replace(/\/+$/, "");
 
 const PUBLIC_ROUTES = [
@@ -16,6 +16,8 @@ const PUBLIC_ROUTES = [
   "/demo",
   "/pricing",
   "/for-restaurants",
+  "/pune",
+  "/tools/gst-calculator",
   "/about",
   "/contact",
   "/privacy",
@@ -48,7 +50,9 @@ async function checkRoute(path) {
   const url = `${baseUrl}${path}`;
   const res = await fetch(url, { redirect: "manual" });
   if (res.status === 401 || res.status === 403) {
-    fail(`${path} -> HTTP ${res.status} (Vercel Deployment Protection login wall detected! Disable preview auth or pass a bypass token.)`);
+    fail(
+      `${path} -> HTTP ${res.status} (Vercel Deployment Protection login wall detected! Disable preview auth or configure bypass secret.)`,
+    );
     return null;
   }
   if (res.status !== 200) {
@@ -60,10 +64,10 @@ async function checkRoute(path) {
 }
 
 async function main() {
-  console.log(`\nTruptra Live Smoke Test -> ${baseUrl}\n`);
+  console.log(`\nZiyavo Live Smoke Test -> ${baseUrl}\n`);
 
-  // 1. All 10 public routes
-  console.log("1. Public Routes");
+  // 1. All 12 public routes
+  console.log("1. Public Routes (12)");
   let homeRes = null;
   for (const route of PUBLIC_ROUTES) {
     const res = await checkRoute(route);
@@ -85,7 +89,9 @@ async function main() {
     }
     const xRobots = homeRes.headers.get("x-robots-tag");
     if (xRobots) {
-      warn(`X-Robots-Tag present: "${xRobots}" (expected on staging; remove via NEXT_PUBLIC_ENV=production before public launch)`);
+      warn(
+        `X-Robots-Tag present: "${xRobots}" (expected on staging; remove via NEXT_PUBLIC_ENV=production before public launch)`,
+      );
     } else {
       pass("X-Robots-Tag absent (crawlable production posture)");
     }
@@ -106,12 +112,15 @@ async function main() {
   const sitemapRes = await fetch(`${baseUrl}/sitemap.xml`);
   if (sitemapRes.status === 200) {
     const xml = await sitemapRes.text();
+    const urlMatches = xml.match(/<loc>/g) ?? [];
     if (/example\.invalid/i.test(xml)) {
       fail("/sitemap.xml contains example.invalid placeholder URLs — set NEXT_PUBLIC_SITE_URL!");
     } else if (!xml.includes("<urlset")) {
       fail("/sitemap.xml did not return valid XML <urlset>");
+    } else if (urlMatches.length !== PUBLIC_ROUTES.length) {
+      fail(`/sitemap.xml expected ${PUBLIC_ROUTES.length} URLs, found ${urlMatches.length}`);
     } else {
-      pass("/sitemap.xml -> 200 OK (valid XML, zero example.invalid URLs)");
+      pass(`/sitemap.xml -> 200 OK (${urlMatches.length} valid URLs, zero example.invalid)`);
     }
   } else {
     fail(`/sitemap.xml -> expected 200, got HTTP ${sitemapRes.status}`);

@@ -699,10 +699,10 @@ export const restaurantConfig: RestaurantConfig = {
   dietaryBadge: "100% Pure Veg · Family Dining",
   demoMode: isDemoMode,
   poweredBy: {
-    label: "Truptra",
+    label: "Ziyavo",
     saasUrl:
-      process.env.NEXT_PUBLIC_TRUPTRA_SAAS_URL ||
-      "https://truptra.vercel.app/for-restaurants?ref=demo-footer",
+      process.env.NEXT_PUBLIC_ZIYAVO_SAAS_URL ||
+      "https://ziyavo.vercel.app/for-restaurants?ref=demo-footer",
   },
   brand: {
     canvas: "#FFFBF5",
@@ -717,13 +717,13 @@ export const restaurantConfig: RestaurantConfig = {
     inkMuted: "#57534E",
   },
   contact: {
-    landmark: "[SAMPLE_NEIGHBORHOOD_LANDMARK]",
-    address: "Sample Plot 14, Near Central Park, [PILOT_CITY_TBD] — Demo Showcase Address Only",
-    phoneDisplay: "[SAMPLE_PHONE_NUMBER]",
+    landmark: "Near Central Park (Demo Locality)",
+    address: "Sample Plot 14, Near Central Park, Pune — Demo Showcase Address Only",
+    phoneDisplay: "+91 00000 00000 (Sample)",
     whatsappE164: process.env.NEXT_PUBLIC_RESTAURANT_WHATSAPP_E164 || "",
-    email: "[SAMPLE_RESTAURANT_EMAIL]",
+    email: "Configured on live client launch",
     fssaiLicense: "12345678901234",
-    gstin: "[SAMPLE_GSTIN]",
+    gstin: "Sample GSTIN (Configured on launch)",
     mapsQueryUrl: process.env.NEXT_PUBLIC_RESTAURANT_MAPS_URL || "",
   },
   hours: [

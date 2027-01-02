@@ -21,7 +21,7 @@ const INTENT_TABS: readonly {
     id: "demo",
     intent: "DEMO",
     label: "15-Min Walkthrough",
-    subtitle: "Walk through Truptra's dine-in workflow using your own sample menu.",
+    subtitle: "Walk through Ziyavo's dine-in workflow using your own sample menu.",
   },
   {
     id: "pilot",
@@ -118,8 +118,8 @@ export function ContactPageClient() {
         {whatsappNotice && !whatsappUrl ? (
           <AlertBanner
             tone="warning"
-            title="WhatsApp Business Line Setup Pending"
-            description="Our dedicated WhatsApp business number is being finalized. Please submit the walkthrough form on the left and we will reply within one business day."
+            title="Direct WhatsApp Activates on Launch"
+            description="Direct WhatsApp activates on launch — use the Walkthrough Form on the left for a 1-business-day reply."
           />
         ) : null}
 
@@ -141,7 +141,7 @@ export function ContactPageClient() {
                   </Button>
                 ) : (
                   <p className="text-[13px] leading-[19px] text-[#525252]">
-                    Our business WhatsApp link activates here once the official number is finalized. Meanwhile, please use the form to reach the builders directly.
+                    Direct WhatsApp activates on launch — use the Walkthrough Form on the left for a 1-business-day reply.
                   </p>
                 )}
               </div>
@@ -172,7 +172,7 @@ export function ContactPageClient() {
                   </div>
                 ) : (
                   <p className="text-[13px] leading-[19px] text-[#525252]">
-                    Domain email addresses are being finalized alongside launch clearance. Please submit your inquiry via the form for a direct builder reply.
+                    Official business email addresses publish at commercial launch. Please use the Walkthrough Form on the left for a 1-business-day reply.
                   </p>
                 )}
               </div>
@@ -199,7 +199,7 @@ export function ContactPageClient() {
             </div>
             <iframe
               src={calUrl}
-              title="Book a 15-minute Truptra walkthrough slot"
+              title="Book a 15-minute Ziyavo walkthrough slot"
               className="h-[460px] w-full border-0"
               loading="lazy"
             />
@@ -217,7 +217,7 @@ export function ContactPageClient() {
             </li>
             <li className="flex gap-2.5">
               <span className="font-mono text-[12px] font-bold text-[#A93B0E]">02</span>
-              <span>We reply within 1 business day to confirm whether Truptra fits your workflow today.</span>
+              <span>We reply within 1 business day to confirm whether Ziyavo fits your workflow today.</span>
             </li>
             <li className="flex gap-2.5">
               <span className="font-mono text-[12px] font-bold text-[#A93B0E]">03</span>

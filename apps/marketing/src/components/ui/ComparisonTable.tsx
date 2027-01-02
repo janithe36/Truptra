@@ -14,7 +14,7 @@ export interface ComparisonCell {
 
 export interface ComparisonRow {
   criteria: string;
-  truptra: ComparisonCell;
+  ziyavo: ComparisonCell;
   legacyBundles: ComparisonCell;
   basicCounter: ComparisonCell;
 }
@@ -112,7 +112,7 @@ export function ComparisonTable({ rows, footnote, className }: ComparisonTablePr
                   {row.criteria}
                 </th>
                 <td className="border-x-2 border-[#C94A16]/85 bg-[#FFF3ED]/60 px-5 py-4 align-top">
-                  <StatusCell cell={row.truptra} emphasize />
+                  <StatusCell cell={row.ziyavo} emphasize />
                 </td>
                 <td className="px-5 py-4 align-top">
                   <StatusCell cell={row.legacyBundles} />
@@ -164,7 +164,7 @@ export function ComparisonTable({ rows, footnote, className }: ComparisonTablePr
                   <p className="mb-1 font-mono text-[11px] font-semibold uppercase tracking-[0.02em] text-[#A93B0E]">
                     {siteConfig.brandName}
                   </p>
-                  <StatusCell cell={row.truptra} emphasize />
+                  <StatusCell cell={row.ziyavo} emphasize />
                 </div>
                 <div className="px-4 py-3">
                   <p className="mb-1 font-mono text-[11px] font-semibold uppercase tracking-[0.02em] text-[#6B6B6B]">

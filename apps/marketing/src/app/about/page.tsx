@@ -11,9 +11,9 @@ import { FinalCtaBanner } from "@/components/sections/FinalCtaBanner";
 import { JsonLd, buildBreadcrumbJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "About Truptra & Complete 24-Item Public Roadmap (IN)",
+  title: "About Ziyavo & Complete 24-Item Public Roadmap (IN)",
   description:
-    "Why we are building Truptra for lively Indian dine-in rooms, our 4 engineering pillars, and exact Phase 1–4 readiness across all 24 capabilities.",
+    "Why we are building Ziyavo for lively Indian dine-in rooms, our 4 engineering pillars, and exact Phase 1–4 readiness across all 24 capabilities.",
   alternates: { canonical: "/about" },
 };
 
@@ -34,7 +34,7 @@ export default function AboutPage() {
           Built from the ground up for how Indian restaurants actually run on a Friday night.
         </h1>
         <p className="max-w-[68ch] text-[16px] leading-[25px] text-[#525252]">
-          {siteConfig.brandName} ({siteConfig.pronunciation}, rooted in <em>Trupti</em> — deep dining satisfaction — and <em>-tra</em> — structured system) exists to close the gap between bare counter-billing apps and expensive, locked-in legacy POS bundles. We publish our real engineering stage openly instead of hiding behind sales demos.
+          {siteConfig.brandName} ({siteConfig.pronunciation}, inspired by <em>Ziyafat</em> — warm Indian hospitality — and modern operations) exists to close the gap between bare counter-billing apps and expensive, locked-in legacy POS bundles. We publish our real engineering stage openly instead of hiding behind sales demos.
         </p>
 
         <div className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2 max-w-[720px]">
@@ -63,7 +63,7 @@ export default function AboutPage() {
                 {siteConfig.placeholders.pilotCity}
               </p>
               <p className="text-[13px] text-[#525252]">
-                Cohort limit: {siteConfig.placeholders.pilotCohortLimit} dine-in outlets
+                {siteConfig.placeholders.pilotCohortLimit}
               </p>
             </div>
           </Card>

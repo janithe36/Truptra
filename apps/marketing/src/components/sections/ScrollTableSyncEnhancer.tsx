@@ -195,7 +195,7 @@ export function ScrollTableSyncEnhancer({
           observer.disconnect();
         }
       },
-      { rootMargin: "400px 0px" },
+      { rootMargin: "250px 0px" },
     );
 
     observer.observe(section);

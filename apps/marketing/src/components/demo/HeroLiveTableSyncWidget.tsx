@@ -79,7 +79,7 @@ export function HeroLiveTableSyncWidget() {
           role="tabpanel"
           className={cn(
             "min-h-[224px] rounded-[12px] border border-[#E5E2DC] bg-[#FAF9F7] p-4",
-            hasSwitched && "truptra-step-fade",
+            hasSwitched && "ziyavo-step-fade",
           )}
         >
           {step === 1 ? (

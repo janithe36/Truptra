@@ -7,6 +7,8 @@ const ALL_ROUTES = [
   "/demo",
   "/pricing",
   "/for-restaurants",
+  "/pune",
+  "/tools/gst-calculator",
   "/about",
   "/contact",
   "/privacy",
@@ -42,10 +44,10 @@ async function expectZeroSeriousOrCritical(
 }
 
 test.describe("Phase 5: WCAG 2.1/2.2 AA axe-core, keyboard, CSP nonce & reduced-motion", () => {
-  test("All 10 public routes have 0 Critical and 0 Serious axe-core violations", async ({
+  test("All 12 public routes have 0 Critical and 0 Serious axe-core violations", async ({
     page,
   }) => {
-    test.setTimeout(90_000);
+    test.setTimeout(120_000);
     for (const route of ALL_ROUTES) {
       await page.goto(route, { waitUntil: "networkidle" });
       await expectZeroSeriousOrCritical(page, route);

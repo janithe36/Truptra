@@ -1,5 +1,6 @@
 {
   "name": "@truptra/marketing",
+  "description": "Ziyavo — India-first Restaurant Operating System B2B SaaS marketing site and interactive 8-module sandbox.",
   "version": "0.1.0",
   "private": true,
   "scripts": {

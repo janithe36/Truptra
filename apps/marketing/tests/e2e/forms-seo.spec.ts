@@ -12,9 +12,9 @@ test.describe("Phase 4: Forms, SEO, JSON-LD, and security headers", () => {
     expect(bodyText).not.toContain("[CONTACT_EMAIL]");
     expect(bodyText).not.toContain("[SUPPORT_EMAIL]");
 
-    // Verify accessible spacing between Truptra and Early Access
+    // Verify accessible spacing between Ziyavo and Early Access
     const headerText = await page.locator("header").innerText();
-    expect(headerText).not.toContain("TruptraEarly Access");
+    expect(headerText).not.toContain("ZiyavoEarly Access");
 
     // Trigger inline Zod validation errors
     await page.locator('input[name="fullName"]').fill("Rohan Deshmukh");
@@ -106,7 +106,7 @@ test.describe("Phase 4: Forms, SEO, JSON-LD, and security headers", () => {
     const sitemapRes = await request.get("/sitemap.xml");
     expect(sitemapRes.ok()).toBe(true);
     const sitemapBody = await sitemapRes.text();
-    for (const route of ["/product", "/demo", "/pricing", "/for-restaurants", "/about", "/contact", "/privacy", "/terms", "/cookies"]) {
+    for (const route of ["/product", "/demo", "/pricing", "/for-restaurants", "/pune", "/tools/gst-calculator", "/about", "/contact", "/privacy", "/terms", "/cookies"]) {
       expect(sitemapBody).toContain(route);
     }
   });

@@ -22,7 +22,7 @@ export function DemoRibbon() {
             SAMPLE RESTAURANT DEMO
           </span>
           <span className="text-[#D6D3D1]">
-            · Powered by {config.poweredBy.label} · Fictional menu — no real food orders are placed here
+            · Powered by {config.poweredBy.label} · Fictional sample menu — no real orders are placed here
           </span>
         </p>
         <a

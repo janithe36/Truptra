@@ -7,7 +7,7 @@ import { JsonLd, buildBreadcrumbJsonLd } from "@/components/seo/JsonLd";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Contact Founders & Founding Pilot Application | Truptra",
+  title: "Contact Founders & Founding Pilot Application | Ziyavo",
   description:
     "Book a 15-minute walkthrough, apply for the Founding Pilot Cohort, or send a general inquiry directly to the builders—reply within 1 business day.",
   alternates: { canonical: "/contact" },

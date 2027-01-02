@@ -14,7 +14,7 @@ import {
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Product Surfaces & BYOD Hardware Guide | Truptra Dine-In",
+  title: "Product Surfaces & BYOD Hardware Guide | Ziyavo Dine-In",
   description:
     "Explore Guest QR, Floor Map, Station KDS, Waiter App, GST POS, Analytics, and Security surfaces with honest Phase 1–4 badges and printer guidance.",
   alternates: { canonical: "/product" },

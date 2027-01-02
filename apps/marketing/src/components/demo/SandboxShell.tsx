@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import * as m from "motion/react-m";
-import { CheckCircle2, RotateCcw } from "lucide-react";
+import { CheckCircle2, Circle, Compass, RotateCcw, X } from "lucide-react";
 import { DEMO_MODULES_META, type DemoTabId } from "@/data/demo-seed";
 import { DemoStoreProvider, useDemoStore } from "@/components/demo/DemoStoreProvider";
 import { MotionIsland } from "@/components/motion/MotionIsland";
@@ -26,7 +26,38 @@ function SandboxInner({ fullscreen = false }: { fullscreen?: boolean }) {
   const resetDemo = useDemoStore((s) => s.resetDemo);
   const statusMessage = useDemoStore((s) => s.statusMessage);
   const clearStatusMessage = useDemoStore((s) => s.clearStatusMessage);
+  const tourDismissed = useDemoStore((s) => s.tourDismissed);
+  const tourSteps = useDemoStore((s) => s.tourSteps);
+  const dismissTour = useDemoStore((s) => s.dismissTour);
   const [isDesktop, setIsDesktop] = React.useState(false);
+
+  const guidedSteps = [
+    {
+      id: "orderNoOnion",
+      tab: "qr" as DemoTabId,
+      label: '1. Order "No Onion" in QR',
+      done: tourSteps.orderNoOnion,
+    },
+    {
+      id: "kdsReady",
+      tab: "kds" as DemoTabId,
+      label: "2. Tap Ready in Dark KDS",
+      done: tourSteps.kdsReady,
+    },
+    {
+      id: "waiterWater",
+      tab: "waiter" as DemoTabId,
+      label: "3. Resolve Water in Waiter",
+      done: tourSteps.waiterWater,
+    },
+    {
+      id: "posSettle",
+      tab: "pos" as DemoTabId,
+      label: "4. Settle ₹1,260 GST in POS",
+      done: tourSteps.posSettle,
+    },
+  ];
+  const completedCount = guidedSteps.filter((s) => s.done).length;
 
   React.useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
@@ -70,6 +101,63 @@ function SandboxInner({ fullscreen = false }: { fullscreen?: boolean }) {
         readinessVariant={meta?.readinessVariant}
         onReset={resetDemo}
       />
+
+      {/* Optional dismissible Guided 60-Second Table 05 Tour */}
+      {!tourDismissed ? (
+        <div
+          role="region"
+          aria-label="Guided 60-second Table 05 tour"
+          data-testid="guided-tour-bar"
+          className="border-b border-[#E5E2DC] bg-[#FFF3ED] px-3 py-2.5 sm:px-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-[12px] font-bold text-[#9A3412]">
+              <Compass className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>60-Sec Table 05 Tour</span>
+              <span className="rounded-full border border-[#C94A16]/30 bg-white px-2 py-0.5 font-mono text-[11px] tabular-nums text-[#9A3412]">
+                {completedCount}/4
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={dismissTour}
+              aria-label="Hide guided tour"
+              className="inline-flex min-h-[32px] items-center gap-1 rounded-[6px] px-2 text-[11px] font-semibold text-[#525252] hover:bg-white cursor-pointer"
+            >
+              <span>Hide</span>
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+          <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
+            {guidedSteps.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                data-testid={`tour-step-${s.id}`}
+                aria-pressed={s.done}
+                onClick={() => setActiveTab(s.tab)}
+                className={cn(
+                  "flex min-h-[40px] items-center gap-2 rounded-[8px] border px-2.5 py-1.5 text-left text-[12px] font-semibold transition-colors cursor-pointer",
+                  s.done
+                    ? "border-[#15803D]/40 bg-[#DCFCE7] text-[#14532D]"
+                    : activeTab === s.tab
+                      ? "border-[#C94A16] bg-white text-[#171717]"
+                      : "border-[#E5E2DC] bg-white/80 text-[#525252] hover:text-[#171717]",
+                )}
+              >
+                {s.done ? (
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#15803D]" aria-hidden="true" />
+                ) : (
+                  <Circle className="h-3.5 w-3.5 shrink-0 text-[#A93B0E]" aria-hidden="true" />
+                )}
+                <span className={cn(s.done && "line-through decoration-[#15803D]/60")}>
+                  {s.label}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       {/* Horizontally scrollable snap 8-module tab strip */}
       <div className="border-b border-[#E5E2DC] bg-[#F3F1ED] p-2">

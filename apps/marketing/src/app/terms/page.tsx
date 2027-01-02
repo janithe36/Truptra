@@ -7,9 +7,9 @@ import {
 import { JsonLd, buildBreadcrumbJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Draft Terms of Service & Pre-Launch Terms | Truptra",
+  title: "Draft Terms of Service & Pre-Launch Terms | Ziyavo",
   description:
-    "Plain-language draft Terms of Service for the Truptra marketing site, clarifying early-access status, sample data, and restaurant FSSAI duties.",
+    "Plain-language draft Terms of Service for the Ziyavo marketing site, clarifying early-access status, sample data, and restaurant FSSAI duties.",
   alternates: { canonical: "/terms" },
 };
 
@@ -18,7 +18,7 @@ const SECTIONS: readonly LegalSection[] = [
     id: "pre-launch-status",
     heading: "1. Early-Access Status & Provisional Brand Notice",
     paragraphs: [
-      `${siteConfig.brandName} is operated as an early-access software product pending final legal entity incorporation (${siteConfig.placeholders.legalEntityName}) and formal trademark registration. Features labeled "Core MVP · Phase 1", "Planned · Phase 2/3", or "Roadmap · Phase 4+" reflect our honest development schedule and are not binding commitments of live availability today.`,
+      `${siteConfig.brandName} is operated as an early-access software product (${siteConfig.placeholders.legalEntityName}) pending formal incorporation and trademark registration. Features labeled "Core MVP · Phase 1", "Planned · Phase 2/3", or "Roadmap · Phase 4+" reflect our honest development schedule and are not binding commitments of live availability today.`,
     ],
   },
   {
@@ -39,7 +39,7 @@ const SECTIONS: readonly LegalSection[] = [
     id: "fssai-responsibility",
     heading: "4. Restaurant Operational & FSSAI Responsibility",
     paragraphs: [
-      "Truptra supplies restaurant operations software only. Each participating restaurant remains solely responsible for:",
+      "Ziyavo supplies restaurant operations software only. Each participating restaurant remains solely responsible for:",
     ],
     bullets: [
       "Maintaining valid FSSAI licenses, GSTIN registrations, and statutory tax filings",
@@ -68,7 +68,7 @@ export default function TermsPage() {
       />
       <LegalPolicyLayout
         title="Terms of Service (Draft)"
-        summary="Clear pre-launch website terms separating Truptra's SaaS technology role from restaurant FSSAI, tax, and guest dining obligations."
+        summary="Clear pre-launch website terms separating Ziyavo's SaaS technology role from restaurant FSSAI, tax, and guest dining obligations."
         lastUpdatedLabel="Draft · Pre-Counsel"
         sections={SECTIONS}
       />

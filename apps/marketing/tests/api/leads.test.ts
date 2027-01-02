@@ -35,8 +35,8 @@ function setAllEnv() {
   process.env.UPSTASH_REDIS_REST_TOKEN = "upstash-test-token";
   process.env.TURNSTILE_SECRET_KEY = "turnstile-test-secret";
   process.env.RESEND_API_KEY = "re_test_key";
-  process.env.LEADS_FROM_EMAIL = "noreply@truptra.example";
-  process.env.LEADS_TO_EMAIL = "founders@truptra.example";
+  process.env.LEADS_FROM_EMAIL = "noreply@ziyavo.example";
+  process.env.LEADS_TO_EMAIL = "founders@ziyavo.example";
   process.env.LEADS_WEBHOOK_URL = "https://crm.example.com/hook";
   process.env.LEADS_WEBHOOK_SECRET = "webhook-secret-test";
 }
@@ -114,7 +114,7 @@ describe("POST /api/leads integration", () => {
 
     expect(res.status).toBe(201);
     expect(json.ok).toBe(true);
-    expect(json.referenceId).toMatch(/^TRP-\d{8}-[A-F0-9]{6}$/);
+    expect(json.referenceId).toMatch(/^ZYV-\d{8}-[A-F0-9]{6}$/);
     expect(json.intent).toBe("PILOT_APPLICATION");
 
     const calls = fetchSpy.mock.calls.map(([u]) => String(u));
@@ -126,7 +126,7 @@ describe("POST /api/leads integration", () => {
 
     const webhookCall = fetchSpy.mock.calls.find(([u]) => String(u).includes("crm.example.com/hook"));
     const webhookHeaders = (webhookCall?.[1]?.headers ?? {}) as Record<string, string>;
-    expect(webhookHeaders["X-Truptra-Signature"]).toMatch(/^sha256=[a-f0-9]{64}$/);
+    expect(webhookHeaders["X-Ziyavo-Signature"]).toMatch(/^sha256=[a-f0-9]{64}$/);
   });
 
   it("returns 400 on invalid Indian mobile phone", async () => {

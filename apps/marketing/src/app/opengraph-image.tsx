@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const runtime = "edge";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Truptra — Calm Operating System for Indian Dine-In Restaurants";
+export const alt = "Ziyavo — Calm Operating System for Indian Dine-In Restaurants";
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -54,9 +54,9 @@ export default function OpenGraphImage() {
                 fontWeight: 900,
               }}
             >
-              T
+              Z
             </div>
-            <span>Truptra</span>
+            <span>Ziyavo</span>
           </div>
           <div
             style={{
@@ -110,8 +110,16 @@ export default function OpenGraphImage() {
           }}
         >
           <span>Try the 8-module interactive sandbox — zero signup gate</span>
-          <span style={{ color: "#171717", backgroundColor: "#F5B841", padding: "8px 20px", borderRadius: "9999px", border: "3px solid #171717" }}>
-            Integer-Paise GST
+          <span
+            style={{
+              color: "#171717",
+              backgroundColor: "#F5B841",
+              padding: "8px 20px",
+              borderRadius: "9999px",
+              border: "3px solid #171717",
+            }}
+          >
+            Pune Founding Pilot
           </span>
         </div>
       </div>

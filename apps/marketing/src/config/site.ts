@@ -1,37 +1,54 @@
+const legalEntityName =
+  process.env.NEXT_PUBLIC_LEGAL_ENTITY_NAME?.trim() ||
+  "Ziyavo (Early-Access Software Initiative — India)";
+
 export const siteConfig = {
   /** Provisional working brand name (no ® symbol until formal IP India / MCA clearance). */
-  brandName: "Truptra",
-  pronunciation: "TRUP-traa",
+  brandName: "Ziyavo",
+  pronunciation: "zee-YAA-voh",
   statusLabel: "Early Access",
   tagline: "One calm operating system for busy dine-in floors, kitchens, and counters.",
   description:
     "India-first Restaurant Operating System uniting live table floor maps, station-wise Kitchen Display, waiter apps, optional zero-signup QR ordering, and GST billing on devices you already own.",
 
   /**
-   * Centralized unconfirmed business & legal placeholders.
+   * Centralized launch-ready, env-overridable business defaults (zero raw bracket placeholders).
    * Update only this file (and src/app/globals.css for visual tokens) after final clearance.
    */
   placeholders: {
-    legalEntityName: "[LEGAL_ENTITY_NAME]",
-    domain: "[DOMAIN]",
-    contactEmail: "[CONTACT_EMAIL]",
-    supportEmail: "[SUPPORT_EMAIL]",
-    grievanceOfficerEmail: "[GRIEVANCE_OFFICER_EMAIL]",
-    whatsappE164: "[WHATSAPP_E164]",
-    pilotCity: "[PILOT_CITY_TBD]",
-    pilotCohortLimit: "[PILOT_COHORT_LIMIT]",
-    pilotOfferTerms: "[PILOT_OFFER_TERMS_TBD]",
-    founderName: "[FOUNDER_NAME]",
+    legalEntityName,
+    domain: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "your deployed domain",
+    contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "",
+    supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || "",
+    grievanceOfficerEmail: process.env.NEXT_PUBLIC_GRIEVANCE_EMAIL?.trim() || "",
+    whatsappE164: process.env.NEXT_PUBLIC_WHATSAPP_E164?.trim() || "",
+    pilotCity: "Pune",
+    pilotCorridors: [
+      "Baner",
+      "Balewadi",
+      "Wakad",
+      "Hinjewadi",
+      "Koregaon Park",
+      "Viman Nagar",
+      "Aundh",
+    ] as const,
+    pilotCohortLimit: "First 10 Founding Dine-In Outlets in Pune",
+    pilotOfferTerms:
+      "₹2,000 refundable onboarding token · Full hands-on setup · ₹1,799/mo (or ₹17,990/yr) locked post-pilot only if you continue",
+    founderName:
+      process.env.NEXT_PUBLIC_FOUNDER_NAME?.trim() || "Ziyavo Founding Team (Pune, India)",
   },
 
-  /** Normalized public footer notice (zero old codename leaks, zero ® claims). */
-  footerNotice:
-    "Truptra · Early-Access Product · [LEGAL_ENTITY_NAME] · 0% dine-in commission · Payouts settle directly to your bank.",
+  /** Normalized public footer notice (zero old codename leaks, zero ® claims, zero brackets). */
+  footerNotice: `Ziyavo · Early-Access Product · ${legalEntityName} · 0% dine-in commission · Payouts settle directly to your bank.`,
 
   defaultWhatsAppMessage:
-    "Hi, I explored Truptra and would like a 15-minute walkthrough for my restaurant.",
+    "Hi, I explored Ziyavo and would like a 15-minute walkthrough for my restaurant.",
 
-  /** Canonical env keys locked to File 11 technical architecture. */
+  menuPhotoWhatsAppMessage:
+    "Hi Ziyavo team! I'd like to share a photo of my printed menu so you can preload 10 of my dishes for a live floor-to-kitchen demo.",
+
+  /** Canonical env keys locked to technical architecture. */
   env: {
     siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "",
     whatsappE164: process.env.NEXT_PUBLIC_WHATSAPP_E164 ?? "",
@@ -57,7 +74,7 @@ export function getDisplaySupportEmail(): string {
 export function getDisplayDomain(): string {
   return isConfiguredValue(siteConfig.env.siteUrl)
     ? siteConfig.env.siteUrl
-    : siteConfig.placeholders.domain;
+    : "Ziyavo (early access)";
 }
 
 /**

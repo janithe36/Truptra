@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     ? `${config.name} — Sample Restaurant Demo Website | Powered by ${config.poweredBy.label}`
     : `${config.name} — ${config.dietaryBadge}`,
   description: isDemoMode
-    ? "Fictional Category B sample restaurant storefront demonstrating menus, direct ordering, table bookings, and occasion pages powered by Truptra."
+    ? "Fictional Category B sample restaurant storefront demonstrating menus, direct ordering, table bookings, and occasion pages powered by Ziyavo."
     : config.englishTagline,
   robots: demoRobotsMeta,
 };

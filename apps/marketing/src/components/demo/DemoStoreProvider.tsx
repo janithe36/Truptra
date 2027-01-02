@@ -14,10 +14,27 @@ import {
 } from "@/data/demo-seed";
 import { calculatePosBill, validateMixedTender, type GstMode, type MixedTenderEntry } from "@/lib/money";
 
+export interface GuidedTourSteps {
+  orderNoOnion: boolean;
+  kdsReady: boolean;
+  waiterWater: boolean;
+  posSettle: boolean;
+}
+
+const INITIAL_TOUR_STEPS: GuidedTourSteps = {
+  orderNoOnion: false,
+  kdsReady: false,
+  waiterWater: false,
+  posSettle: false,
+};
+
 export interface DemoStoreActions {
   activeTab: DemoTabId;
   lastBumpedTicket: KdsTicket | null;
   statusMessage: string | null;
+  tourDismissed: boolean;
+  tourSteps: GuidedTourSteps;
+  dismissTour: () => void;
   setActiveTab: (tab: DemoTabId) => void;
   clearStatusMessage: () => void;
   resetDemo: () => void;
@@ -91,7 +108,10 @@ function makeDemoStore(initialTab: DemoTabId = "pos") {
     activeTab: initialTab,
     lastBumpedTicket: null,
     statusMessage: null,
+    tourDismissed: false,
+    tourSteps: { ...INITIAL_TOUR_STEPS },
 
+    dismissTour: () => set({ tourDismissed: true }),
     setActiveTab: (tab) => set({ activeTab: tab }),
     clearStatusMessage: () => set({ statusMessage: null }),
 
@@ -100,6 +120,8 @@ function makeDemoStore(initialTab: DemoTabId = "pos") {
         ...createInitialDemoState(),
         activeTab: state.activeTab,
         lastBumpedTicket: null,
+        tourDismissed: false,
+        tourSteps: { ...INITIAL_TOUR_STEPS },
         statusMessage: "Demo reset to deterministic sample state (Zaika Spice Kitchen).",
       })),
 
@@ -150,11 +172,19 @@ function makeDemoStore(initialTab: DemoTabId = "pos") {
           : t,
       );
 
+      const hasNoOnion = items.some((i) =>
+        (i.modifiers ?? []).some((m) => /no\s*onion/i.test(m)),
+      );
+
       set({
         qrOrders: [newQrOrder, ...state.qrOrders],
         kdsTickets: nextTickets,
         waiterAlerts: nextAlerts,
         tables: nextTables,
+        tourSteps:
+          source === "QR" || hasNoOnion
+            ? { ...state.tourSteps, orderNoOnion: true }
+            : state.tourSteps,
         statusMessage: pendingApproval
           ? `${orderId} queued for staff approval in Waiter App.`
           : `${orderId} sent to KDS stations and Floor Map updated for ${tableId}.`,
@@ -242,6 +272,10 @@ function makeDemoStore(initialTab: DemoTabId = "pos") {
         kdsTickets: nextTickets,
         qrOrders: nextQrOrders,
         waiterAlerts: nextAlerts,
+        tourSteps:
+          nextStatus === "READY"
+            ? { ...state.tourSteps, kdsReady: true }
+            : state.tourSteps,
         lastBumpedTicket: nextStatus === "BUMPED" ? ticket : state.lastBumpedTicket,
         statusMessage: `${ticket.tableId} (${ticket.station}) marked ${nextStatus}.`,
       });
@@ -320,6 +354,10 @@ function makeDemoStore(initialTab: DemoTabId = "pos") {
         );
         return {
           waiterAlerts: nextAlerts,
+          tourSteps:
+            target.type === "WATER"
+              ? { ...state.tourSteps, waiterWater: true }
+              : state.tourSteps,
           tables: state.tables.map((t) =>
             t.id === target.tableId && !stillHasHelp && t.status === "NEEDS_HELP"
               ? { ...t, status: t.items.length > 0 ? "EATING" : "AVAILABLE", helpNote: undefined }
@@ -471,6 +509,7 @@ function makeDemoStore(initialTab: DemoTabId = "pos") {
       set({
         nextInvoiceSeq: invSeq + 1,
         lastSettledReceipt: receipt,
+        tourSteps: { ...state.tourSteps, posSettle: true },
         tables:
           tableId === "WALK_IN"
             ? state.tables

@@ -92,7 +92,7 @@ export function PricingPageClient() {
             Third-Party Pass-Through Rates (Zero Markup)
           </h2>
           <p className="mt-1 text-[14px] text-[#525252]">
-            Truptra takes 0% commission on dine-in orders. External rails settle directly under your own accounts.
+            Ziyavo takes 0% commission on dine-in orders. External rails settle directly under your own accounts.
           </p>
           <div className="mt-5 overflow-x-auto">
             <table className="w-full min-w-[420px] border-collapse text-left text-[14px]">
